@@ -22,3 +22,35 @@ python 05_run_all_da3.py --device cuda --out all_oracle   # A-G with DA3 + oracl
 python 04_breakdowns.py ../results/all_oracle.csv
 ```
 Status: Weeks 1-2 done (oracle masks). Next: Grounding DINO + SAM 2 masks, mask-quality study, bootstrap intervals.
+
+## Week 3 work split
+
+**Shared interface:** predicted masks are saved as `masks/<method>/<scene>_<idx>_<cam>.png`, one per manifest frame, 1280x720, nonzero = glass. `<method>` is a name such as `gdino_sam2` or `gt_dilate5`.
+
+### Person A: real masks
+1. Set up Grounding DINO + SAM 2 and run them on the 152 manifest frames; compare text prompts ("glass", "transparent bottle", "plastic cup") against ground truth.
+2. Dilate masks by a few pixels.
+3. Score masks against ground truth: IoU, precision, recall, per camera.
+4. Collect failure cases (windows or reflections detected, glass missed).
+5. Write masks to the shared folder. Needs the lab GPU.
+
+### Person B: experiments with masks
+1. Add `--mask-dir` to `code/05_run_all_da3.py` so masks are read from disk instead of ground truth.
+2. Mask-quality study from ground-truth masks eroded and dilated by different amounts (no dependency on Person A).
+3. Bootstrap confidence intervals over scenes in `code/04_breakdowns.py`.
+4. Rerun D, E, F and G with Person A's masks and regenerate tables and charts.
+
+### Shared
+- Report sections: A writes the mask pipeline and mask-quality results; B writes experiments, confidence intervals and the F vs G analysis.
+- Optional extras (SprayD, ClearGrasp, point clouds) after the core works.
+
+### Avoiding collisions
+- Separate files per person; `05_run_all_da3.py` and `04_breakdowns.py` are B's.
+- One branch each (`masks`, `experiments`), merge at the end of the week; `git pull` before pushing.
+- One person on the lab GPU at a time for long runs.
+
+### Timeline
+- Day 1: agree the interface; A starts segmentation setup; B adds `--mask-dir` and eroded/dilated masks.
+- Days 2-3: A produces and scores masks; B runs the perturbed-mask study and confidence intervals.
+- Day 4: B reruns D, E, F, G with A's real masks.
+- Day 5: combine results, start the report.
