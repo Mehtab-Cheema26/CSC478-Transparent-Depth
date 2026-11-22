@@ -1,0 +1,12 @@
+# data and environments (large / reproducible)
+transcg-data-5/
+transcg-data-10/
+transcg-info/
+*.zip
+cache/
+venv*/
+lab_package/
+third_party/
+__pycache__/
+*.log
+results/figures/frame.npz
