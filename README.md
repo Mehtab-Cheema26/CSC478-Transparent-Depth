@@ -7,6 +7,7 @@ Training-free test of whether ignoring sensor depth inside a transparent-object 
 - `results/lab/`: full run (152 frames, methods A-G, oracle masks, DA3 Mono): `all_oracle.csv`, breakdown tables, chart
 - `results/figures/`: figures used in the project document
 - `manifest.json`: the 152-frame subset (TransCG test split, scenes 41, 42, 45, 47-49, 91, 94-99)
+- `REPORT.md`: illustrated write-up of the method and results so far
 - `LAB_RUNBOOK.md`: setup, execution and result checks for the lab GPU batch
 
 ## Not in the repo (download / install separately)
