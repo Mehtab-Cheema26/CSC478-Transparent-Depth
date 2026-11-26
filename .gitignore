@@ -10,3 +10,4 @@ third_party/
 __pycache__/
 *.log
 results/figures/frame.npz
+masks/gt*/

@@ -21,7 +21,16 @@ python 01_make_manifest.py 6
 python 05_run_all_da3.py --device cuda --out all_oracle   # A-G with DA3 + oracle masks
 python 04_breakdowns.py ../results/all_oracle.csv
 ```
-Status: Weeks 1-2 done (oracle masks). Next: Grounding DINO + SAM 2 masks, mask-quality study, bootstrap intervals.
+Status: Weeks 1-2 done (oracle masks). Confidence intervals and mask-edge study done (`results/lab/mask_study/`, per-frame runs in `results/lab/mask_runs/`). Next: Grounding DINO + SAM 2 masks.
+
+### Experiments with other masks
+Methods read the mask from `--mask-dir`; **scoring always uses the ground-truth glass pixels.** Run from `code/` (full resolution):
+```
+bash run_mask_study.sh                                                      # eroded/dilated ground-truth masks
+python 05_run_all_da3.py --device cuda --mask-dir ../masks/gdino_sam2 --skip-f   # predicted masks
+python 10_mask_study.py                                                     # compare every condition with the oracle run
+```
+`--skip-f` is safe because AnchorD without a mask does not change; F is taken from the oracle run. `python test_stats.py` checks the bootstrap and mask loading.
 
 ## Week 3 work split
 

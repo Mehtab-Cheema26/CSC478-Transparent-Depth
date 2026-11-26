@@ -1,7 +1,7 @@
 """Shared helpers: TransCG loading, frame manifest, metrics."""
 import json, os, numpy as np, cv2
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DATA_DIRS = [os.path.join(ROOT, "transcg-data-5", "transcg"), os.path.join(ROOT, "transcg-data-10", "transcg")]
+DATA_DIRS = [os.path.join(ROOT, d, "transcg") for d in ("transcg-data-5", "transcg-data-10", "transcg-data")]  # last: lab package
 META = os.path.join(ROOT, "transcg-info", "transcg", "metadata.json")
 CACHE = os.path.join(ROOT, "cache"); os.makedirs(CACHE, exist_ok=True)
 CAMS = {1: "D435", 2: "L515"}
