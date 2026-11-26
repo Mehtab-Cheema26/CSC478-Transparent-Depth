@@ -34,6 +34,13 @@ python 10_mask_study.py                                                     # co
 
 ## Week 3 work split
 
+### Note for Person A (2026-11-26)
+The experiments code and mask-edge results are on `main`, so pull before you start.
+- Save your masks as `masks/<method>/<scene>_<idx>_<cam>.png`: one per frame in the manifest, single-channel, 1280x720, nonzero = glass.
+- If you find no glass in a frame, still save an all-black mask.
+- In our edge test, growing the correct masks cost method D little but made AnchorD with the mask (G) slightly worse. Details are in [REPORT.md](REPORT.md#what-if-the-mask-edges-are-wrong).
+- Let's agree on one dilation amount, used for every method, before testing your masks.
+
 **Shared interface:** predicted masks are saved as `masks/<method>/<scene>_<idx>_<cam>.png`, one per manifest frame, 1280x720, nonzero = glass. `<method>` is a name such as `gdino_sam2` or `gt_dilate5`.
 
 ### Person A: real masks
