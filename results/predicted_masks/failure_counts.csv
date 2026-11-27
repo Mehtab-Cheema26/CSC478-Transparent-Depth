@@ -1,0 +1,4 @@
+prompt,frames,empty_masks,nonempty_zero_overlap,iou_below_025
+glass,152,14,0,42
+transparent bottle,152,3,7,63
+plastic cup,152,2,2,61

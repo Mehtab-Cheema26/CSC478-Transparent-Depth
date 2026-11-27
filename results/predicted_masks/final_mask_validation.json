@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "8687675134654ca5c203c0d8efea350b0d9e343acce75e0567fde66fbb162bcd",
+  "methods": {
+    "gdino_sam2_glass": {
+      "files": 152,
+      "empty_masks": 14,
+      "png_bytes": 744728,
+      "versions": {
+        "torch": "2.8.0+cu126",
+        "transformers": "4.57.1",
+        "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+      }
+    },
+    "gdino_sam2_transparent_bottle": {
+      "files": 152,
+      "empty_masks": 3,
+      "png_bytes": 705056,
+      "versions": {
+        "torch": "2.8.0+cu126",
+        "transformers": "4.57.1",
+        "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+      }
+    },
+    "gdino_sam2_plastic_cup": {
+      "files": 152,
+      "empty_masks": 2,
+      "png_bytes": 668552,
+      "versions": {
+        "torch": "2.8.0+cu126",
+        "transformers": "4.57.1",
+        "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+      }
+    },
+    "gdino_sam2_glass_dilate3": {
+      "files": 152,
+      "empty_masks": 14,
+      "png_bytes": 741860,
+      "versions": {
+        "torch": "2.8.0+cu126",
+        "transformers": "4.57.1",
+        "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+      }
+    }
+  },
+  "exact_dilation_matches": 152,
+  "dilation_mismatches": []
+}

@@ -14,6 +14,9 @@ Training-free test of whether ignoring sensor depth inside a transparent-object 
 - TransCG dataset (place scenes under `transcg-data-5/transcg`, `transcg-data-10/transcg`, metadata under `transcg-info/transcg`)
 - `third_party/`: clone [AnchorD](https://github.com/robot-learning-freiburg/AnchorD) (GPLv3) and [Depth-Anything-3](https://github.com/ByteDance-Seed/Depth-Anything-3), and use Python 3.12 with JAX 0.7.1
 
+For the existing 152-frame manifest, use the [selective dataset downloader](DATASET_ACQUISITION.md).
+It fetches only the required 608 PNGs and metadata (about 0.332 GB), without saving the full ZIPs or regenerating the manifest.
+
 ## Run
 ```
 cd code
@@ -21,13 +24,13 @@ python 01_make_manifest.py 6
 python 05_run_all_da3.py --device cuda --out all_oracle   # A-G with DA3 + oracle masks
 python 04_breakdowns.py ../results/all_oracle.csv
 ```
-Status: Weeks 1-2 done (oracle masks). Confidence intervals and mask-edge study done (`results/lab/mask_study/`, per-frame runs in `results/lab/mask_runs/`). Next: Grounding DINO + SAM 2 masks.
+Status: Weeks 1-2 done (oracle masks). Confidence intervals and mask-edge study done (`results/lab/mask_study/`, per-frame runs in `results/lab/mask_runs/`). Person A's three-prompt mask comparison, fixed 3-pixel dilation, and failure analysis are complete. The final 152 masks are in `masks/gdino_sam2_glass_dilate3/`; see [mask results](MASK_RESULTS.md). Next: depth reruns with these predicted masks.
 
 ### Experiments with other masks
 Methods read the mask from `--mask-dir`; **scoring always uses the ground-truth glass pixels.** Run from `code/` (full resolution):
 ```
 bash run_mask_study.sh                                                      # eroded/dilated ground-truth masks
-python 05_run_all_da3.py --device cuda --mask-dir ../masks/gdino_sam2 --skip-f   # predicted masks
+python 05_run_all_da3.py --device cuda --mask-dir ../masks/gdino_sam2_glass_dilate3 --skip-f   # final predicted masks
 python 10_mask_study.py                                                     # compare every condition with the oracle run
 ```
 `--skip-f` is safe because AnchorD without a mask does not change; F is taken from the oracle run. `python test_stats.py` checks the bootstrap and mask loading.
