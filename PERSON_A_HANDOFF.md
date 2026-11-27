@@ -1,6 +1,12 @@
 # Person A results and Person B continuation
 
-Person A completed the predicted-mask pipeline and evaluation for the Week 3 transparent-object depth experiments. The final input for the mask-aware depth methods is `masks/gdino_sam2_glass_dilate3/`, containing one mask for each of the 152 committed manifest frames. Person B's next phase is to measure how these masks affect depth estimation. The mask results are already published on the `masks` branch.
+Person A completed the predicted-mask pipeline and the 152-frame pilot mask evaluation. The working input for the pilot depth methods is `masks/gdino_sam2_glass_dilate3/`. Person B can evaluate these masks while the team agrees on the broader evaluation scope. The results are published on the `masks` branch.
+
+## Pilot scope and remaining evaluation
+
+The 152-frame count comes from the existing README and manifest. It covers 78 viewpoints across 13 scenes, with 76 images per camera. Statistical sufficiency for broad performance claims has yet to be established. The approximate 95 percent scene-bootstrap interval for the working masks' mean IoU is 33.72 to 53.27 percent. The analysis resamples whole scenes because their frames share content. [Pilot intervals](results/predicted_masks/pilot_scene_intervals.csv).
+
+The proposal permits initial subsets and also includes a ClearGrasp real-test evaluation. A separate expansion covering all 52 official TransCG test scenes, with ten viewpoints per scene and both cameras, was discussed as a practical coverage target of about 1,040 frames before missing images. This remains a proposal for the team to agree and execute. The original manifest is the retained pilot baseline. Both current runners read `manifest.json`, so expanded experiments will need explicit alternate-manifest handling or an isolated evaluation checkout that retains the original baseline.
 
 ## Read these files first
 
@@ -18,7 +24,7 @@ Person A completed the predicted-mask pipeline and evaluation for the Week 3 tra
 
 ## What Person A implemented
 
-Grounding DINO Tiny detects boxes from an RGB image and text prompt. SAM 2.1 Small receives those boxes and generates masks. The union of the masks becomes the frame's glass prediction. The detector uses box threshold 0.30 and text threshold 0.25. The pretrained models run in inference mode. Three separate prompt conditions were evaluated, followed by one fixed dilation condition.
+Grounding DINO Tiny detects boxes from an RGB image and text prompt. SAM 2.1 Small receives those boxes and generates masks. The union of the masks becomes the frame's glass prediction. The detector uses box threshold 0.30 and text threshold 0.25. The pretrained models run in inference mode. Every prompt was evaluated at zero dilation and the same three-pixel dilation radius, giving six pilot conditions.
 
 | Condition | Mean IoU | Mean precision | Mean recall |
 | --- | --- | --- | --- |
@@ -26,10 +32,12 @@ Grounding DINO Tiny detects boxes from an RGB image and text prompt. SAM 2.1 Sma
 | transparent bottle | 35.99% | 87.99% | 37.05% |
 | plastic cup | 34.21% | 91.38% | 35.01% |
 | glass with three-pixel dilation | 43.43% | 83.67% | 45.64% |
+| transparent bottle with three-pixel dilation | 37.69% | 85.67% | 39.40% |
+| plastic cup with three-pixel dilation | 35.88% | 88.99% | 37.20% |
 
 Each score is calculated per image and averaged with equal frame weight. The subset contains 76 D435 and 76 L515 frames from 13 test scenes. Prompt selection is an exploratory comparison on this subset. The glass prompt and a fixed three-pixel dilation were selected during Person A's work. Confirm this shared radius with Person A when coordinating the depth runs.
 
-The final masks use a 7 by 7 elliptical dilation kernel. All 152 were verified pixel by pixel to equal dilation of the corresponding saved undilated glass mask. Final mean IoU is 48.21 percent on D435 and 38.66 percent on L515. Fourteen masks are empty, comprising four D435 and ten L515 frames.
+The dilated masks use a 7 by 7 elliptical kernel. All 456 were verified pixel by pixel to equal dilation of their corresponding saved original predictions. The repository contains 912 masks across six conditions. Final mean IoU is 48.21 percent on D435 and 38.66 percent on L515. Fourteen masks are empty, comprising four D435 and ten L515 frames.
 
 Failure inspection found entire missed bottles and containers, partial coverage of multi-object scenes, and some non-reference object detections with narrower prompts. The low recall and empty masks are measured outcomes. Their effect on depth remains to be evaluated.
 
@@ -41,7 +49,7 @@ The final directory is already committed to the branch. Each PNG follows this in
 masks/gdino_sam2_glass_dilate3/<scene>_<idx>_<cam>.png
 ```
 
-Each image is single-channel uint8, 1280 by 720, with zero for background and 255 for predicted glass. All-black predictions are valid files. Preserve those files in the evaluation. Camera 1 is D435 and camera 2 is L515. The three undilated prompt folders are also committed for comparison.
+Each image is single-channel uint8, 1280 by 720, with zero for background and 255 for predicted glass. All-black predictions are valid files. Preserve those files in the evaluation. Camera 1 is D435 and camera 2 is L515. All three undilated and all three dilated prompt folders are committed for comparison.
 
 Use the existing `manifest.json` throughout the depth comparison. Its SHA-256 is `8687675134654ca5c203c0d8efea350b0d9e343acce75e0567fde66fbb162bcd`. The raw TransCG subset and metadata were acquired and verified on `dh2020pc03` under Person A's project directory. They occupy approximately 0.332 GB across 608 PNGs and one metadata file. A new machine can obtain that subset using the selective downloader. [Dataset instructions](DATASET_ACQUISITION.md).
 
@@ -60,6 +68,8 @@ python code/11_predict_masks.py --prompt glass
 python code/11_predict_masks.py --prompt "transparent bottle"
 python code/11_predict_masks.py --prompt "plastic cup"
 python code/11_predict_masks.py --prompt glass --dilate 3
+python code/11_predict_masks.py --prompt "transparent bottle" --dilate 3
+python code/11_predict_masks.py --prompt "plastic cup" --dilate 3
 ```
 
 Completed matching masks are reused. A configuration mismatch raises an error. Existing final predictions can be scored with `python code/11_predict_masks.py --prompt glass --dilate 3 --score-only`.

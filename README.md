@@ -4,7 +4,7 @@ Training-free test of whether ignoring sensor depth inside a transparent-object 
 
 ## Person A handoff
 
-Person A's mask pipeline, three-prompt comparison, fixed 3-pixel dilation, and failure analysis are on the `masks` branch. **Person B should start with [PERSON_A_HANDOFF.md](PERSON_A_HANDOFF.md).** It identifies the final masks, summarizes the results and implementation choices, and provides the depth-run continuation commands. The detailed mask-method report section is in [MASK_RESULTS.md](MASK_RESULTS.md).
+Person A's 152-frame pilot pipeline, three-prompt comparison at dilation radii 0 and 3, and failure analysis are on the `masks` branch. **Person B should start with [PERSON_A_HANDOFF.md](PERSON_A_HANDOFF.md).** It identifies the final masks, summarizes the results and implementation choices, and provides the depth-run continuation commands. The detailed mask-method report section is in [MASK_RESULTS.md](MASK_RESULTS.md). The pilot's statistical sufficiency for broader claims remains to be established.
 
 The illustrated findings report is available as a [PDF](reports/Person_A_Findings.pdf) and an [editable Word document](reports/Person_A_Findings.docx), with charts, camera comparisons, and captioned failure examples.
 
@@ -32,7 +32,7 @@ cd code
 python 05_run_all_da3.py --device cuda --out all_oracle   # A-G with DA3 + oracle masks
 python 04_breakdowns.py ../results/all_oracle.csv
 ```
-Status: Weeks 1-2 done (oracle masks). Confidence intervals and mask-edge study done (`results/lab/mask_study/`, per-frame runs in `results/lab/mask_runs/`). Person A's three-prompt mask comparison, fixed 3-pixel dilation, and failure analysis are complete. The final 152 masks are in `masks/gdino_sam2_glass_dilate3/`; see [mask results](MASK_RESULTS.md). Next: depth reruns with these predicted masks.
+Status: Weeks 1-2 done (oracle masks). Confidence intervals and mask-edge study done (`results/lab/mask_study/`, per-frame runs in `results/lab/mask_runs/`). Person A's 152-frame pilot now covers all three prompts at dilation radii 0 and 3, failure analysis, and approximate scene-bootstrap intervals. The final 152 masks are in `masks/gdino_sam2_glass_dilate3/`; see [mask results](MASK_RESULTS.md). Next: pilot depth reruns and agreement on the broader evaluation scope.
 
 ### Experiments with other masks
 Methods read the mask from `--mask-dir`; **scoring always uses the ground-truth glass pixels.** Run from `code/` (full resolution):

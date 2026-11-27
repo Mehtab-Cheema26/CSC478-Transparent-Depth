@@ -1,6 +1,12 @@
-# Predicted glass mask pipeline and results
+# Predicted glass mask pipeline and pilot results
 
-Grounding DINO Tiny and SAM 2.1 Small produced masks for all 152 manifest frames using each of three text prompts. The glass prompt achieved the highest undilated mean IoU, 41.8 percent, and mean recall, 43.1 percent. A fixed three-pixel dilation increased these scores to 43.4 and 45.6 percent, with precision decreasing from 86.2 to 83.7 percent. Visual review found entire missed reference objects, empty final masks, and incomplete coverage within scenes. The final mask folder for the depth experiments is `masks/gdino_sam2_glass_dilate3/`.
+Grounding DINO Tiny and SAM 2.1 Small produced masks for all 152 manifest frames using each of three text prompts. Every prompt was evaluated with zero dilation and with a fixed three-pixel dilation. Glass achieved the highest observed mean IoU and recall in both settings. Its dilated scores are 43.43 percent IoU, 83.67 percent precision, and 45.64 percent recall. Visual review found entire missed objects, empty predictions, and incomplete coverage. The working folder for pilot depth experiments is `masks/gdino_sam2_glass_dilate3/`.
+
+## Evaluation scope
+
+This is the inherited 152-frame comparison subset specified in the README. It covers 78 viewpoints across 13 TransCG test scenes, with six sampled viewpoints per scene and 76 available images per camera. The sampling code uses a fixed seed and selects from test scenes available in the downloaded archives. Statistical sufficiency and representativeness across the full benchmark have yet to be established. [Sampling code](code/01_make_manifest.py).
+
+The completed work is the pilot mask experiment. Expanded scene coverage, the proposal's ClearGrasp evaluation, and the downstream depth experiments remain separate project work. A possible expansion to all 52 official TransCG test scenes was discussed, with ten viewpoints per scene and both cameras, approximately 1,040 frames before missing images. This is a proposed coverage design. Its scope awaits a team decision and execution. The original manifest is retained as the matched pilot baseline.
 
 ## Method and evaluation
 
@@ -14,29 +20,40 @@ Each prompt was evaluated on the same preserved manifest of 152 frames from 13 T
 
 For each frame, true positives are pixels present in both predicted and reference masks. False positives are predicted pixels outside the reference, and false negatives are reference pixels omitted from the prediction. Precision is TP divided by TP plus FP, recall is TP divided by TP plus FN, and IoU is TP divided by TP plus FP plus FN. Each reported score is the arithmetic mean of the per-frame scores, giving every frame equal weight. Empty predictions receive zero precision and recall when the reference contains glass. The implemented IoU convention is one when both masks are empty. [Scoring implementation](code/maskio.py), [Inference and averaging implementation](code/11_predict_masks.py).
 
-All four per-frame CSVs, including the dilated condition, contain exactly the 152 manifest keys, with no duplicates. Recalculation from the CSVs reproduces the reported means. All 608 saved masks pass the binary-value, single-channel, full-resolution, and stored pixel-count checks. The manifest SHA-256 is `8687675134654ca5c203c0d8efea350b0d9e343acce75e0567fde66fbb162bcd`. [Validation receipt](results/predicted_masks/final_mask_validation.json).
+All six per-frame CSVs contain exactly the 152 manifest keys, with no duplicates. Recalculation from the CSVs reproduces the reported means. All 912 saved masks pass the binary-value, single-channel, full-resolution, and stored pixel-count checks. All 456 dilated masks exactly match dilation of the corresponding saved original predictions. The manifest SHA-256 is `8687675134654ca5c203c0d8efea350b0d9e343acce75e0567fde66fbb162bcd`. [Validation receipt](results/predicted_masks/final_mask_validation.json).
 
 ## Prompt comparison
 
-All scores in this table are percentages. Higher scores indicate closer agreement with the reference masks.
+All scores in this table are percentages. A prompt marked +3 px uses the shared three-pixel dilation radius.
 
 | Prompt | Camera | IoU | Precision | Recall |
 | --- | --- | --- | --- | --- |
 | glass | D435 | 46.60 | 88.51 | 48.40 |
 | glass | L515 | 36.99 | 83.90 | 37.77 |
 | glass | Overall | 41.79 | 86.21 | 43.08 |
+| glass +3 px | D435 | 48.21 | 85.82 | 51.16 |
+| glass +3 px | L515 | 38.66 | 81.52 | 40.13 |
+| glass +3 px | Overall | 43.43 | 83.67 | 45.64 |
 | transparent bottle | D435 | 39.91 | 87.40 | 41.28 |
 | transparent bottle | L515 | 32.07 | 88.58 | 32.81 |
-| transparent bottle | Overall | 35.99 | 87.99 | 37.05 |
+| transparent bottle | Overall | 35.99 | 87.99 | 37.04 |
+| transparent bottle +3 px | D435 | 41.74 | 85.28 | 43.89 |
+| transparent bottle +3 px | L515 | 33.64 | 86.07 | 34.92 |
+| transparent bottle +3 px | Overall | 37.69 | 85.67 | 39.40 |
 | plastic cup | D435 | 36.89 | 90.25 | 38.06 |
 | plastic cup | L515 | 31.53 | 92.51 | 31.97 |
 | plastic cup | Overall | 34.21 | 91.38 | 35.01 |
+| plastic cup +3 px | D435 | 38.57 | 88.00 | 40.36 |
+| plastic cup +3 px | L515 | 33.19 | 89.98 | 34.05 |
+| plastic cup +3 px | Overall | 35.88 | 88.99 | 37.20 |
 
-![Prompt comparison for IoU precision and recall across cameras](results/predicted_masks/prompt_comparison.png)
+![Overall prompt scores with zero and three-pixel dilation](results/predicted_masks/prompt_dilation_comparison.png)
 
-Glass has higher mean IoU and recall on both cameras than the two narrower prompts. Plastic cup has the highest overall mean precision. All three conditions have mean recall below 50 percent. These are exploratory comparisons on the project's test subset. Glass is the working baseline for the next experiment, with all three prompt results retained for reporting. [Comparison CSV](results/predicted_masks/prompt_comparison.csv).
+Glass has the highest observed mean IoU and recall on both cameras in both dilation settings. Plastic cup has the highest overall mean precision in both settings. All six conditions have overall mean recall below 50 percent. These are exploratory comparisons on the pilot subset. Glass is the working baseline for the next experiment. [Complete comparison CSV](results/predicted_masks/prompt_dilation_comparison.csv).
 
 The glass condition has a mean recall of 43.08 percent, corresponding to an average missed reference fraction of 56.92 percent per frame. Its 138 nonempty masks have mean precision 94.95 percent and recall 47.46 percent, showing that limited coverage also occurs in frames with a prediction. Mean glass IoU varies substantially by scene, from 11.50 percent in scene 91 to 78.19 percent in scene 48. [Per-scene results](results/predicted_masks/per_scene_comparison.csv).
+
+For dilated glass, approximate 95 percent scene-bootstrap intervals are 33.72 to 53.27 percent for IoU, 76.71 to 89.55 percent for precision, and 35.33 to 56.10 percent for recall. The existing implementation resamples whole scenes using 10,000 replicates and seed zero. These intervals describe uncertainty under resampling the current 13 scenes. Broader coverage and generalization remain to be assessed. [Bootstrap implementation](code/stats.py), [Pilot intervals](results/predicted_masks/pilot_scene_intervals.csv).
 
 ## Failure analysis
 
@@ -78,7 +95,9 @@ The final mask condition uses the glass prompt with a fixed dilation radius of t
 
 All table scores are percentages. Overall IoU increased by 1.64 percentage points and recall by 2.56 points, while precision decreased by 2.54 points. These are observed changes on the current subset. Confidence intervals for these changes have yet to be computed. [Dilation comparison CSV](results/predicted_masks/dilation_comparison.csv).
 
-Although the command regenerated the predictions before dilation, direct pixel-by-pixel comparison confirmed that all 152 final masks exactly equal the original glass masks dilated with the specified kernel. The fourteen empty masks persisted, with four on D435 and ten on L515. Dilation expands existing predicted regions and preserves empty masks. Reference masks continue to define the evaluation target. [Validation receipt](results/predicted_masks/final_mask_validation.json).
+The same operation increased overall mean IoU by 1.70 percentage points for transparent bottle and 1.67 points for plastic cup. Their recalls increased by 2.36 and 2.19 points, while precision fell by 2.32 and 2.39 points. The comparison applies identical postprocessing to all three prompts. [Complete comparison CSV](results/predicted_masks/prompt_dilation_comparison.csv).
+
+Although the commands regenerated predictions, direct pixel-by-pixel comparison confirmed exact dilation for all 456 masks across the three prompts. Glass has fourteen empty masks, comprising four D435 and ten L515 frames. The other dilated conditions have three empty masks for transparent bottle and two for plastic cup. Reference masks continue to define the evaluation target. [Validation receipt](results/predicted_masks/final_mask_validation.json), [Dilated failure counts](results/predicted_masks/dilated_failure_counts.csv).
 
 The downstream depth experiments remain pending. They will evaluate how these prediction errors affect D, E, and G, with F included through the existing oracle-baseline comparison workflow. The final mask folder is ready for those experiments.
 
@@ -90,6 +109,6 @@ python 05_run_all_da3.py --device cuda --mask-dir ../masks/gdino_sam2_glass_dila
 
 ## Result files
 
-The raw summaries, per-frame CSVs, configurations, selected overlays, comparison tables, figure, and validation receipt are committed under `results/predicted_masks/`. Run logs are saved locally under the same directory and follow the repository's existing `*.log` ignore rule. The mask PNGs are saved on the lab machine and committed under `masks/gdino_sam2_glass/`, `masks/gdino_sam2_transparent_bottle/`, `masks/gdino_sam2_plastic_cup/`, and the final `masks/gdino_sam2_glass_dilate3/`. Each mask directory contains configuration and model-version metadata. The final folder contains all 152 masks, including the fourteen valid all-black predictions.
+The summaries, per-frame CSVs, configurations, selected overlays, tables, figures, bootstrap intervals, and validation receipt are committed under `results/predicted_masks/`. Logs are saved locally and follow the existing `*.log` ignore rule. Mask PNGs are saved on the lab machine and committed under the three `masks/gdino_sam2_<prompt>/` folders and the corresponding `_dilate3/` folders. Each of the six directories contains 152 masks plus configuration and model-version metadata.
 
 Logged generation times typically round to 0.2 seconds per frame. These timings exclude initial model loading and describe this observed run on the RTX 4080.

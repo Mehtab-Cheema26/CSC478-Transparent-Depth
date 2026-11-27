@@ -1,0 +1,10 @@
+{
+  "prompt": "plastic cup",
+  "dilation_radius": 3,
+  "box_threshold": 0.3,
+  "text_threshold": 0.25,
+  "detector": "IDEA-Research/grounding-dino-tiny",
+  "segmenter": "facebook/sam2.1-hiera-small",
+  "transformers": "4.57.1",
+  "frames": 152
+}
