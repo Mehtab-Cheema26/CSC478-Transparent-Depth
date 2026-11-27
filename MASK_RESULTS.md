@@ -90,6 +90,6 @@ python 05_run_all_da3.py --device cuda --mask-dir ../masks/gdino_sam2_glass_dila
 
 ## Result files
 
-The raw summaries, per-frame CSVs, configurations, selected overlays, logs, comparison tables, figure, and validation receipt are saved under `results/predicted_masks/`. The mask PNGs are saved on the lab machine and in the local repository under `masks/gdino_sam2_glass/`, `masks/gdino_sam2_transparent_bottle/`, `masks/gdino_sam2_plastic_cup/`, and the final `masks/gdino_sam2_glass_dilate3/`. Each mask directory contains configuration and model-version metadata. The final folder contains all 152 masks, including the fourteen valid all-black predictions.
+The raw summaries, per-frame CSVs, configurations, selected overlays, comparison tables, figure, and validation receipt are committed under `results/predicted_masks/`. Run logs are saved locally under the same directory and follow the repository's existing `*.log` ignore rule. The mask PNGs are saved on the lab machine and committed under `masks/gdino_sam2_glass/`, `masks/gdino_sam2_transparent_bottle/`, `masks/gdino_sam2_plastic_cup/`, and the final `masks/gdino_sam2_glass_dilate3/`. Each mask directory contains configuration and model-version metadata. The final folder contains all 152 masks, including the fourteen valid all-black predictions.
 
 Logged generation times typically round to 0.2 seconds per frame. These timings exclude initial model loading and describe this observed run on the RTX 4080.

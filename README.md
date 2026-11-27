@@ -2,6 +2,10 @@
 
 Training-free test of whether ignoring sensor depth inside a transparent-object mask improves monocular depth grounding (Depth Anything 3 Mono + AnchorD) on TransCG.
 
+## Person A handoff
+
+Person A's mask pipeline, three-prompt comparison, fixed 3-pixel dilation, and failure analysis are on the `masks` branch. **Person B should start with [PERSON_A_HANDOFF.md](PERSON_A_HANDOFF.md).** It identifies the final masks, summarizes the results and implementation choices, and provides the depth-run continuation commands. The detailed mask-method report section is in [MASK_RESULTS.md](MASK_RESULTS.md).
+
 ## Layout
 - `code/`: pipeline, alignment methods (A, B, C, C2, D, E0, E), batch runner, breakdowns, figure scripts
 - `results/lab/`: full run (152 frames, methods A-G, oracle masks, DA3 Mono): `all_oracle.csv`, breakdown tables, chart
@@ -18,9 +22,11 @@ For the existing 152-frame manifest, use the [selective dataset downloader](DATA
 It fetches only the required 608 PNGs and metadata (about 0.332 GB), without saving the full ZIPs or regenerating the manifest.
 
 ## Run
+
+For the current Week 3 comparison, use the committed 152-frame `manifest.json`.
+
 ```
 cd code
-python 01_make_manifest.py 6
 python 05_run_all_da3.py --device cuda --out all_oracle   # A-G with DA3 + oracle masks
 python 04_breakdowns.py ../results/all_oracle.csv
 ```
