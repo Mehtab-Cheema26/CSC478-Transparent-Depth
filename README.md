@@ -6,6 +6,8 @@ Training-free test of whether ignoring sensor depth inside a transparent-object 
 
 Person A's mask pipeline, three-prompt comparison, fixed 3-pixel dilation, and failure analysis are on the `masks` branch. **Person B should start with [PERSON_A_HANDOFF.md](PERSON_A_HANDOFF.md).** It identifies the final masks, summarizes the results and implementation choices, and provides the depth-run continuation commands. The detailed mask-method report section is in [MASK_RESULTS.md](MASK_RESULTS.md).
 
+The illustrated findings report is available as a [PDF](reports/Person_A_Findings.pdf) and an [editable Word document](reports/Person_A_Findings.docx), with charts, camera comparisons, and captioned failure examples.
+
 ## Layout
 - `code/`: pipeline, alignment methods (A, B, C, C2, D, E0, E), batch runner, breakdowns, figure scripts
 - `results/lab/`: full run (152 frames, methods A-G, oracle masks, DA3 Mono): `all_oracle.csv`, breakdown tables, chart

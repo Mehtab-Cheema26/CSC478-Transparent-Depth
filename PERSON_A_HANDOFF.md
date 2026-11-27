@@ -7,6 +7,7 @@ Person A completed the predicted-mask pipeline and evaluation for the Week 3 tra
 | File or folder | Purpose |
 | --- | --- |
 | [MASK_RESULTS.md](MASK_RESULTS.md) | Pipeline, model versions, all prompt scores, camera breakdowns, dilation results, and failure analysis |
+| [Illustrated findings PDF](reports/Person_A_Findings.pdf) and [editable Word document](reports/Person_A_Findings.docx) | Six-page visual explanation with charts, real overlays, scoring definitions, and conclusions |
 | [REPORT.md](REPORT.md) | Earlier oracle-mask depth experiments and their interpretation |
 | [code/11_predict_masks.py](code/11_predict_masks.py) | Person A's inference, scoring, resume, and failure-overlay script |
 | [Final mask configuration](masks/gdino_sam2_glass_dilate3/config.json) | Prompt, thresholds, model IDs, and dilation radius |
