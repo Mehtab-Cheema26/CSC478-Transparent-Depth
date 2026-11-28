@@ -1,6 +1,12 @@
 # Person A results and Person B continuation
 
-Person A completed the predicted-mask pipeline, the 152-frame pilot mask evaluation and the frozen 1,036-frame expansion across all 52 test scenes. The working input for the pilot depth methods remains `masks/gdino_sam2_glass_dilate3/`. The expansion is on the separate `masks-52-scenes` branch. New depth runs remain on hold pending review of the pilot predicted-mask comparisons.
+Person A completed the predicted-mask pipeline, the 152-frame pilot mask evaluation and the frozen 1,036-frame expansion across all 52 test scenes. The working input for the pilot depth methods remains `masks/gdino_sam2_glass_dilate3/`. The expansion is on the separate `masks-52-scenes` branch. Person B has provided the 152-frame predicted-mask depth runs at radii 0 and 3. The next depth task is controlled AnchorD initialization checks and repeated-seed comparisons. Depth on the 39 new scenes remains on hold.
+
+## Mask preservation and control cases
+
+Start with [PILOT_MASK_CONTROLS.md](PILOT_MASK_CONTROLS.md) for the latest received-results review and the CPU-only preservation check. The [empty case list](controls/pilot_masks/empty_cases.csv) contains all 14 empty pilot predictions, four D435 and ten L515, with hashes, paths and legacy F/G observations. [Four smoke frames](controls/pilot_masks/smoke_frames.json) cover an empty and nonempty case from each camera. All 1,948 existing mask PNGs and the frozen configuration/manifests have preservation fingerprints. Run `python code/18_verify_mask_handoff.py` before the controlled depth work.
+
+The received A–E results support a camera-dependent global-method benefit: primary-mask L515 D improves from C's 20.66 cm MAE to 15.34 cm, while D435 D worsens from C's 1.04 cm to 1.67 cm. All comparisons involving F or G are provisional because their random initialization was not controlled as a paired experiment. Preserve the original runs and annotate the limitation, including for earlier oracle comparisons.
 
 ## Completed expansion
 
@@ -8,13 +14,13 @@ Read [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) and the [illustrated e
 
 The expanded masks are in `masks/expanded_52_glass_dilate3/`, with their own frame list at `manifests/transcg_52.json`. Do not replace the original `manifest.json`. `results/expanded_52/` contains both cohort reports, all metric intervals, failure counts, per-scene results, exploratory paired camera contrasts and validation details. `python code/17_analyze_expansion.py` regenerates the extra diagnostic tables. The `glass` prompt, radius 3, thresholds 0.30/0.25, checkpoints and reference masks remain fixed. Intermediate detection boxes were not saved, so failures cannot yet be attributed conclusively to one model. The original pilot depth continuation below describes commands for use only after the team's comparison review; check Person B's actual branch/results before rerunning work.
 
-The published `experiments` branch was inspected on 2026-11-28 at commit `e2c0f48367be6990161e20a74726a739ed6d92a2`. It contains oracle depth outputs, the reference-mask erosion/dilation study and confidence-interval tooling. No saved predicted-mask depth CSV was found in that branch. Person B may have unpublished lab results; obtain those before duplicating a run. No new depth experiments were launched during this review.
+Person B supplied the previously unpublished predicted-mask depth results in `predicted_results.zip`; their raw files are preserved separately from the committed experiment outputs. Both conditions cover all 152 frames, match the saved mask metrics and use the earlier F baseline with `skip_f=true`. The new control handoff describes the initialization limitation and the proposed corrective checks. No new depth inference was launched while preparing it.
 
 ## Pilot scope and remaining evaluation
 
 The 152-frame count comes from the existing README and manifest. It covers 78 viewpoints across 13 scenes, with 76 images per camera. Statistical sufficiency for broad performance claims has yet to be established. The approximate 95 percent scene-bootstrap interval for the working masks' mean IoU is 33.72 to 53.27 percent. The analysis resamples whole scenes because their frames share content. [Pilot intervals](results/predicted_masks/pilot_scene_intervals.csv).
 
-The proposal permits initial subsets and also includes a ClearGrasp real-test evaluation. A separate expansion covering all 52 official TransCG test scenes, with ten viewpoints per scene and both cameras, was discussed as a practical coverage target of about 1,040 frames before missing images. This remains a proposal for the team to agree and execute. The original manifest is the retained pilot baseline. Both current runners read `manifest.json`, so expanded experiments will need explicit alternate-manifest handling or an isolated evaluation checkout that retains the original baseline.
+The proposal permits initial subsets and also includes a ClearGrasp real-test evaluation. The separate mask expansion is complete at 1,036 frames across all 52 official test scenes, with ten viewpoint indices per scene and four unavailable camera images. The original manifest remains the pilot baseline. The mask runner supports the separate frozen frame list, while the current depth runner still reads `manifest.json`. Any broader depth evaluation requires an agreed protocol and explicit frame selection without overwriting the baseline.
 
 ## Read these files first
 
@@ -84,6 +90,8 @@ Completed matching masks are reused. A configuration mismatch raises an error. E
 
 ## Person B continuation
 
+The commands below record the original single-run workflow and do not implement the new paired random-state controls. Do not use their F/G differences as controlled evidence. Use [PILOT_MASK_CONTROLS.md](PILOT_MASK_CONTROLS.md) to prepare the updated harness first.
+
 Bring the published `masks` branch's deliverables into the experiments checkout through the team's branch-review workflow. The key inputs are the final mask folder, the preserved manifest, and the existing oracle results at `results/lab/all_oracle.csv`.
 
 The lab's JAX 0.7.1, AnchorD, and DA3 depth environment still needs inspection. `setup_lab.sh` describes the original depth dependencies and creates a venv as its first step. Account for any existing venv when continuing setup. Segmentation setup establishes PyTorch GPU access. Verify JAX GPU access when preparing the depth run.
@@ -109,7 +117,7 @@ python 10_mask_study.py gdino_sam2_glass_dilate3
 
 The first command generates the predicted run's breakdowns. The second compares the oracle and predicted-mask conditions, including G versus the oracle F rows. It also reports the shared frame count and any dropped frames. Include those counts when reporting results. The existing erosion/dilation conditions can be included by adding their condition names to the second command.
 
-Person B's remaining deliverables are the predicted-mask depth results, per-camera comparisons, paired differences and scene-bootstrap confidence intervals, updated charts, and their experiment/report section. Integrate Person A's mask-method section from `MASK_RESULTS.md` into the combined report. The depth runs and their conclusions remain pending at this handoff.
+Person B's remaining deliverables are publishing the received runs with their provenance and initialization caveat, implementing controlled AnchorD repeats, and updating per-camera comparisons, paired differences, scene-bootstrap uncertainty, charts and the experiment/report section. Integrate Person A's mask-method section from `MASK_RESULTS.md` into the combined report. The A–E predicted-mask runs already exist; the controlled AnchorD conclusions remain pending.
 
 ## Person B review checklist
 

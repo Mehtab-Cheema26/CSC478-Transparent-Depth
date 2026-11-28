@@ -1,5 +1,7 @@
 # CSC 478 Project: How It Works and Results So Far
 
+**Review update, 2026-11-28:** AnchorD's random initialization was not controlled as a paired comparison in these runs. All F/G-involving comparisons below, including apparent benefits or harms from masking, are historical observations and remain provisional pending controlled repeats. A–E comparisons are unaffected by that initialization issue. The team has also received the 152-frame predicted-mask depth results. Read [PILOT_MASK_CONTROLS.md](PILOT_MASK_CONTROLS.md) for the current status and control cases. The dated results and figures below are retained as the original evidence.
+
 Status as of 2026-11-26 (Weeks 1-2 with oracle masks, confidence intervals, mask-edge study).
 
 ## The problem and the idea

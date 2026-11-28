@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "pilot_frames": 152,
+  "empty_frames": 14,
+  "empty_by_camera": {
+    "D435": 4,
+    "L515": 10
+  },
+  "smoke_frames": 4,
+  "source_archive": "predicted_results.zip",
+  "source_archive_sha256": "ad13bfee0f0d71b459a010aa6fa5bd785a5b645c748aae45978f607bb29e4373",
+  "source_archive_status": "Received evidence preserved outside repository; original result files remain separate",
+  "experiment_settings": {
+    "prompt": "glass",
+    "dilation_radius": 3,
+    "box_threshold": 0.3,
+    "text_threshold": 0.25,
+    "detector": "IDEA-Research/grounding-dino-tiny",
+    "segmenter": "facebook/sam2.1-hiera-small",
+    "transformers": "4.57.1",
+    "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+  },
+  "experiment_protocol_sha256": "e0bde144e21cddb5f93de4024ed53e7aafa8fd4ac8bc724d006cac581001da2a",
+  "original_pilot_manifest_sha256": "8687675134654ca5c203c0d8efea350b0d9e343acce75e0567fde66fbb162bcd",
+  "diagnostic_selection": "Empty cases and original paired nonempty example from the 13-scene pilot; no new-scene depth evaluation",
+  "artifacts": {
+    "empty_cases.csv": {
+      "algorithm": "normalized-text-sha256",
+      "sha256": "c1c160adcf3244c7bc75282b4de4d2cde67631f50830c1c8cd86d56c92fab12b"
+    },
+    "empty_frames.json": {
+      "algorithm": "canonical-json-sha256",
+      "sha256": "dfeb2e847879921a66b44179e516495f01dc0f45abc6fd2fd50702f879480e01"
+    },
+    "smoke_frames.json": {
+      "algorithm": "canonical-json-sha256",
+      "sha256": "48aa823841ce9cbc5eef2c2d39f96727e86997163f8453ffe57ee747f5ecc235"
+    },
+    "mask_preservation.json": {
+      "algorithm": "canonical-json-sha256",
+      "sha256": "b9b8d6807b0671aa80cabbc2158530d1f7228c60bc857c1a9eee10fe9278df52"
+    }
+  }
+}

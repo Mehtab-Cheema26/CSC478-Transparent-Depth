@@ -1,0 +1,30 @@
+[
+  {
+    "scene": 98,
+    "idx": 0,
+    "cam": 1,
+    "case": "empty",
+    "rationale": "Largest recorded empty-mask F/G discrepancy for this camera; diagnostic selection only"
+  },
+  {
+    "scene": 94,
+    "idx": 90,
+    "cam": 2,
+    "case": "empty",
+    "rationale": "Largest recorded empty-mask F/G discrepancy for this camera; diagnostic selection only"
+  },
+  {
+    "scene": 41,
+    "idx": 216,
+    "cam": 1,
+    "case": "nonempty",
+    "rationale": "Original paired pilot example; checks call order and resume with real mask changes"
+  },
+  {
+    "scene": 41,
+    "idx": 216,
+    "cam": 2,
+    "case": "nonempty",
+    "rationale": "Original paired pilot example; checks call order and resume with real mask changes"
+  }
+]
