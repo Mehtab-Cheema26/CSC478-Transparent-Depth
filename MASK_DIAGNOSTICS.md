@@ -1,0 +1,76 @@
+# Frozen mask pipeline diagnostics
+
+This separate `mask-diagnostics` branch adds observation of the original DINO/SAM prediction function. The prompt, thresholds, checkpoint revisions, segmentation call, box chunk size and three-pixel dilation remain fixed. No depth method or original mask is changed. The diagnostic output records which stage produced foreground during a rerun and whether the final prediction matches the saved mask.
+
+## Selected frames
+
+The default run uses the four existing pilot smoke cases: empty D435 `98_0_1`, empty L515 `94_90_2`, and nonempty paired examples `41_216_1` and `41_216_2`. These are selected diagnostic cases, not a representative sample or a new estimate of failure frequency.
+
+`--all-empty` includes all 14 known pilot empties and the same two nonempty controls, giving 16 images. All selected frames belong to the original 13 pilot scenes. This task does not launch depth evaluation on the 39 new scenes.
+
+## What is recorded
+
+Each frame has its own directory containing:
+
+| File | Meaning |
+|---|---|
+| `detector.json` | Retained DINO boxes, scores and labels, plus the top raw query scores before postprocessing |
+| `detector_boxes.jpg` | Retained boxes drawn on the RGB image |
+| `sam_box_NNN.png` | Full-resolution, undilated foreground mask for one retained box |
+| `sam_boxes.json` | Per-box foreground area, mask-logit range and SAM's predicted quality score when available |
+| `sam_union.png` | Union of all returned per-box masks before dilation |
+| `final_dilate3.png` | Final mask after the original radius-3 elliptical dilation |
+| `prediction_overlay.jpg` | Green reference-only regions, yellow overlap and red prediction-only regions |
+| `case.json` | Stage classification, scores, input hashes and pixelwise comparison with the preserved final mask |
+
+The run directory also contains fixed settings and completion status in `run.json`, environment information in `versions.json`, a combined `summary.csv` and a readable `SUMMARY.md`. Runtime errors produce a failed run status and are never converted into empty predictions.
+
+The observed stage classifications are:
+
+- `no_retained_dino_boxes`: no boxes survived the original detector postprocessing; SAM was not called.
+- `boxes_but_no_sam_foreground`: retained boxes were sent to SAM, but their processed masks contained no selected pixels.
+- `nonempty_prediction`: the union contains foreground. Individual boxes may still have empty masks.
+
+These labels describe the output path. Retained boxes may be poorly located, so an empty SAM result does not by itself prove that SAM is the underlying cause. Raw DINO query scores and SAM's predicted quality scores are not calibrated probabilities or measured ground-truth IoU.
+
+Historical intermediate outputs were not saved. A diagnostic rerun therefore describes the current fixed-setting execution. Always check `historical_mask_reproduced` and `changed_pixels`. A changed final mask limits what can be inferred about the earlier run; even matching final masks do not prove every historical intermediate was identical.
+
+## Preservation and inputs
+
+The new entry point is `code/19_diagnose_masks.py`. Its observation callback reuses `predict` in `11_predict_masks.py`; the original caller continues to run without a callback. Before and after inference, the existing CPU verifier checks all 1,948 saved mask PNGs and the frozen configuration/manifests. No files are written into the preserved mask or result folders.
+
+The selected RGB and reference-mask files are checked against the frozen acquisition receipt using size and CRC. Receipt entry signatures must also match the original protocol. An alternate `--data-root` can point to the existing expanded data directory in another checkout, without copying or downloading images.
+
+The original segmentation environment is required: the saved PyTorch version and Transformers 4.57.1. Checkpoints and processors use the original recorded revisions with `local_files_only=True`. Missing cached files cause an error rather than a download. The script checks for other active GPU compute processes before loading models and stops if one is present; coordinate GPU use with the teammate before launching.
+
+## Coordinated lab run
+
+Use a fresh checkout because the shared Git history was rewritten. The original lab checkout's venv and downloaded data can be reused by absolute path. Keep those existing folders intact.
+
+```bash
+cd "$HOME"
+git clone --branch mask-diagnostics --single-branch \
+  https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth.git CSC478-Mask-Diagnostics
+cd "$HOME/CSC478-Mask-Diagnostics"
+source "$HOME/CSC478-Transparent-Depth/venv/bin/activate"
+
+python code/19_diagnose_masks.py \
+  --data-root "$HOME/CSC478-Expansion/data_expansion_52/transcg" --check-data
+
+python -u code/19_diagnose_masks.py \
+  --data-root "$HOME/CSC478-Expansion/data_expansion_52/transcg"
+```
+
+If the diagnostic checkout already exists, inspect its status and branch before updating it. Do not clone over an existing directory or merge old history. If a teammate's GPU process is still active, coordinate its completion rather than terminating it.
+
+The first command after activation is CPU-only and creates no diagnostic output. The inference command uses four frames and prints its new output directory. Each run gets a unique directory under `diagnostics/mask_pipeline/`. A supplied `--run-name` must be a safe, unused directory name. Existing runs are never overwritten. Generated diagnostic directories are ignored by Git until their evidence is reviewed.
+
+Review the four-frame output before using `--all-empty` for the 16-frame diagnostic set during an agreed GPU reservation. Do not adjust the prompt or thresholds to make the selected examples succeed. Any future tuning requires its own development protocol and evaluation.
+
+## Offline validation
+
+```bash
+python -m unittest discover -s code -p test_mask_diagnostics.py -v
+```
+
+The tests use fake detector/SAM outputs and need no Torch installation, pretrained weights or GPU. They distinguish no-box and empty-SAM paths, check nine-box chunk mapping, confirm that observing the prediction preserves its union, reject invalid traces and changed input checksums, protect existing run directories and test the shared-GPU process check. Actual model traces and saved-mask agreement must still be verified on the lab GPU.

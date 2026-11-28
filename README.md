@@ -12,6 +12,8 @@ The separate `masks-52-scenes` branch now contains the completed **1,036-frame, 
 
 Person B has supplied the 152-frame predicted-mask depth runs for radii 0 and 3. Comparisons involving AnchorD F/G remain provisional because random initialization was not controlled between conditions. The next step is the [pilot mask preservation and control handoff](PILOT_MASK_CONTROLS.md), with 14 verified empty cases and a four-frame smoke list. `python code/18_verify_mask_handoff.py` checks all 1,948 preserved mask PNGs and the control files using CPU only. Keep depth evaluation on the 39 new scenes on hold.
 
+The separate `mask-diagnostics` branch adds [fixed-setting DINO/SAM tracing](MASK_DIAGNOSTICS.md) for selected pilot cases. It records detector boxes and per-box SAM outputs while preserving the existing masks. Lab execution requires coordinated GPU availability; this diagnostic is separate from Person B's AnchorD controls.
+
 ## Layout
 - `code/`: pipeline, alignment methods (A, B, C, C2, D, E0, E), batch runner, breakdowns, figure scripts
 - `results/lab/`: full run (152 frames, methods A-G, oracle masks, DA3 Mono): `all_oracle.csv`, breakdown tables, chart

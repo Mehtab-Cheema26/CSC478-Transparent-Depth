@@ -12,3 +12,4 @@ __pycache__/
 results/figures/frame.npz
 masks/gt*/
 data_expansion_52/
+diagnostics/mask_pipeline/
