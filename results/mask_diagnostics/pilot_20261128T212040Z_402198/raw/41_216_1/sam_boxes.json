@@ -1,0 +1,32 @@
+[
+  {
+    "box_index": 0,
+    "mask_file": "sam_box_000.png",
+    "foreground_pixels": 23268,
+    "logit_min": -32.654720306396484,
+    "logit_max": 9.517911911010742,
+    "predicted_quality": [
+      0.8812291622161865
+    ]
+  },
+  {
+    "box_index": 1,
+    "mask_file": "sam_box_001.png",
+    "foreground_pixels": 33026,
+    "logit_min": -34.78564453125,
+    "logit_max": 13.825282096862793,
+    "predicted_quality": [
+      0.9619003534317017
+    ]
+  },
+  {
+    "box_index": 2,
+    "mask_file": "sam_box_002.png",
+    "foreground_pixels": 10488,
+    "logit_min": -52.46965789794922,
+    "logit_max": 25.598243713378906,
+    "predicted_quality": [
+      0.9762986302375793
+    ]
+  }
+]

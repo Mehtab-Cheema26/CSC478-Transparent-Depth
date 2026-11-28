@@ -10,7 +10,7 @@ The default run uses the four existing pilot smoke cases: empty D435 `98_0_1`, e
 
 ## Lab observations, November 28, 2026
 
-The supplied lab terminal output reports a completed 16-frame diagnostic using commit `24931e32cba2d9a9a8282d96b9b05eb46854cfb7` on `dh2020pc03`. The run directory is `/student/cheem133/CSC478-Mask-Diagnostics/diagnostics/mask_pipeline/pilot_20261128T212040Z_402198`. The earlier four-frame smoke run also completed. The observations below are transcribed from the supplied output; the generated JSON, per-box masks and overlays have not yet been copied into this checkout for independent inspection.
+The completed 16-frame diagnostic used commit `24931e32cba2d9a9a8282d96b9b05eb46854cfb7` on `dh2020pc03`. The run directory is `/student/cheem133/CSC478-Mask-Diagnostics/diagnostics/mask_pipeline/pilot_20261128T212040Z_402198`. The earlier four-frame smoke run also completed. All 120 trace files were transferred and independently reviewed locally; the preserved traces, audit and contact sheets are in [the evidence folder](results/mask_diagnostics/pilot_20261128T212040Z_402198/FINDINGS.md).
 
 | Cases | Frames | Rerun observation | Changed pixels versus saved masks |
 |---|---:|---|---:|
@@ -20,7 +20,9 @@ The supplied lab terminal output reports a completed 16-frame diagnostic using c
 
 The pre-run and post-run preservation checks passed for all 1,948 saved masks and frozen manifests/configurations. All 16 diagnostic final masks reproduced their saved counterparts exactly.
 
-In this rerun, every known pilot empty followed the detector no-retained-box path. There was no observed case of retained boxes followed by an entirely empty SAM union. This does not establish the path for the 188 expanded-set empties, locate the cause of partial coverage, or prove that SAM would succeed with other boxes. Historical intermediate outputs were not saved. Inspect `detector.json` query scores before making a more specific claim about why no box was retained. Prompt, thresholds and dilation remain frozen; no new depth runs were performed.
+In this rerun, every known pilot empty followed the detector no-retained-box path. Their maximum query scores ranged from **0.191323 to 0.298015**, all below the fixed **0.30** box threshold. The pinned processor retains only scores strictly greater than that threshold, before extracting text labels. Thus the box-score filter alone accounts for zero retained boxes in these cases; the 0.25 text threshold and SAM were not reached for any candidate box. See the [Transformers 4.57.1 postprocessor](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/grounding_dino/processing_grounding_dino.py).
+
+There was no observed case of retained boxes followed by an entirely empty SAM union. This does not establish the path for the 188 expanded-set empties, locate the cause of partial coverage, or prove that SAM would succeed with other boxes. Historical intermediate outputs were not saved. Clutter and oblique views are visible in the images but were not isolated experimentally as causes of low scores. Prompt, thresholds and dilation remain frozen; no new depth runs were performed.
 
 ## What is recorded
 

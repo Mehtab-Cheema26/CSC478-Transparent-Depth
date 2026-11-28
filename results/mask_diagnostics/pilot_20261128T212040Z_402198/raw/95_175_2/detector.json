@@ -1,0 +1,109 @@
+{
+  "retained_count": 0,
+  "retained_boxes": [],
+  "negative_infinity_token_logits": 226800,
+  "queries_without_finite_token_logits": 0,
+  "top_raw_queries": [
+    {
+      "query": 0,
+      "max_token_score": 0.27870118618011475,
+      "normalized_center_xywh": [
+        0.8291066884994507,
+        0.3511533737182617,
+        0.3398769497871399,
+        0.5533190369606018
+      ]
+    },
+    {
+      "query": 2,
+      "max_token_score": 0.2632356882095337,
+      "normalized_center_xywh": [
+        0.7134684324264526,
+        0.3205335736274719,
+        0.571728527545929,
+        0.6205870509147644
+      ]
+    },
+    {
+      "query": 1,
+      "max_token_score": 0.20092973113059998,
+      "normalized_center_xywh": [
+        0.5372945070266724,
+        0.5028271079063416,
+        0.17615161836147308,
+        0.3233111798763275
+      ]
+    },
+    {
+      "query": 4,
+      "max_token_score": 0.14273251593112946,
+      "normalized_center_xywh": [
+        0.8655228018760681,
+        0.4088743329048157,
+        0.08998377621173859,
+        0.12410176545381546
+      ]
+    },
+    {
+      "query": 5,
+      "max_token_score": 0.13371329009532928,
+      "normalized_center_xywh": [
+        0.551494836807251,
+        0.5460123419761658,
+        0.1397884339094162,
+        0.23646192252635956
+      ]
+    },
+    {
+      "query": 14,
+      "max_token_score": 0.11490706354379654,
+      "normalized_center_xywh": [
+        0.5012209415435791,
+        0.49898189306259155,
+        0.9946302175521851,
+        0.9941873550415039
+      ]
+    },
+    {
+      "query": 9,
+      "max_token_score": 0.11446938663721085,
+      "normalized_center_xywh": [
+        0.9104220867156982,
+        0.3246099650859833,
+        0.17581260204315186,
+        0.16624268889427185
+      ]
+    },
+    {
+      "query": 3,
+      "max_token_score": 0.10159634798765182,
+      "normalized_center_xywh": [
+        0.7710995674133301,
+        0.3484736382961273,
+        0.45576438307762146,
+        0.557012140750885
+      ]
+    },
+    {
+      "query": 23,
+      "max_token_score": 0.09548046439886093,
+      "normalized_center_xywh": [
+        0.8357353806495667,
+        0.4919208288192749,
+        0.32625293731689453,
+        0.26886269450187683
+      ]
+    },
+    {
+      "query": 230,
+      "max_token_score": 0.0952383428812027,
+      "normalized_center_xywh": [
+        0.5507932901382446,
+        0.5699608325958252,
+        0.13662344217300415,
+        0.18728183209896088
+      ]
+    }
+  ],
+  "raw_query_note": "Maximum token scores before postprocessing; not calibrated object probabilities or a threshold-tuning recommendation"
+}

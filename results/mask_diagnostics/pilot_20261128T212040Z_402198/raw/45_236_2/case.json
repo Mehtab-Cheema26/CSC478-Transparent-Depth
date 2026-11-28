@@ -1,0 +1,19 @@
+{
+  "scene": 45,
+  "idx": 236,
+  "cam": 2,
+  "camera": "L515",
+  "rgb_sha256": "5ef004eff46352e16663be9c4e01e4b64cd6000d841c97c5220e6cfaecdcc4f3",
+  "reference_sha256": "e8c8c502fc9c960bf2aac0203690ba3bad24b46cd957ea5af61f4e6a9c4c60b8",
+  "stage_outcome": "no_retained_dino_boxes",
+  "detector_boxes": 0,
+  "empty_sam_boxes": 0,
+  "raw_foreground_pixels": 0,
+  "final_foreground_pixels": 0,
+  "saved_foreground_pixels": 0,
+  "changed_pixels": 0,
+  "historical_mask_reproduced": true,
+  "iou": 0.0,
+  "precision": 0.0,
+  "recall": 0.0
+}

@@ -1,0 +1,7 @@
+{
+  "torch": "2.8.0+cu126",
+  "transformers": "4.57.1",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "reported_detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "reported_segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+}
