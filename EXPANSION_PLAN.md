@@ -47,7 +47,7 @@ The selection contains **4,145 original files**, totaling **2,325,409,630 bytes 
 
 ## Coordinated lab steps
 
-Run these commands **on `dh2020pc03`**. They create a separate checkout and reuse the installed Python 3.12 venv and cached models. Run the commands in the lab SSH terminal and verify each stage's output before continuing. If `$HOME/CSC478-Expansion` already exists, stop before cloning over it and inspect that checkout first.
+Run these commands **on `dh2020pc03`** in the lab SSH terminal. They create a separate checkout and reuse the installed Python 3.12 venv and cached models. Verify each stage's output before continuing. If `$HOME/CSC478-Expansion` already exists, stop before cloning over it and inspect that checkout first.
 
 ```bash
 cd "$HOME"
