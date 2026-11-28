@@ -12,3 +12,6 @@ __pycache__/
 results/figures/frame.npz
 masks/gt*/
 data_expansion_52/
+
+# raw output of controlled AnchorD runs (published separately once reviewed)
+results/anchord_controlled/
