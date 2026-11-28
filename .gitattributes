@@ -1,2 +1,4 @@
 # Preserve transferred diagnostic evidence byte for byte on every platform.
 results/mask_diagnostics/**/raw/** -text whitespace=cr-at-eol
+reports/*.pdf binary
+reports/*.docx binary

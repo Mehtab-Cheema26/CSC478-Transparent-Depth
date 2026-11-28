@@ -12,7 +12,7 @@ The separate `masks-52-scenes` branch now contains the completed **1,036-frame, 
 
 Person B has supplied the 152-frame predicted-mask depth runs for radii 0 and 3. Comparisons involving AnchorD F/G remain provisional because random initialization was not controlled between conditions. The next step is the [pilot mask preservation and control handoff](PILOT_MASK_CONTROLS.md), with 14 verified empty cases and a four-frame smoke list. `python code/18_verify_mask_handoff.py` checks all 1,948 preserved mask PNGs and the control files using CPU only. Keep depth evaluation on the 39 new scenes on hold.
 
-The separate `mask-diagnostics` branch adds [fixed-setting DINO/SAM tracing](MASK_DIAGNOSTICS.md) for selected pilot cases. It records detector boxes and per-box SAM outputs while preserving the existing masks. Lab execution requires coordinated GPU availability; this diagnostic is separate from Person B's AnchorD controls.
+The separate `mask-diagnostics` branch contains the completed [fixed-setting pilot DINO/SAM diagnosis](MASK_DIAGNOSTICS.md). All 14 pilot empties had strongest query scores below the 0.30 box threshold, so SAM was never called. All 16 diagnostic masks, including two nonempty controls, reproduced the originals exactly. The updated [illustrated PDF](reports/Person_A_Expanded_Findings.pdf) and [Word report](reports/Person_A_Expanded_Findings.docx) include the score chart, trace overlays and provisional AnchorD status. The 188 expanded-set empties have not all been traced.
 
 ## Layout
 - `code/`: pipeline, alignment methods (A, B, C, C2, D, E0, E), batch runner, breakdowns, figure scripts
@@ -47,7 +47,7 @@ bash run_mask_study.sh                                                      # er
 python 05_run_all_da3.py --device cuda --mask-dir ../masks/gdino_sam2_glass_dilate3 --skip-f   # final predicted masks
 python 10_mask_study.py                                                     # compare every condition with the oracle run
 ```
-`--skip-f` is safe because AnchorD without a mask does not change; F is taken from the oracle run. `python test_stats.py` checks the bootstrap and mask loading.
+These commands record the original single-run workflow. `--skip-f` borrows F from the earlier oracle run, whose random initialization was not matched to G. F/G differences from this workflow are provisional; use the [controlled pilot checklist](PILOT_MASK_CONTROLS.md) and fresh controlled F results for the repeated-seed comparison. `python test_stats.py` checks the bootstrap and mask loading.
 
 ## Week 3 work split
 
@@ -55,7 +55,7 @@ python 10_mask_study.py                                                     # co
 The experiments code and mask-edge results are on `main`, so pull before you start.
 - Save your masks as `masks/<method>/<scene>_<idx>_<cam>.png`: one per frame in the manifest, single-channel, 1280x720, nonzero = glass.
 - If you find no glass in a frame, still save an all-black mask.
-- In our edge test, growing the correct masks cost method D little but made AnchorD with the mask (G) slightly worse. Details are in [REPORT.md](REPORT.md#what-if-the-mask-edges-are-wrong).
+- The earlier edge test found little change for method D; its AnchorD G comparisons remain provisional because initialization was not controlled. Details are in [REPORT.md](REPORT.md#what-if-the-mask-edges-are-wrong).
 - Let's agree on one dilation amount, used for every method, before testing your masks.
 
 **Shared interface:** predicted masks are saved as `masks/<method>/<scene>_<idx>_<cam>.png`, one per manifest frame, 1280x720, nonzero = glass. `<method>` is a name such as `gdino_sam2` or `gt_dilate5`.

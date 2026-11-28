@@ -29,7 +29,21 @@ Among the 620 nonempty new-scene predictions, mean IoU is 43.50%, precision is 9
 
 ![Empty prediction rates and scores conditional on nonempty predictions](reports/figures/expanded_52/failure_diagnostics.png)
 
-Saved final masks do not contain the intermediate detector boxes or individual SAM masks. An empty final mask cannot therefore be assigned conclusively to the detector or segmenter. The observations support both empty-output and partial-coverage failure modes, without establishing their internal causes.
+The original saved final masks did not retain the intermediate detector boxes or individual SAM masks. A later fixed-setting rerun traced all 14 known pilot empties and two nonempty controls, as described below. The 188 expanded-set empties have not all been traced; the cohort scores alone do not identify their internal causes.
+
+## Pilot empty-mask diagnosis
+
+The 16-frame diagnostic reproduced every saved final mask exactly. All 14 pilot empties (four D435, ten L515) had zero retained DINO boxes, so SAM was never called. Their strongest raw query scores ranged from **0.191323 to 0.298015**, all below the fixed **0.30 box threshold**. The pinned processor accepts a candidate only when its maximum sigmoid token score is greater than the box threshold, before extracting text labels. This model score is not accuracy, IoU or a calibrated probability.
+
+![Strongest query scores for all 16 diagnostic frames](reports/figures/expanded_52/pilot_detector_scores.png)
+
+The two nonempty controls retained three and one boxes and produced 63,673 and 34,104 final foreground pixels. Their recalls remained 49.59% and 42.95%, so producing a mask does not establish complete coverage. There was no observed retained-box/entirely-empty-SAM outcome in these selected pilot cases.
+
+![Pilot diagnostic overlays with two empties and two nonempty controls](reports/figures/expanded_52/pilot_diagnostic_examples.png)
+
+These observations concern the current rerun; historical intermediate outputs are unavailable. They explain the pilot no-box path, not why the model assigned low scores, whether lowering a threshold would improve accuracy, or the path for every expanded-set empty. Clutter and oblique views are visible but have not been isolated as causal factors. The prompt, thresholds, dilation and reference masks remain fixed.
+
+The [diagnostic findings and evidence](results/mask_diagnostics/pilot_20261128T212040Z_402198/FINDINGS.md) include all 120 original trace files, SHA-256 inventory, detector scores and an independent CPU audit. That audit checked case/run/CSV consistency, per-box unions, dilation and final-mask equality. All 1,948 preserved mask PNGs and frozen configurations passed the lab preservation checks before and after inference. See [MASK_DIAGNOSTICS.md](MASK_DIAGNOSTICS.md) for reproduction details.
 
 ## Camera comparison
 
@@ -69,7 +83,9 @@ Prompt glass; dilation radius 3 pixels using a 7 by 7 elliptical kernel; box thr
 
 Released reference masks retain the dotted tracking attachments. Their optical transparency and contribution to the score deficit remain unresolved. No reference region was removed or relabeled. See [marker audit](MARKER_AUDIT.md).
 
-The expansion mask evaluation is complete. Person B subsequently supplied both 152-frame predicted-mask depth runs in `predicted_results.zip`. Their A–E comparisons are usable, while F/G-involving comparisons remain provisional because initialization was not controlled between conditions. See [PILOT_MASK_CONTROLS.md](PILOT_MASK_CONTROLS.md) for the review, preservation fingerprints and diagnostic cases. The next depth task is controlled pilot checks and repeated-seed AnchorD comparisons. Keep depth on the 39 new scenes on hold and retain this fixed mask configuration.
+The expansion mask evaluation and pilot empty-mask diagnosis are complete. Person B supplied both 152-frame predicted-mask depth runs in `predicted_results.zip`. With primary radius-3 masks, D versus C reduces L515 glass MAE from 20.66 to 15.34 cm; D has lower scene-average error in all 13 pilot scenes. On D435, D is worse: 1.67 versus 1.04 cm. These global A–E comparisons are unaffected by the AnchorD initialization issue.
+
+**All F/G-involving comparisons remain provisional**, including earlier oracle comparisons and comparisons between G mask conditions. The earlier AnchorD calls received different random starting estimates. On L515 empty-mask cases, where masking changes no inputs, F/G MAE differed by up to 3.8941 cm. Await controlled per-frame/per-seed, empty-input, call-order and resume checks followed by the agreed repeated-seed pilot. See [PILOT_MASK_CONTROLS.md](PILOT_MASK_CONTROLS.md) for the review and control checklist. Keep depth on the 39 new scenes on hold and retain the fixed mask configuration.
 
 Useful artifacts include [all per-frame scores](results/predicted_masks/expanded_52_glass_dilate3/per_frame.csv), [all metric intervals](results/expanded_52/mask_quality.csv), [failure counts](results/expanded_52/failure_counts.csv), [per-scene scores](results/expanded_52/per_scene.csv), and the [lab procedure](EXPANSION_PLAN.md). The original pilot report remains available separately.
 

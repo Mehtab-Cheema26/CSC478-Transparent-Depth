@@ -43,7 +43,7 @@ Dataset paths in the CSV are relative to the directory containing `sceneN/` fold
 
 ## Empty mask observations
 
-All 14 cases have zero predicted foreground and a positive reference foreground area. They comprise four D435 and ten L515 frames. Both mask variants are empty for every listed case. Their existence does not identify whether the detector or segmenter caused each empty output.
+All 14 cases have zero predicted foreground and a positive reference foreground area. They comprise four D435 and ten L515 frames. Both mask variants are empty for every listed case. A later [fixed-setting diagnostic rerun](MASK_DIAGNOSTICS.md) found no retained DINO boxes in all 14, with strongest query scores below 0.30; SAM was never called. All final masks reproduced exactly. Historical intermediates were not saved, and this pilot diagnosis does not establish the path for every expanded-set empty or fix the separate AnchorD initialization issue.
 
 The received results reproduce an absolute F/G MAE gap of up to 3.8941 cm on L515 empty-mask cases. Matching inputs and controlled initialization should remove a mask-induced difference when the mask itself changes no sensor pixels. The raw depth arrays, initial states and installed AnchorD revision were not included in the ZIP, so the rerun should explicitly compare its arrays and record that metadata.
 
