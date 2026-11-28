@@ -82,6 +82,21 @@ python code/14_summarize_expansion.py
 
 The full mask command resumes existing expansion masks with matching configuration. An interrupted download can be restarted with `--download`. A leftover `.download` file from a hard termination requires inspection before removing that one incomplete file. Never clear pilot folders to resume.
 
+## Overnight alternative
+
+For the user's requested unattended overnight run, the following launcher performs the CUDA check, download, verification, two-frame inference, full mask batch and both cohort reports in sequence. A command failure stops the job and records the failing stage. Once the two-frame command succeeds, it proceeds automatically with the agreed settings. Visual review happens in the morning and does not tune this experiment. No depth command is included.
+
+After cloning this branch and checking available home space, launch from any lab terminal. This starts a separate detached tmux session, including when your terminal is already inside tmux.
+
+```bash
+tmux new-session -d -s masks52 'cd "$HOME/CSC478-Expansion" && bash code/run_expansion_overnight.sh'
+cat "$HOME/CSC478-Expansion/results/expanded_52/overnight_status.txt"
+```
+
+The status file may take a moment to appear. It reports `RUNNING`, `COMPLETE` or `FAILED` and names the timestamped log. After confirming it is running, disconnecting SSH does not interrupt tmux. Do not start a second copy while this job is running.
+
+In the morning, read the same status file and `results/expanded_52/MASK_QUALITY.md`. If it reports failure, share the status and the end of the named log. Resume only after identifying the cause. A machine reboot or forced termination can leave the last status at `RUNNING`; also check `tmux has-session -t masks52` when interpreting it.
+
 ## Reporting and next decision
 
 The report produces six rows covering new-39 and all-52 cohorts, each for D435, L515 and overall. It requires complete frame coverage, reports mean per-frame IoU, precision and recall, empty predictions and approximate 95% scene-bootstrap intervals using 10,000 replicates with seed 0. It does not calculate metrics by pooling every foreground pixel across images.
