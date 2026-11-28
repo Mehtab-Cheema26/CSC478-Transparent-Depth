@@ -42,7 +42,7 @@ def read_rows(path):
 
 def file_digest(path):
     data = path.read_bytes()
-    if path.suffix in (".json", ".csv", ".md", ".txt"):
+    if path.suffix in (".json", ".jsonl", ".csv", ".md", ".txt"):
         data = data.replace(b"\r\n", b"\n")
     return hashlib.sha256(data).hexdigest()
 

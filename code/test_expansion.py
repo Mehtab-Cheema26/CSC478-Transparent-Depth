@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -62,6 +63,32 @@ class SelectionTests(unittest.TestCase):
 
 
 class IdentityTests(unittest.TestCase):
+    def test_jsonl_digest_is_portable_without_changing_content(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "scores.jsonl"
+            lf = b'{"mae":0.1}\n{"mae":0.2}\n'
+            path.write_bytes(lf)
+            expected = frozen.file_digest(path)
+            path.write_bytes(lf.replace(b"\n", b"\r\n"))
+            self.assertEqual(frozen.file_digest(path), expected)
+            path.write_bytes(b'{"mae":0.3}\n')
+            self.assertNotEqual(frozen.file_digest(path), expected)
+
+    def test_committed_git_blobs_match_all_protected_hashes(self):
+        protocol = json.loads((ROOT / frozen.PROTOCOL_PATH).read_text())
+        protected = protocol["protected_pilot_files"]
+        requests = "".join(f"HEAD:{name}\n" for name in protected).encode()
+        output = subprocess.check_output(["git", "cat-file", "--batch"], input=requests, cwd=ROOT)
+        offset = 0
+        for relative, expected in protected.items():
+            end = output.index(b"\n", offset)
+            size = int(output[offset:end].split()[-1])
+            payload = output[end + 1:end + 1 + size]
+            offset = end + size + 2
+            if Path(relative).suffix in (".json", ".jsonl", ".csv", ".md", ".txt"):
+                payload = payload.replace(b"\r\n", b"\n")
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), expected, relative)
+
     def test_committed_protocol_preserves_every_pilot_artifact(self):
         protocol, rows = frozen.load_protocol(ROOT, ROOT / frozen.PROTOCOL_PATH)
         self.assertEqual(len(rows), 1036)
