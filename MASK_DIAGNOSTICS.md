@@ -8,6 +8,20 @@ The default run uses the four existing pilot smoke cases: empty D435 `98_0_1`, e
 
 `--all-empty` includes all 14 known pilot empties and the same two nonempty controls, giving 16 images. All selected frames belong to the original 13 pilot scenes. This task does not launch depth evaluation on the 39 new scenes.
 
+## Lab observations, November 28, 2026
+
+The supplied lab terminal output reports a completed 16-frame diagnostic using commit `24931e32cba2d9a9a8282d96b9b05eb46854cfb7` on `dh2020pc03`. The run directory is `/student/cheem133/CSC478-Mask-Diagnostics/diagnostics/mask_pipeline/pilot_20261128T212040Z_402198`. The earlier four-frame smoke run also completed. The observations below are transcribed from the supplied output; the generated JSON, per-box masks and overlays have not yet been copied into this checkout for independent inspection.
+
+| Cases | Frames | Rerun observation | Changed pixels versus saved masks |
+|---|---:|---|---:|
+| All known pilot empties (4 D435, 10 L515) | 14 | Zero retained DINO boxes; SAM was never called | 0 in every frame |
+| Nonempty control `41_216_1` (D435) | 1 | 3 retained boxes; 63,673 final foreground pixels | 0 |
+| Nonempty control `41_216_2` (L515) | 1 | 1 retained box; 34,104 final foreground pixels | 0 |
+
+The pre-run and post-run preservation checks passed for all 1,948 saved masks and frozen manifests/configurations. All 16 diagnostic final masks reproduced their saved counterparts exactly.
+
+In this rerun, every known pilot empty followed the detector no-retained-box path. There was no observed case of retained boxes followed by an entirely empty SAM union. This does not establish the path for the 188 expanded-set empties, locate the cause of partial coverage, or prove that SAM would succeed with other boxes. Historical intermediate outputs were not saved. Inspect `detector.json` query scores before making a more specific claim about why no box was retained. Prompt, thresholds and dilation remain frozen; no new depth runs were performed.
+
 ## What is recorded
 
 Each frame has its own directory containing:
@@ -33,7 +47,7 @@ The observed stage classifications are:
 
 These labels describe the output path. Retained boxes may be poorly located, so an empty SAM result does not by itself prove that SAM is the underlying cause. Raw DINO query scores and SAM's predicted quality scores are not calibrated probabilities or measured ground-truth IoU.
 
-DINO's masked and padded text logits deliberately contain negative infinity, which maps to a zero sigmoid score. The logger accepts and counts those positions while still rejecting NaN or positive infinity. It records query scores and counts as finite JSON values. See the pinned [Transformers 4.57.1 contrastive embedding implementation](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/grounding_dino/modeling_grounding_dino.py). An initial lab diagnostic attempt stopped because the logger incorrectly rejected this normal padding; it produced no completed case classifications. Rerun after updating this branch, retaining the failed run directory.
+DINO's masked and padded text logits deliberately contain negative infinity, which maps to a zero sigmoid score. The logger accepts and counts those positions while still rejecting NaN or positive infinity. It records query scores and counts as finite JSON values. See the pinned [Transformers 4.57.1 contrastive embedding implementation](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/grounding_dino/modeling_grounding_dino.py). An initial lab diagnostic attempt stopped because the logger incorrectly rejected this normal padding; it produced no completed case classifications. The corrected logger was used for both completed runs above; retain the failed run directory as a separate record.
 
 Historical intermediate outputs were not saved. A diagnostic rerun therefore describes the current fixed-setting execution. Always check `historical_mask_reproduced` and `changed_pixels`. A changed final mask limits what can be inferred about the earlier run; even matching final masks do not prove every historical intermediate was identical.
 
