@@ -8,6 +8,8 @@ Person A's 152-frame pilot pipeline, three-prompt comparison at dilation radii 0
 
 The illustrated findings report is available as a [PDF](reports/Person_A_Findings.pdf) and an [editable Word document](reports/Person_A_Findings.docx), with charts, camera comparisons, and captioned failure examples.
 
+The separate `masks-52-scenes` branch prepares a frozen **1,036-frame, 52-scene mask expansion**, retaining the pilot artifacts and reporting the 39 new scenes separately. Start with [EXPANSION_PLAN.md](EXPANSION_PLAN.md) for the settings, isolated paths and coordinated lab commands. New depth runs remain on hold pending review of the pilot predicted-mask comparisons. The marker fixture question is tracked in [MARKER_AUDIT.md](MARKER_AUDIT.md).
+
 ## Layout
 - `code/`: pipeline, alignment methods (A, B, C, C2, D, E0, E), batch runner, breakdowns, figure scripts
 - `results/lab/`: full run (152 frames, methods A-G, oracle masks, DA3 Mono): `all_oracle.csv`, breakdown tables, chart

@@ -11,3 +11,4 @@ __pycache__/
 *.log
 results/figures/frame.npz
 masks/gt*/
+data_expansion_52/
