@@ -45,7 +45,9 @@ class MaskTrace:
             scores = array(detections["scores"]).tolist()
             if len(scores) != len(boxes):
                 raise ValueError("Detector score/box count mismatch")
-            labels = detections.get("text_labels", detections.get("labels", []))
+            labels = detections.get("text_labels")
+            if labels is None:
+                labels = detections.get("labels", [])
             if labels is None:
                 labels = []
             if hasattr(labels, "cpu"):
@@ -57,9 +59,16 @@ class MaskTrace:
             raw = getattr(payload["outputs"], "logits", None)
             if raw is not None:
                 logits = array(raw)[0]
-                if not np.isfinite(logits).all():
+                # GroundingDinoContrastiveEmbedding intentionally fills masked
+                # and padded text positions with -inf in Transformers 4.57.1.
+                # Its sigmoid is exactly zero; NaN and +inf remain errors.
+                if np.isnan(logits).any() or np.isposinf(logits).any():
                     raise ValueError("Nonfinite detector logits")
-                max_scores = 1 / (1 + np.exp(-np.clip(logits.max(axis=-1), -80, 80)))
+                maxima = logits.max(axis=-1)
+                max_scores = 1 / (1 + np.exp(-np.clip(maxima, -80, 80)))
+                max_scores[np.isneginf(maxima)] = 0
+                self.detector["negative_infinity_token_logits"] = int(np.isneginf(logits).sum())
+                self.detector["queries_without_finite_token_logits"] = int(np.isneginf(maxima).sum())
                 order = np.argsort(-max_scores, kind="stable")[:10]
                 candidates = getattr(payload["outputs"], "pred_boxes", None)
                 candidates = array(candidates)[0] if candidates is not None else None

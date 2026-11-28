@@ -93,7 +93,10 @@ class Sam:
 
 def run_prediction(image, boxes, empty, trace=None):
     processor = DetectorProcessor(boxes)
-    detector = lambda **kwargs: SimpleNamespace(logits=Tensor(np.full((1, max(1, len(boxes)), 4), -2, dtype=np.float32)))
+    # Match real DINO output: finite text scores followed by -inf padding.
+    logits = np.full((1, max(1, len(boxes)), 256), -np.inf, dtype=np.float32)
+    logits[..., :4] = -2
+    detector = lambda **kwargs: SimpleNamespace(logits=Tensor(logits))
     sam = Sam(empty)
     args = SimpleNamespace(prompt="glass", device="cpu", box_threshold=.3, text_threshold=.25)
     with patch.dict(sys.modules, {"torch": SimpleNamespace(inference_mode=contextlib.nullcontext)}):
@@ -149,9 +152,34 @@ class TraceTests(unittest.TestCase):
             trace.finish(self.zero, self.reference, self.zero, 3)
 
     def test_nonfinite_logits_are_errors_not_empty_predictions(self):
-        trace = MaskTrace(self.root / "invalid", self.image)
-        with self.assertRaisesRegex(ValueError, "Nonfinite detector"):
-            trace("detector", dict(boxes=[], detections=dict(scores=Tensor([])), outputs=SimpleNamespace(logits=Tensor([[[np.nan]]]))))
+        for index, invalid in enumerate((np.nan, np.inf)):
+            with self.subTest(invalid=invalid):
+                trace = MaskTrace(self.root / f"invalid_{index}", self.image)
+                with self.assertRaisesRegex(ValueError, "Nonfinite detector"):
+                    trace("detector", dict(boxes=[], detections=dict(scores=Tensor([])),
+                          outputs=SimpleNamespace(logits=Tensor([[[invalid, -np.inf]]]))))
+
+    def test_padded_detector_logits_have_zero_probability_and_valid_json(self):
+        trace = MaskTrace(self.root / "padded", self.image)
+        logits = [[[0, -np.inf, -2], [-np.inf, -np.inf, -np.inf]]]
+        trace("detector", dict(boxes=[], detections=dict(scores=Tensor([])),
+              outputs=SimpleNamespace(logits=Tensor(logits))))
+        saved = json.loads((trace.folder / "detector.json").read_text())
+        self.assertEqual(saved["negative_infinity_token_logits"], 4)
+        self.assertEqual(saved["queries_without_finite_token_logits"], 1)
+        self.assertEqual([row["max_token_score"] for row in saved["top_raw_queries"]], [.5, 0])
+
+    def test_text_labels_do_not_access_deprecated_labels_fallback(self):
+        class Detections(dict):
+            def get(self, key, default=None):
+                if key == "labels":
+                    raise AssertionError("Deprecated labels accessed despite text_labels")
+                return super().get(key, default)
+
+        trace = MaskTrace(self.root / "labels", self.image)
+        trace("detector", dict(boxes=[[1, 1, 2, 2]],
+              detections=Detections(scores=Tensor([.8]), text_labels=["glass"]), outputs=SimpleNamespace()))
+        self.assertEqual(trace.detector["retained_boxes"][0]["label"], "glass")
 
 
 class PreflightTests(unittest.TestCase):

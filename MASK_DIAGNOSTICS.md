@@ -33,6 +33,8 @@ The observed stage classifications are:
 
 These labels describe the output path. Retained boxes may be poorly located, so an empty SAM result does not by itself prove that SAM is the underlying cause. Raw DINO query scores and SAM's predicted quality scores are not calibrated probabilities or measured ground-truth IoU.
 
+DINO's masked and padded text logits deliberately contain negative infinity, which maps to a zero sigmoid score. The logger accepts and counts those positions while still rejecting NaN or positive infinity. It records query scores and counts as finite JSON values. See the pinned [Transformers 4.57.1 contrastive embedding implementation](https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/grounding_dino/modeling_grounding_dino.py). An initial lab diagnostic attempt stopped because the logger incorrectly rejected this normal padding; it produced no completed case classifications. Rerun after updating this branch, retaining the failed run directory.
+
 Historical intermediate outputs were not saved. A diagnostic rerun therefore describes the current fixed-setting execution. Always check `historical_mask_reproduced` and `changed_pixels`. A changed final mask limits what can be inferred about the earlier run; even matching final masks do not prove every historical intermediate was identical.
 
 ## Preservation and inputs
