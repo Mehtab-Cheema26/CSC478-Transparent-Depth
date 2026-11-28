@@ -1,6 +1,14 @@
 # Person A results and Person B continuation
 
-Person A completed the predicted-mask pipeline and the 152-frame pilot mask evaluation. The working input for the pilot depth methods is `masks/gdino_sam2_glass_dilate3/`. Person B can evaluate these masks while the team agrees on the broader evaluation scope. The results are published on the `masks` branch.
+Person A completed the predicted-mask pipeline, the 152-frame pilot mask evaluation and the frozen 1,036-frame expansion across all 52 test scenes. The working input for the pilot depth methods remains `masks/gdino_sam2_glass_dilate3/`. The expansion is on the separate `masks-52-scenes` branch. New depth runs remain on hold pending review of the pilot predicted-mask comparisons.
+
+## Completed expansion
+
+Read [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) and the [illustrated expansion report](reports/Person_A_Expanded_Findings.pdf). On the 39 scenes excluded from pilot prompt selection, 780 frames have mean IoU 34.58% [28.88, 40.62], precision 72.82% and recall 36.16%. There are 160 empty predictions. Among the 620 nonempty predictions, precision is 91.61% but recall remains 45.49%. The all-52 mean IoU is 36.65% across 1,036 frames. All 152 repeated pilot predictions match their originals pixel for pixel.
+
+The expanded masks are in `masks/expanded_52_glass_dilate3/`, with their own frame list at `manifests/transcg_52.json`. Do not replace the original `manifest.json`. `results/expanded_52/` contains both cohort reports, all metric intervals, failure counts, per-scene results, exploratory paired camera contrasts and validation details. `python code/17_analyze_expansion.py` regenerates the extra diagnostic tables. The `glass` prompt, radius 3, thresholds 0.30/0.25, checkpoints and reference masks remain fixed. Intermediate detection boxes were not saved, so failures cannot yet be attributed conclusively to one model. The original pilot depth continuation below describes commands for use only after the team's comparison review; check Person B's actual branch/results before rerunning work.
+
+The published `experiments` branch was inspected on 2026-11-28 at commit `e2c0f48367be6990161e20a74726a739ed6d92a2`. It contains oracle depth outputs, the reference-mask erosion/dilation study and confidence-interval tooling. No saved predicted-mask depth CSV was found in that branch. Person B may have unpublished lab results; obtain those before duplicating a run. No new depth experiments were launched during this review.
 
 ## Pilot scope and remaining evaluation
 

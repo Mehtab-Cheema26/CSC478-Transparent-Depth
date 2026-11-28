@@ -6,7 +6,7 @@ Grounding DINO Tiny and SAM 2.1 Small produced masks for all 152 manifest frames
 
 This is the inherited 152-frame comparison subset specified in the README. It covers 78 viewpoints across 13 TransCG test scenes, with six sampled viewpoints per scene and 76 available images per camera. The sampling code uses a fixed seed and selects from test scenes available in the downloaded archives. Statistical sufficiency and representativeness across the full benchmark have yet to be established. [Sampling code](code/01_make_manifest.py).
 
-The completed work is the pilot mask experiment. Expanded scene coverage, the proposal's ClearGrasp evaluation, and the downstream depth experiments remain separate project work. A possible expansion to all 52 official TransCG test scenes was discussed, with ten viewpoints per scene and both cameras, approximately 1,040 frames before missing images. This is a proposed coverage design. Its scope awaits a team decision and execution. The original manifest is retained as the matched pilot baseline.
+This report retains the pilot mask experiment. The subsequently completed expansion evaluates 1,036 frames from all 52 official test scenes with frozen settings and separate outputs. Read [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) for its 39-new-scene and all-52 results. The original manifest remains the matched pilot baseline. The proposal's ClearGrasp evaluation and downstream depth comparisons remain separate work; new depth runs are on hold pending review of the pilot predicted-mask comparisons.
 
 ## Method and evaluation
 

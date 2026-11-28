@@ -1,6 +1,6 @@
 # Frozen 52-scene mask expansion
 
-Prepared on 2026-11-28 on branch `masks-52-scenes`. Mask inference and depth experiments for this expansion have not been run during preparation.
+Completed on 2026-11-28 on branch `masks-52-scenes`. All 1,036 masks and both cohort reports were generated on `dh2020pc03` and reviewed locally. New-scene mean IoU is 34.58% [28.88, 40.62]; all-52 mean IoU is 36.65% [31.63, 41.89]. All 152 repeated pilot predictions match the originals pixel for pixel. See [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) for findings, examples and validation. The procedure below records the frozen experiment. New depth runs remain on hold.
 
 ## Scope and preservation
 
@@ -112,4 +112,4 @@ py -3.13 -m unittest discover -s code -p test_expansion.py -v
 py -3.13 -m unittest discover -s code -p test_acquire_transcg.py -v
 ```
 
-Preparation reads remote ZIP indexes without downloading the selected image files. Offline tests cover selection, frozen run identity, pilot artifact preservation, acquisition resume and separate cohort reporting. Lab GPU inference on this new frame list remains pending.
+Preparation reads remote ZIP indexes without downloading the selected image files. Offline tests cover selection, frozen run identity, pilot artifact preservation, acquisition resume and separate cohort reporting. Lab GPU inference completed successfully. The copied result bundle passed local checks for all 1,036 masks, score arithmetic, summaries, intervals and pilot reproduction. Raw reference images remain on the lab machine. `python code/17_analyze_expansion.py` regenerates the additional failure counts, per-scene means and exploratory paired camera contrasts from the saved scores without model inference.

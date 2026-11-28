@@ -1,0 +1,27 @@
+{
+  "protocol_sha256": "e0bde144e21cddb5f93de4024ed53e7aafa8fd4ac8bc724d006cac581001da2a",
+  "bundle_sha256": "8d8e723ae201356b83b7f029478bc340bbd4dff1a0a11bf8c4c5f165284c975b",
+  "frames": 1036,
+  "masks_verified": 1036,
+  "dimensions": [
+    720,
+    1280
+  ],
+  "binary_values": [
+    0,
+    255
+  ],
+  "score_checks": "Predicted pixel counts and stored TP/precision/IoU arithmetic verified; raw reference PNGs absent from review bundle",
+  "summary_and_scene_bootstrap_checks": "All six group rows and intervals reproduced",
+  "acquisition_receipt_files": 4145,
+  "pilot_masks_reproduced_exactly": 152,
+  "pilot_mask_differences": [],
+  "pilot_protected_files_verified": 1023,
+  "model_versions": {
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+  },
+  "acquisition_receipt_checks": "All 4,145 unique expected paths, extracted sizes and frozen per-archive entry signatures match"
+}

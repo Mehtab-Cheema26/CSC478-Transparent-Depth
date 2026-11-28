@@ -1,0 +1,14 @@
+{
+  "prompt": "glass",
+  "dilation_radius": 3,
+  "box_threshold": 0.3,
+  "text_threshold": 0.25,
+  "detector": "IDEA-Research/grounding-dino-tiny",
+  "segmenter": "facebook/sam2.1-hiera-small",
+  "transformers": "4.57.1",
+  "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+  "manifest_sha256": "4f5f3d71fe5e859b84c696add05b923b6fc98efa94f38420b4d549408d1dd7f4",
+  "protocol_sha256": "e0bde144e21cddb5f93de4024ed53e7aafa8fd4ac8bc724d006cac581001da2a",
+  "frames": 2
+}
