@@ -6,8 +6,9 @@
 |---|---|
 | Random-state control and F/G harness | Implemented |
 | Control checks, CPU, quarter resolution | All 14 passed |
-| Control checks, lab GPU, full resolution | **Pending** |
-| Repeated-seed pilot (152 frames) | **Proposed, not run.** Needs the GPU checks and agreement on the protocol below |
+| Control checks, lab GPU, full resolution, default XLA settings | Failed: small differences between matching runs |
+| Control checks, lab GPU, full resolution, deterministic XLA settings | **All 14 passed** |
+| Repeated-seed pilot (152 frames) | **Proposed, not run.** Needs agreement on the protocol below |
 | Depth evaluation on the 39 new scenes | On hold |
 
 Earlier comparisons involving F or G remain provisional. The original result files are unchanged. A–E were not rerun.
@@ -80,9 +81,28 @@ Median time per call on this CPU at quarter resolution was 0.6 s, excluding each
 
 ### Lab GPU, full resolution
 
-Pending. A first attempt stopped before any inference because the launch script pointed one folder above the scene folders. The script now uses `transcg-data/transcg/` and checks all needed files before starting. The corrected script passed end to end with the real solver in a copy of the lab folder layout (CPU, quarter resolution).
+NVIDIA GeForce RTX 4080, JAX and jaxlib 0.7.1, Python 3.12.16, the same AnchorD commit with no local source changes. Both runs below used identical Python code and the same tolerances. An earlier attempt stopped before any inference because of a wrong data path.
 
-GPU arithmetic may not repeat exactly. If a check fails, measure and explain the difference before changing any tolerance, and report any change.
+**Default XLA settings: failed.** Keys, seed control, empty-mask input equality, real input changes and resume bookkeeping passed. Output matching failed:
+
+| Check | Units matching | Worst pixel diff (mm) | Worst MAE diff (cm) |
+|---|---|---:|---:|
+| Empty smoke cases, F against G | 4/8 | 8.80 | 0.0036 |
+| Repeat in a fresh process | 12/16 | 3.10 | 0.0009 |
+| Method order reversed | 13/16 | 9.52 | 0.0271 |
+| Frame order reversed | 12/16 | 3.89 | 0.0028 |
+| Seed order reversed | 23/32 | 8.80 | 0.0304 |
+| Resumed against uninterrupted | 13/16 | 2.45 | 0.0025 |
+
+The 14 empty cases were not run because a smoke check had failed. Across the 96 repeat comparisons, keys, initial scale and bias, and both input hashes matched exactly, yet no MAE matched exactly (median difference 0.00015 cm). A repeat in the same order also differed. This points to nondeterministic GPU execution rather than random state or call order.
+
+**Deterministic XLA settings: passed.** The only change was
+
+`XLA_FLAGS="--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0"`
+
+([OpenXLA determinism](https://openxla.org/xla/determinism)). All 14 checks passed, including 56/56 comparisons across the 14 empty cases. Every matching comparison had zero measured depth and MAE difference, and all 96 repeat MAEs were exactly equal. All 228 calls completed with no failures. The two flags were changed together, so their separate effects are unknown. With the key left uncontrolled, empty-mask F and G still differed by up to 3,128 mm at a pixel.
+
+The launch script now sets these flags by default:
 
 ```bash
 cd ~/csc478
@@ -90,7 +110,18 @@ unzip -o lab_controls.zip && bash lab_controls/run_anchord_controls.sh
 bash lab_controls/run_anchord_controls.sh status
 ```
 
-This makes 228 AnchorD calls and produces `control_results.zip`.
+**Timing.** With deterministic settings, calls had a median of 15.5 s and a mean of 14.9 s (10th to 90th percentile 8.3 to 22.5 s; mean 10.7 s on D435 frames and 17.8 s on L515 frames). The median with default settings was 2.5 s. Other GPU load was not recorded.
+
+**Seed sensitivity at full resolution.** Changing only the seed changed glass MAE by more than 2 cm in 9 of the 16 smoke frame and condition pairs (on the empty frames, F and radius-3 and radius-0 G repeat one another). These are four diagnostic frames and two seeds, not performance estimates.
+
+| Frame and condition | MAE, seed 0 (cm) | MAE, seed 1 (cm) |
+|---|---:|---:|
+| 41_216_2, oracle G | 6.01 | 26.02 |
+| 94_90_2, F | 27.22 | 14.93 |
+| 41_216_2, F | 15.02 | 17.96 |
+| 41_216_1, radius-3 G | 5.69 | 3.05 |
+
+Earlier single-run F and G values can therefore differ substantially from another draw.
 
 ## Proposed repeated-seed protocol
 
@@ -111,14 +142,17 @@ To be agreed and frozen before any pilot result is produced.
 - Seeds are not added, removed or replaced after seeing results. Only complete runs are analyzed. Any failure is investigated and reported.
 - Seeds 0 and 1 also appear in the control checks. The seed list should be agreed without regard to those errors.
 
-Estimated run time is 3,040 × (median GPU seconds per call from the control report) ÷ 3,600 hours, plus loading. No depth arrays are saved, so disk use is a few megabytes.
+At the measured mean of 14.9 s per call, 3,040 calls take about 12.6 hours plus loading. The control frames are not a representative sample, so treat this as approximate. Without the radius-0 condition it would be 2,280 calls, about 9.4 hours. No depth arrays are saved, so disk use is a few megabytes.
+
+Five seeds is a starting proposal. The control frames are too few to show how many seeds are enough. The analysis reports the spread across seeds, which should be read beside every interval.
 
 ### Commands
 
-Run only after the GPU checks pass and the table above is agreed, with the same code and AnchorD version that passed.
+Run only after the table above is agreed, with the same code, AnchorD version and XLA flags that passed.
 
 ```bash
 cd ~/csc478 && source venv/bin/activate && cd lab_controls/code
+XLA_FLAGS="--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0" \
 JAX_ENABLE_X64=true XLA_PYTHON_CLIENT_PREALLOCATE=false nohup python 19_anchord_controlled.py \
   --out pilot_v1 --seeds 0,1,2,3,4 \
   --conditions F G:gdino_sam2_glass_dilate3 G:oracle G:gdino_sam2_glass \
@@ -141,6 +175,7 @@ D is taken from the earlier runs, so the DA3 cache must be the one those runs us
 
 ## Limits
 
-- GPU behavior and full-resolution results are not yet verified.
+- Exact GPU repeatability was shown on one RTX 4080 with the software versions and XLA flags above. Another GPU or version needs its own check.
+- No full-resolution performance result exists until the pilot is run.
 - Matched keys control repeatability. They do not make F and G sample the same pixels when their inputs differ.
 - The two empty smoke frames were chosen for their large earlier discrepancy and are diagnostic, not a performance sample.

@@ -28,7 +28,10 @@ done
 echo "[1/4] environment"
 source "$LAB/venv/bin/activate"
 export JAX_ENABLE_X64=true XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONDONTWRITEBYTECODE=1
+# without these, matching GPU runs differ slightly and the control checks fail (see ANCHORD_CONTROLS.md)
+export XLA_FLAGS="${XLA_FLAGS:---xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0}"
 export DATA DEVICE SCALE
+echo "XLA_FLAGS=$XLA_FLAGS"
 python -c "import os, jax, anchord, pandas
 d = jax.devices()[0]
 assert os.environ['DEVICE'] != 'cuda' or d.platform == 'gpu', 'jax cannot see the GPU'
