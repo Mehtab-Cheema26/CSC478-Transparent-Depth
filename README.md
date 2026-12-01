@@ -10,7 +10,7 @@ The illustrated findings report is available as a [PDF](reports/Person_A_Finding
 
 The separate `masks-52-scenes` branch now contains the completed **1,036-frame, 52-scene mask expansion**, retaining the pilot artifacts. On the 39 new scenes, mean IoU is **34.58%**, recall is **36.16%**, and **160/780** predictions are empty. Read [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) or the illustrated [PDF](reports/Person_A_Expanded_Findings.pdf) and [Word report](reports/Person_A_Expanded_Findings.docx). The all-52 mean IoU is 36.65%; the 152 repeated pilot predictions match their originals pixel for pixel. [EXPANSION_PLAN.md](EXPANSION_PLAN.md) records the frozen settings and lab procedure. New depth runs remain on hold pending review of the pilot predicted-mask comparisons. The marker fixture question is tracked in [MARKER_AUDIT.md](MARKER_AUDIT.md).
 
-Person B has supplied the 152-frame predicted-mask depth runs for radii 0 and 3. Comparisons involving AnchorD F/G remain provisional because random initialization was not controlled between conditions. The next step is the [pilot mask preservation and control handoff](PILOT_MASK_CONTROLS.md), with 14 verified empty cases and a four-frame smoke list. `python code/18_verify_mask_handoff.py` checks all 1,948 preserved mask PNGs and the control files using CPU only. Keep depth evaluation on the 39 new scenes on hold.
+Person B's 152-frame [predicted-mask depth runs](results/lab_predicted/) for radii 0 and 3 are published. Their AnchorD F/G comparisons are superseded by the completed [controlled repeated-seed pilot](ANCHORD_CONTROLS.md#pilot-results): with radius-3 predicted masks, masking AnchorD's input raised glass error on D435 and lowered it on L515. The [pilot mask preservation and control handoff](PILOT_MASK_CONTROLS.md) has the 14 verified empty cases and four-frame smoke list. `python code/18_verify_mask_handoff.py` checks all 1,948 preserved mask PNGs and the control files using CPU only. Keep depth evaluation on the 39 new scenes on hold.
 
 ## Layout
 - `code/`: pipeline, alignment methods (A, B, C, C2, D, E0, E), batch runner, breakdowns, figure scripts
@@ -36,7 +36,7 @@ cd code
 python 05_run_all_da3.py --device cuda --out all_oracle   # A-G with DA3 + oracle masks
 python 04_breakdowns.py ../results/all_oracle.csv
 ```
-Status: Weeks 1-2 oracle results, confidence intervals and mask-edge study are saved (`results/lab/mask_study/`, per-frame runs in `results/lab/mask_runs/`). Person A's 152-frame pilot covers all three prompts at radii 0 and 3, and the 1,036-frame mask expansion is complete. The final pilot masks remain in `masks/gdino_sam2_glass_dilate3/`; see [mask results](MASK_RESULTS.md). Person B has supplied the predicted-mask pilot depth runs. Next: controlled AnchorD initialization checks and repeated-seed comparisons, with expanded depth evaluation still on hold. See [pilot controls](PILOT_MASK_CONTROLS.md).
+Status: Weeks 1-2 oracle results, confidence intervals and mask-edge study are saved (`results/lab/mask_study/`, per-frame runs in `results/lab/mask_runs/`). Person A's 152-frame pilot covers all three prompts at radii 0 and 3, and the 1,036-frame mask expansion is complete. The final pilot masks remain in `masks/gdino_sam2_glass_dilate3/`; see [mask results](MASK_RESULTS.md). The predicted-mask pilot depth runs and the controlled repeated-seed AnchorD pilot are complete; see [AnchorD controls and results](ANCHORD_CONTROLS.md) and [REPORT.md](REPORT.md). Expanded depth evaluation is still on hold.
 
 ### Experiments with other masks
 Methods read the mask from `--mask-dir`; **scoring always uses the ground-truth glass pixels.** Run from `code/` (full resolution):
@@ -45,7 +45,7 @@ bash run_mask_study.sh                                                      # er
 python 05_run_all_da3.py --device cuda --mask-dir ../masks/gdino_sam2_glass_dilate3 --skip-f   # final predicted masks
 python 10_mask_study.py                                                     # compare every condition with the oracle run
 ```
-`--skip-f` is safe because AnchorD without a mask does not change; F is taken from the oracle run. `python test_stats.py` checks the bootstrap and mask loading.
+This script does not control AnchorD's random state, so its F and G values depend on call order and should not be compared. Use the [controlled runner](ANCHORD_CONTROLS.md) for F and G. `python test_stats.py` checks the bootstrap and mask loading.
 
 ## Week 3 work split
 

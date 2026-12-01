@@ -1,0 +1,76 @@
+{
+ "inputs_sha256": "e70150629091632afc22d4ec68e90551f743cd75a7699d8c00dd2097f99b7731",
+ "frames_sha256": "b08cc315b2ab2265eb4d8e1f76b0eb7c4845446808662bd57bfa75a58efdcfc6",
+ "scale": 1.0,
+ "mae_tolerance_m": 0.0001,
+ "files": {
+  "oracle": {
+   "csv_file": "all_oracle.csv",
+   "csv_sha256": "15aaf1d52482f0bdd44cbfa5a8f992e3e53b4870a8b3aad631efc5ad7e4eb106",
+   "config_sha256": null,
+   "n_frames": 152,
+   "frames_checked": 152,
+   "max_mae_diff_m": 9.922618282587337e-16,
+   "problems": [],
+   "no_mask_columns": true,
+   "fields_compared": [
+    "cov",
+    "mae",
+    "mask_frac",
+    "n"
+   ],
+   "verified": true
+  },
+  "gdino_sam2_glass_dilate3": {
+   "csv_file": "all_gdino_sam2_glass_dilate3.csv",
+   "csv_sha256": "44a79c6acfd4bcca7d2c07f1bd86ea969dc5dbe1a2a7caff0eacae37d23b58e5",
+   "config_sha256": "9c3c2895037064886e2149cd6046434d0daf3965ab303ca7cea0ea7e804142d3",
+   "n_frames": 152,
+   "frames_checked": 152,
+   "max_mae_diff_m": 9.783840404509192e-16,
+   "problems": [],
+   "no_mask_columns": false,
+   "fields_compared": [
+    "cov",
+    "iou",
+    "mae",
+    "n",
+    "precision",
+    "pred_mask_frac",
+    "recall"
+   ],
+   "verified": true
+  },
+  "gdino_sam2_glass": {
+   "csv_file": "all_gdino_sam2_glass.csv",
+   "csv_sha256": "fcd1c1c5edad06a0e8f710f8fa40a717b3fd26411f5bb5490c9cab726db35da1",
+   "config_sha256": "ac75bf093f4ddaf3f40a869cf78c2032107175d5d12f9801c07645817b1624d5",
+   "n_frames": 152,
+   "frames_checked": 152,
+   "max_mae_diff_m": 9.97465998686664e-16,
+   "problems": [],
+   "no_mask_columns": false,
+   "fields_compared": [
+    "cov",
+    "iou",
+    "mae",
+    "n",
+    "precision",
+    "pred_mask_frac",
+    "recall"
+   ],
+   "verified": true
+  }
+ },
+ "code_sha256": {
+  "22_verify_d_results.py": "5513c8beb542db2858b7ced32c527c8adb30796b3d6f421b6be9ae32de8e507f",
+  "align.py": "3b23ad2af3cfa60039a517951dcea7d0131b6786d4394380180ba63573263fde",
+  "common.py": "f3faf27ea9112ca1a59fae24e6ee20fd8197aa489e818ba6728d5974baa45ea1",
+  "maskio.py": "2c12b10b851f31a859e3d9dab87ab7fca2a4b36a7edb9ba035c38182a47666f7"
+ },
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "1.26.4",
+  "opencv": "4.11.0"
+ }
+}

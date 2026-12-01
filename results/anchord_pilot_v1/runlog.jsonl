@@ -1,0 +1,1 @@
+{"event": "start", "argv": ["--out", "pilot_v1", "--seeds", "0,1,2,3,4", "--conditions", "F", "G:gdino_sam2_glass_dilate3", "G:oracle", "G:gdino_sam2_glass", "--data-root", "~/csc478/transcg-data/transcg", "--cache-dir", "~/csc478/cache", "--device", "cuda"], "already_done": 0, "to_do": 3040, "time": "2026-11-29 16:14:26"}

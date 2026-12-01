@@ -1,0 +1,34 @@
+{
+ "98_0_1": {
+  "da3_cache": "5cefb6ec0a3b39908f8f6cf3603e5402f3b90fbb1b462443e2564e608999b786",
+  "depth1.png": "15377a5d55e35796f1ecde199b4a00190454ed895e1825c2e838ba16577b1081",
+  "depth1-gt.png": "3fe63abe31c0358c7efb1221e666760676c4eeffd6b972c6690e84f08ba7e2fc",
+  "depth1-gt-mask.png": "ddbc4baa6dc1543151e374a8d323f8e4015a83d6c152a4ae848a762e8a7c3f05",
+  "mask:gdino_sam2_glass_dilate3": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+  "mask:gdino_sam2_glass": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f"
+ },
+ "94_90_2": {
+  "da3_cache": "36f926b8606e796dabd2883ca9af3904bebfe57f07d988dd577a22bd8796fe61",
+  "depth2.png": "c6ae03fd720f64f1dd667ea636506cea1223283fb07a9215fb98c3d4441b8ff3",
+  "depth2-gt.png": "0aaf6ce1d3cb102d216972cb9d4f2c615cfc211da40a5acd1261121166c910d6",
+  "depth2-gt-mask.png": "d6607e483c25c06c25ef84572b2e52be7795b2db10be6955dd2c05b22b2a90b7",
+  "mask:gdino_sam2_glass_dilate3": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+  "mask:gdino_sam2_glass": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f"
+ },
+ "41_216_1": {
+  "da3_cache": "1b75bd2b614b29555259d2b308a5ea1cf920961c724d0c789c1d865b63a9fdaf",
+  "depth1.png": "172292380b70ca98904de705f8ff24321fb8f30e0a4c48a2cdd7fe62f92dc88c",
+  "depth1-gt.png": "69e4b42c299226563ca52724dcae1c52ce2789d9aea0951dc39d94ca6dcdcb80",
+  "depth1-gt-mask.png": "ee4fe53f6981ae41156e1cf16f26c776ed0205fa36c6cbb57fb021b8c6c38540",
+  "mask:gdino_sam2_glass_dilate3": "febfb5664b6f63e9020a3f1b66e71bff03e4f614d113110690051f0be95b97c4",
+  "mask:gdino_sam2_glass": "e0a1047a4f2cdb670513fc3f408419f0c31bf2f8131224b2c2726e24fee105f0"
+ },
+ "41_216_2": {
+  "da3_cache": "ae14c74b1ed6ab6e310a4e6cd319ba6cc07a960f0da7a0db7aa6f254710aed9d",
+  "depth2.png": "0861c8c9e45ddb2a22cca09b77a97dff21f028e01dfa0b7016c83199dbf44217",
+  "depth2-gt.png": "e121b8f3c5307b5eed0d50348bfed811c0ff1933489b3b12168334732e675fd4",
+  "depth2-gt-mask.png": "9a8d6feb463c3cfa78dd09d0ef34da19b8453666aa0689b2d69c16a284101ceb",
+  "mask:gdino_sam2_glass_dilate3": "0f65c8363527bdd6860a4356d5de5445c2457ebc2abd0eb4d1f732e7a40038e7",
+  "mask:gdino_sam2_glass": "e596c664e6f3302b0694bcde2d1808b00a073f68c272aa8812264d3caab6b8c7"
+ }
+}

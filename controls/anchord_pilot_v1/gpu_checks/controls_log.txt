@@ -1,0 +1,379 @@
+=== pass: 1_reference 
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<04:25,  4.82it/s]Adding horizontal slope consistency costs:   6%|▌         | 79/1279 [00:00<00:03, 320.80it/s]Adding horizontal slope consistency costs:  13%|█▎        | 167/1279 [00:00<00:02, 524.58it/s]Adding horizontal slope consistency costs:  20%|█▉        | 251/1279 [00:00<00:01, 632.77it/s]Adding horizontal slope consistency costs:  26%|██▌       | 331/1279 [00:00<00:01, 685.34it/s]Adding horizontal slope consistency costs:  33%|███▎      | 418/1279 [00:00<00:01, 742.94it/s]Adding horizontal slope consistency costs:  39%|███▉      | 505/1279 [00:00<00:00, 781.63it/s]Adding horizontal slope consistency costs:  46%|████▋     | 593/1279 [00:00<00:00, 809.94it/s]Adding horizontal slope consistency costs:  53%|█████▎    | 681/1279 [00:01<00:00, 830.37it/s]Adding horizontal slope consistency costs:  60%|██████    | 769/1279 [00:01<00:00, 843.85it/s]Adding horizontal slope consistency costs:  67%|██████▋   | 858/1279 [00:01<00:00, 855.06it/s]Adding horizontal slope consistency costs:  74%|███████▍  | 946/1279 [00:01<00:00, 860.03it/s]Adding horizontal slope consistency costs:  81%|████████  | 1033/1279 [00:01<00:00, 812.51it/s]Adding horizontal slope consistency costs:  88%|████████▊ | 1120/1279 [00:01<00:00, 826.41it/s]Adding horizontal slope consistency costs:  94%|█████████▍| 1207/1279 [00:01<00:00, 837.51it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 743.29it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   4%|▎         | 26/703 [00:00<00:02, 258.74it/s]Adding vertical slope consistency costs:  30%|██▉       | 208/703 [00:00<00:00, 1173.74it/s]Adding vertical slope consistency costs:  55%|█████▍    | 386/703 [00:00<00:00, 1446.61it/s]Adding vertical slope consistency costs:  80%|████████  | 565/703 [00:00<00:00, 1579.00it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1467.00it/s]
+2026-11-28 22:50:17.005 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 22:50:19.028 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 22:50:20.047 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 22:50:20.496 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 22:50:21.223 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+0 units already done, 32 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/1_reference
+[1/32] 98_0_1 seed=0 F mae=1.390cm 56.5s
+[2/32] 98_0_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.390cm 9.9s
+[3/32] 98_0_1 seed=0 G:gdino_sam2_glass mae=1.390cm 9.9s
+[4/32] 98_0_1 seed=0 G:oracle mae=5.383cm 13.2s
+[5/32] 94_90_2 seed=0 F mae=27.216cm 16.1s
+[6/32] 94_90_2 seed=0 G:gdino_sam2_glass_dilate3 mae=27.216cm 15.5s
+[7/32] 94_90_2 seed=0 G:gdino_sam2_glass mae=27.216cm 15.5s
+[8/32] 94_90_2 seed=0 G:oracle mae=21.483cm 17.2s
+[9/32] 41_216_1 seed=0 F mae=2.315cm 7.9s
+[10/32] 41_216_1 seed=0 G:gdino_sam2_glass_dilate3 mae=5.690cm 22.5s
+[11/32] 41_216_1 seed=0 G:gdino_sam2_glass mae=4.614cm 8.4s
+[12/32] 41_216_1 seed=0 G:oracle mae=6.317cm 8.1s
+[13/32] 41_216_2 seed=0 F mae=15.022cm 16.7s
+[14/32] 41_216_2 seed=0 G:gdino_sam2_glass_dilate3 mae=8.003cm 16.3s
+[15/32] 41_216_2 seed=0 G:gdino_sam2_glass mae=15.189cm 11.6s
+[16/32] 41_216_2 seed=0 G:oracle mae=6.008cm 19.2s
+[17/32] 98_0_1 seed=1 F mae=1.633cm 10.0s
+[18/32] 98_0_1 seed=1 G:gdino_sam2_glass_dilate3 mae=1.633cm 10.0s
+[19/32] 98_0_1 seed=1 G:gdino_sam2_glass mae=1.633cm 10.1s
+[20/32] 98_0_1 seed=1 G:oracle mae=5.519cm 13.9s
+[21/32] 94_90_2 seed=1 F mae=14.927cm 24.7s
+[22/32] 94_90_2 seed=1 G:gdino_sam2_glass_dilate3 mae=14.927cm 24.7s
+[23/32] 94_90_2 seed=1 G:gdino_sam2_glass mae=14.927cm 24.7s
+[24/32] 94_90_2 seed=1 G:oracle mae=28.308cm 15.2s
+[25/32] 41_216_1 seed=1 F mae=1.914cm 6.9s
+[26/32] 41_216_1 seed=1 G:gdino_sam2_glass_dilate3 mae=3.048cm 8.2s
+[27/32] 41_216_1 seed=1 G:gdino_sam2_glass mae=3.923cm 7.7s
+[28/32] 41_216_1 seed=1 G:oracle mae=6.734cm 7.9s
+[29/32] 41_216_2 seed=1 F mae=17.960cm 12.8s
+[30/32] 41_216_2 seed=1 G:gdino_sam2_glass_dilate3 mae=5.694cm 17.7s
+[31/32] 41_216_2 seed=1 G:gdino_sam2_glass mae=10.863cm 15.2s
+[32/32] 41_216_2 seed=1 G:oracle mae=26.021cm 10.8s
+32/32 units finished (complete)
+PASS: keys: one per (frame, seed), shared by all conditions, matching the declared rule (8 frame/seed keys)
+PASS: seed control: changing the seed changes the starting estimate (16/16 units have a different initial scale)
+PASS: empty smoke cases: F and G inputs equal (shape, dtype, NaN positions, bytes) (8/8 pairs, all with zero mask pixels)
+PASS: empty smoke cases: F and G give matching depth (8/8 pairs match)
+PASS: nonempty cases really change AnchorD's sensor input (6/6)
+=== pass: 2_repeat 
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<03:51,  5.52it/s]Adding horizontal slope consistency costs:   7%|▋         | 93/1279 [00:00<00:02, 407.14it/s]Adding horizontal slope consistency costs:  14%|█▍        | 182/1279 [00:00<00:01, 592.49it/s]Adding horizontal slope consistency costs:  21%|██        | 267/1279 [00:00<00:01, 683.32it/s]Adding horizontal slope consistency costs:  28%|██▊       | 353/1279 [00:00<00:01, 740.97it/s]Adding horizontal slope consistency costs:  34%|███▍      | 441/1279 [00:00<00:01, 783.34it/s]Adding horizontal slope consistency costs:  41%|████▏     | 528/1279 [00:00<00:00, 809.65it/s]Adding horizontal slope consistency costs:  48%|████▊     | 615/1279 [00:00<00:00, 825.92it/s]Adding horizontal slope consistency costs:  55%|█████▍    | 701/1279 [00:00<00:00, 835.82it/s]Adding horizontal slope consistency costs:  62%|██████▏   | 787/1279 [00:01<00:00, 842.53it/s]Adding horizontal slope consistency costs:  68%|██████▊   | 874/1279 [00:01<00:00, 848.81it/s]Adding horizontal slope consistency costs:  75%|███████▌  | 960/1279 [00:01<00:00, 850.58it/s]Adding horizontal slope consistency costs:  82%|████████▏ | 1046/1279 [00:01<00:00, 803.19it/s]Adding horizontal slope consistency costs:  89%|████████▊ | 1132/1279 [00:01<00:00, 818.20it/s]Adding horizontal slope consistency costs:  95%|█████████▌| 1218/1279 [00:01<00:00, 829.45it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 758.81it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   8%|▊         | 58/703 [00:00<00:01, 577.57it/s]Adding vertical slope consistency costs:  38%|███▊      | 266/703 [00:00<00:00, 1459.67it/s]Adding vertical slope consistency costs:  67%|██████▋   | 471/703 [00:00<00:00, 1726.03it/s]Adding vertical slope consistency costs:  96%|█████████▋| 677/703 [00:00<00:00, 1857.60it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1698.85it/s]
+2026-11-28 22:58:48.959 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 22:58:50.990 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 22:58:52.031 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 22:58:52.501 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 22:58:53.242 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+0 units already done, 16 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/2_repeat
+[1/16] 98_0_1 seed=0 F mae=1.390cm 56.5s
+[2/16] 98_0_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.390cm 10.0s
+[3/16] 98_0_1 seed=0 G:gdino_sam2_glass mae=1.390cm 10.0s
+[4/16] 98_0_1 seed=0 G:oracle mae=5.383cm 13.3s
+[5/16] 94_90_2 seed=0 F mae=27.216cm 16.1s
+[6/16] 94_90_2 seed=0 G:gdino_sam2_glass_dilate3 mae=27.216cm 15.5s
+[7/16] 94_90_2 seed=0 G:gdino_sam2_glass mae=27.216cm 15.5s
+[8/16] 94_90_2 seed=0 G:oracle mae=21.483cm 17.2s
+[9/16] 41_216_1 seed=0 F mae=2.315cm 7.9s
+[10/16] 41_216_1 seed=0 G:gdino_sam2_glass_dilate3 mae=5.690cm 22.6s
+[11/16] 41_216_1 seed=0 G:gdino_sam2_glass mae=4.614cm 8.4s
+[12/16] 41_216_1 seed=0 G:oracle mae=6.317cm 8.1s
+[13/16] 41_216_2 seed=0 F mae=15.022cm 16.7s
+[14/16] 41_216_2 seed=0 G:gdino_sam2_glass_dilate3 mae=8.003cm 16.4s
+[15/16] 41_216_2 seed=0 G:gdino_sam2_glass mae=15.189cm 11.6s
+[16/16] 41_216_2 seed=0 G:oracle mae=6.008cm 19.2s
+16/16 units finished (complete)
+PASS: repeat in a fresh process (16/16 units match)
+=== pass: 3_reversed_methods --reverse-methods
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<03:55,  5.42it/s]Adding horizontal slope consistency costs:   7%|▋         | 88/1279 [00:00<00:03, 381.38it/s]Adding horizontal slope consistency costs:  14%|█▎        | 174/1279 [00:00<00:01, 564.32it/s]Adding horizontal slope consistency costs:  20%|██        | 258/1279 [00:00<00:01, 660.64it/s]Adding horizontal slope consistency costs:  27%|██▋       | 342/1279 [00:00<00:01, 717.99it/s]Adding horizontal slope consistency costs:  33%|███▎      | 427/1279 [00:00<00:01, 758.22it/s]Adding horizontal slope consistency costs:  40%|███▉      | 511/1279 [00:00<00:00, 783.71it/s]Adding horizontal slope consistency costs:  47%|████▋     | 596/1279 [00:00<00:00, 802.00it/s]Adding horizontal slope consistency costs:  53%|█████▎    | 682/1279 [00:00<00:00, 819.55it/s]Adding horizontal slope consistency costs:  60%|█████▉    | 766/1279 [00:01<00:00, 795.11it/s]Adding horizontal slope consistency costs:  67%|██████▋   | 852/1279 [00:01<00:00, 814.09it/s]Adding horizontal slope consistency costs:  73%|███████▎  | 938/1279 [00:01<00:00, 826.13it/s]Adding horizontal slope consistency costs:  80%|███████▉  | 1022/1279 [00:01<00:00, 787.99it/s]Adding horizontal slope consistency costs:  86%|████████▌ | 1102/1279 [00:01<00:00, 789.33it/s]Adding horizontal slope consistency costs:  92%|█████████▏| 1182/1279 [00:01<00:00, 777.71it/s]Adding horizontal slope consistency costs:  99%|█████████▊| 1261/1279 [00:01<00:00, 768.33it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 727.63it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   4%|▍         | 28/703 [00:00<00:02, 278.88it/s]Adding vertical slope consistency costs:  29%|██▉       | 204/703 [00:00<00:00, 1146.33it/s]Adding vertical slope consistency costs:  53%|█████▎    | 375/703 [00:00<00:00, 1401.25it/s]Adding vertical slope consistency costs:  78%|███████▊  | 546/703 [00:00<00:00, 1521.70it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1442.37it/s]
+2026-11-28 23:03:33.983 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 23:03:36.011 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 23:03:37.070 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 23:03:37.532 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 23:03:38.282 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+0 units already done, 16 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/3_reversed_methods
+[1/16] 98_0_1 seed=0 G:oracle mae=5.383cm 59.2s
+[2/16] 98_0_1 seed=0 G:gdino_sam2_glass mae=1.390cm 10.6s
+[3/16] 98_0_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.390cm 10.0s
+[4/16] 98_0_1 seed=0 F mae=1.390cm 10.0s
+[5/16] 94_90_2 seed=0 G:oracle mae=21.483cm 17.2s
+[6/16] 94_90_2 seed=0 G:gdino_sam2_glass mae=27.216cm 16.1s
+[7/16] 94_90_2 seed=0 G:gdino_sam2_glass_dilate3 mae=27.216cm 15.5s
+[8/16] 94_90_2 seed=0 F mae=27.216cm 15.5s
+[9/16] 41_216_1 seed=0 G:oracle mae=6.317cm 8.1s
+[10/16] 41_216_1 seed=0 G:gdino_sam2_glass mae=4.614cm 8.5s
+[11/16] 41_216_1 seed=0 G:gdino_sam2_glass_dilate3 mae=5.690cm 22.6s
+[12/16] 41_216_1 seed=0 F mae=2.315cm 7.9s
+[13/16] 41_216_2 seed=0 G:oracle mae=6.008cm 19.2s
+[14/16] 41_216_2 seed=0 G:gdino_sam2_glass mae=15.189cm 11.6s
+[15/16] 41_216_2 seed=0 G:gdino_sam2_glass_dilate3 mae=8.003cm 16.4s
+[16/16] 41_216_2 seed=0 F mae=15.022cm 16.7s
+16/16 units finished (complete)
+PASS: method order reversed (16/16 units match)
+=== pass: 4_reversed_frames --reverse-frames
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<04:07,  5.16it/s]Adding horizontal slope consistency costs:   6%|▌         | 77/1279 [00:00<00:03, 325.26it/s]Adding horizontal slope consistency costs:  12%|█▏        | 154/1279 [00:00<00:02, 490.95it/s]Adding horizontal slope consistency costs:  18%|█▊        | 228/1279 [00:00<00:01, 577.46it/s]Adding horizontal slope consistency costs:  24%|██▎       | 302/1279 [00:00<00:01, 631.10it/s]Adding horizontal slope consistency costs:  30%|███       | 387/1279 [00:00<00:01, 699.25it/s]Adding horizontal slope consistency costs:  37%|███▋      | 474/1279 [00:00<00:01, 751.07it/s]Adding horizontal slope consistency costs:  44%|████▍     | 561/1279 [00:00<00:00, 784.93it/s]Adding horizontal slope consistency costs:  50%|█████     | 644/1279 [00:00<00:00, 795.97it/s]Adding horizontal slope consistency costs:  57%|█████▋    | 725/1279 [00:01<00:00, 779.98it/s]Adding horizontal slope consistency costs:  63%|██████▎   | 804/1279 [00:01<00:00, 768.60it/s]Adding horizontal slope consistency costs:  69%|██████▉   | 886/1279 [00:01<00:00, 781.75it/s]Adding horizontal slope consistency costs:  76%|███████▌  | 972/1279 [00:01<00:00, 802.55it/s]Adding horizontal slope consistency costs:  82%|████████▏ | 1053/1279 [00:01<00:00, 770.81it/s]Adding horizontal slope consistency costs:  89%|████████▉ | 1139/1279 [00:01<00:00, 794.57it/s]Adding horizontal slope consistency costs:  96%|█████████▌| 1224/1279 [00:01<00:00, 810.52it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 711.64it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   4%|▍         | 31/703 [00:00<00:02, 308.27it/s]Adding vertical slope consistency costs:  33%|███▎      | 235/703 [00:00<00:00, 1323.46it/s]Adding vertical slope consistency costs:  62%|██████▏   | 438/703 [00:00<00:00, 1643.52it/s]Adding vertical slope consistency costs:  91%|█████████ | 641/703 [00:00<00:00, 1794.46it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1628.04it/s]
+2026-11-28 23:08:19.349 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 23:08:21.377 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 23:08:22.393 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 23:08:22.841 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 23:08:23.572 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+0 units already done, 16 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/4_reversed_frames
+[1/16] 41_216_2 seed=0 F mae=15.022cm 62.5s
+[2/16] 41_216_2 seed=0 G:gdino_sam2_glass_dilate3 mae=8.003cm 16.4s
+[3/16] 41_216_2 seed=0 G:gdino_sam2_glass mae=15.189cm 11.6s
+[4/16] 41_216_2 seed=0 G:oracle mae=6.008cm 19.2s
+[5/16] 41_216_1 seed=0 F mae=2.315cm 7.9s
+[6/16] 41_216_1 seed=0 G:gdino_sam2_glass_dilate3 mae=5.690cm 22.5s
+[7/16] 41_216_1 seed=0 G:gdino_sam2_glass mae=4.614cm 8.5s
+[8/16] 41_216_1 seed=0 G:oracle mae=6.317cm 8.1s
+[9/16] 94_90_2 seed=0 F mae=27.216cm 16.1s
+[10/16] 94_90_2 seed=0 G:gdino_sam2_glass_dilate3 mae=27.216cm 15.5s
+[11/16] 94_90_2 seed=0 G:gdino_sam2_glass mae=27.216cm 15.5s
+[12/16] 94_90_2 seed=0 G:oracle mae=21.483cm 17.2s
+[13/16] 98_0_1 seed=0 F mae=1.390cm 10.5s
+[14/16] 98_0_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.390cm 10.0s
+[15/16] 98_0_1 seed=0 G:gdino_sam2_glass mae=1.390cm 10.0s
+[16/16] 98_0_1 seed=0 G:oracle mae=5.383cm 13.3s
+16/16 units finished (complete)
+PASS: frame order reversed (16/16 units match)
+=== pass: 5_reversed_seeds 
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<03:57,  5.38it/s]Adding horizontal slope consistency costs:   7%|▋         | 89/1279 [00:00<00:03, 385.35it/s]Adding horizontal slope consistency costs:  14%|█▍        | 180/1279 [00:00<00:01, 584.97it/s]Adding horizontal slope consistency costs:  21%|██        | 268/1279 [00:00<00:01, 688.96it/s]Adding horizontal slope consistency costs:  28%|██▊       | 356/1279 [00:00<00:01, 751.42it/s]Adding horizontal slope consistency costs:  35%|███▍      | 442/1279 [00:00<00:01, 785.21it/s]Adding horizontal slope consistency costs:  41%|████▏     | 530/1279 [00:00<00:00, 813.93it/s]Adding horizontal slope consistency costs:  48%|████▊     | 615/1279 [00:00<00:00, 795.14it/s]Adding horizontal slope consistency costs:  55%|█████▍    | 699/1279 [00:01<00:00, 807.05it/s]Adding horizontal slope consistency costs:  62%|██████▏   | 787/1279 [00:01<00:00, 827.23it/s]Adding horizontal slope consistency costs:  68%|██████▊   | 876/1279 [00:01<00:00, 844.18it/s]Adding horizontal slope consistency costs:  75%|███████▌  | 964/1279 [00:01<00:00, 854.13it/s]Adding horizontal slope consistency costs:  82%|████████▏ | 1050/1279 [00:01<00:00, 809.96it/s]Adding horizontal slope consistency costs:  89%|████████▉ | 1139/1279 [00:01<00:00, 830.75it/s]Adding horizontal slope consistency costs:  96%|█████████▌| 1227/1279 [00:01<00:00, 843.12it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 759.96it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   8%|▊         | 59/703 [00:00<00:01, 588.09it/s]Adding vertical slope consistency costs:  39%|███▊      | 272/703 [00:00<00:00, 1492.04it/s]Adding vertical slope consistency costs:  68%|██████▊   | 480/703 [00:00<00:00, 1758.03it/s]Adding vertical slope consistency costs:  98%|█████████▊| 689/703 [00:00<00:00, 1886.55it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1723.54it/s]
+2026-11-28 23:13:03.867 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 23:13:05.863 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 23:13:06.925 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 23:13:07.381 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 23:13:08.118 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+0 units already done, 32 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/5_reversed_seeds
+[1/32] 98_0_1 seed=1 F mae=1.633cm 56.3s
+[2/32] 98_0_1 seed=1 G:gdino_sam2_glass_dilate3 mae=1.633cm 10.1s
+[3/32] 98_0_1 seed=1 G:gdino_sam2_glass mae=1.633cm 10.1s
+[4/32] 98_0_1 seed=1 G:oracle mae=5.519cm 14.5s
+[5/32] 94_90_2 seed=1 F mae=14.927cm 25.3s
+[6/32] 94_90_2 seed=1 G:gdino_sam2_glass_dilate3 mae=14.927cm 24.8s
+[7/32] 94_90_2 seed=1 G:gdino_sam2_glass mae=14.927cm 24.8s
+[8/32] 94_90_2 seed=1 G:oracle mae=28.308cm 15.9s
+[9/32] 41_216_1 seed=1 F mae=1.914cm 7.6s
+[10/32] 41_216_1 seed=1 G:gdino_sam2_glass_dilate3 mae=3.048cm 8.8s
+[11/32] 41_216_1 seed=1 G:gdino_sam2_glass mae=3.923cm 8.4s
+[12/32] 41_216_1 seed=1 G:oracle mae=6.734cm 8.5s
+[13/32] 41_216_2 seed=1 F mae=17.960cm 13.4s
+[14/32] 41_216_2 seed=1 G:gdino_sam2_glass_dilate3 mae=5.694cm 18.3s
+[15/32] 41_216_2 seed=1 G:gdino_sam2_glass mae=10.863cm 15.9s
+[16/32] 41_216_2 seed=1 G:oracle mae=26.021cm 11.4s
+[17/32] 98_0_1 seed=0 F mae=1.390cm 10.0s
+[18/32] 98_0_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.390cm 10.0s
+[19/32] 98_0_1 seed=0 G:gdino_sam2_glass mae=1.390cm 10.0s
+[20/32] 98_0_1 seed=0 G:oracle mae=5.383cm 12.7s
+[21/32] 94_90_2 seed=0 F mae=27.216cm 15.5s
+[22/32] 94_90_2 seed=0 G:gdino_sam2_glass_dilate3 mae=27.216cm 15.6s
+[23/32] 94_90_2 seed=0 G:gdino_sam2_glass mae=27.216cm 15.5s
+[24/32] 94_90_2 seed=0 G:oracle mae=21.483cm 16.7s
+[25/32] 41_216_1 seed=0 F mae=2.315cm 7.3s
+[26/32] 41_216_1 seed=0 G:gdino_sam2_glass_dilate3 mae=5.690cm 22.0s
+[27/32] 41_216_1 seed=0 G:gdino_sam2_glass mae=4.614cm 7.8s
+[28/32] 41_216_1 seed=0 G:oracle mae=6.317cm 7.5s
+[29/32] 41_216_2 seed=0 F mae=15.022cm 16.2s
+[30/32] 41_216_2 seed=0 G:gdino_sam2_glass_dilate3 mae=8.003cm 15.8s
+[31/32] 41_216_2 seed=0 G:gdino_sam2_glass mae=15.189cm 11.0s
+[32/32] 41_216_2 seed=0 G:oracle mae=6.008cm 18.6s
+32/32 units finished (complete)
+PASS: seed order reversed (different earlier calls) (32/32 units match)
+=== pass: 6_resume --stop-after 5
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<03:57,  5.37it/s]Adding horizontal slope consistency costs:   6%|▌         | 74/1279 [00:00<00:03, 319.83it/s]Adding horizontal slope consistency costs:  13%|█▎        | 165/1279 [00:00<00:02, 544.06it/s]Adding horizontal slope consistency costs:  20%|█▉        | 253/1279 [00:00<00:01, 660.03it/s]Adding horizontal slope consistency costs:  27%|██▋       | 340/1279 [00:00<00:01, 729.60it/s]Adding horizontal slope consistency costs:  33%|███▎      | 428/1279 [00:00<00:01, 777.27it/s]Adding horizontal slope consistency costs:  40%|████      | 517/1279 [00:00<00:00, 810.05it/s]Adding horizontal slope consistency costs:  47%|████▋     | 605/1279 [00:00<00:00, 828.95it/s]Adding horizontal slope consistency costs:  54%|█████▍    | 693/1279 [00:00<00:00, 842.68it/s]Adding horizontal slope consistency costs:  61%|██████    | 781/1279 [00:01<00:00, 852.62it/s]Adding horizontal slope consistency costs:  68%|██████▊   | 868/1279 [00:01<00:00, 857.44it/s]Adding horizontal slope consistency costs:  75%|███████▍  | 956/1279 [00:01<00:00, 861.49it/s]Adding horizontal slope consistency costs:  82%|████████▏ | 1043/1279 [00:01<00:00, 816.54it/s]Adding horizontal slope consistency costs:  88%|████████▊ | 1130/1279 [00:01<00:00, 831.60it/s]Adding horizontal slope consistency costs:  95%|█████████▌| 1217/1279 [00:01<00:00, 841.20it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 759.07it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   7%|▋         | 49/703 [00:00<00:01, 488.50it/s]Adding vertical slope consistency costs:  35%|███▍      | 246/703 [00:00<00:00, 1356.10it/s]Adding vertical slope consistency costs:  64%|██████▍   | 452/703 [00:00<00:00, 1671.53it/s]Adding vertical slope consistency costs:  90%|█████████ | 634/703 [00:00<00:00, 1729.56it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1602.62it/s]
+2026-11-28 23:21:39.112 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 23:21:41.106 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 23:21:42.130 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 23:21:42.579 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 23:21:43.318 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+0 units already done, 16 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/6_resume
+[1/16] 98_0_1 seed=0 F mae=1.390cm 56.2s
+[2/16] 98_0_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.390cm 10.0s
+[3/16] 98_0_1 seed=0 G:gdino_sam2_glass mae=1.390cm 10.0s
+[4/16] 98_0_1 seed=0 G:oracle mae=5.383cm 13.3s
+[5/16] 94_90_2 seed=0 F mae=27.216cm 16.1s
+stopping after 5 units as requested
+5/16 units finished
+=== pass: 6_resume 
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<03:56,  5.41it/s]Adding horizontal slope consistency costs:   6%|▋         | 82/1279 [00:00<00:03, 355.38it/s]Adding horizontal slope consistency costs:  13%|█▎        | 172/1279 [00:00<00:01, 563.51it/s]Adding horizontal slope consistency costs:  20%|██        | 258/1279 [00:00<00:01, 667.75it/s]Adding horizontal slope consistency costs:  27%|██▋       | 346/1279 [00:00<00:01, 736.66it/s]Adding horizontal slope consistency costs:  34%|███▍      | 433/1279 [00:00<00:01, 779.58it/s]Adding horizontal slope consistency costs:  41%|████      | 520/1279 [00:00<00:00, 806.43it/s]Adding horizontal slope consistency costs:  47%|████▋     | 607/1279 [00:00<00:00, 825.02it/s]Adding horizontal slope consistency costs:  54%|█████▍    | 692/1279 [00:00<00:00, 823.04it/s]Adding horizontal slope consistency costs:  61%|██████    | 778/1279 [00:01<00:00, 833.94it/s]Adding horizontal slope consistency costs:  68%|██████▊   | 867/1279 [00:01<00:00, 849.78it/s]Adding horizontal slope consistency costs:  75%|███████▍  | 955/1279 [00:01<00:00, 857.80it/s]Adding horizontal slope consistency costs:  81%|████████▏ | 1042/1279 [00:01<00:00, 816.88it/s]Adding horizontal slope consistency costs:  88%|████████▊ | 1130/1279 [00:01<00:00, 833.04it/s]Adding horizontal slope consistency costs:  95%|█████████▌| 1218/1279 [00:01<00:00, 845.99it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 760.61it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   6%|▌         | 43/703 [00:00<00:01, 428.41it/s]Adding vertical slope consistency costs:  31%|███▏      | 221/703 [00:00<00:00, 1220.14it/s]Adding vertical slope consistency costs:  55%|█████▌    | 388/703 [00:00<00:00, 1423.43it/s]Adding vertical slope consistency costs:  80%|████████  | 564/703 [00:00<00:00, 1553.99it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1488.15it/s]
+2026-11-28 23:23:37.613 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 23:23:39.622 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 23:23:40.671 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 23:23:41.132 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 23:23:41.861 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+5 units already done, 11 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/6_resume
+[1/11] 94_90_2 seed=0 G:gdino_sam2_glass_dilate3 mae=27.216cm 61.8s
+[2/11] 94_90_2 seed=0 G:gdino_sam2_glass mae=27.216cm 15.5s
+[3/11] 94_90_2 seed=0 G:oracle mae=21.483cm 17.2s
+[4/11] 41_216_1 seed=0 F mae=2.315cm 7.9s
+[5/11] 41_216_1 seed=0 G:gdino_sam2_glass_dilate3 mae=5.690cm 22.5s
+[6/11] 41_216_1 seed=0 G:gdino_sam2_glass mae=4.614cm 8.4s
+[7/11] 41_216_1 seed=0 G:oracle mae=6.317cm 8.1s
+[8/11] 41_216_2 seed=0 F mae=15.022cm 16.7s
+[9/11] 41_216_2 seed=0 G:gdino_sam2_glass_dilate3 mae=8.003cm 16.4s
+[10/11] 41_216_2 seed=0 G:gdino_sam2_glass mae=15.189cm 11.6s
+[11/11] 41_216_2 seed=0 G:oracle mae=6.008cm 19.2s
+16/16 units finished (complete)
+PASS: resume: stopped run continues without redoing or losing units (stopped at 5, then ran 11 more)
+PASS: resume: results match the uninterrupted run (16/16 units match)
+=== pass: 7_uncontrolled_diagnostic --uncontrolled
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<04:10,  5.09it/s]Adding horizontal slope consistency costs:   6%|▋         | 82/1279 [00:00<00:03, 343.35it/s]Adding horizontal slope consistency costs:  13%|█▎        | 171/1279 [00:00<00:02, 547.01it/s]Adding horizontal slope consistency costs:  20%|██        | 257/1279 [00:00<00:01, 654.07it/s]Adding horizontal slope consistency costs:  27%|██▋       | 343/1279 [00:00<00:01, 721.66it/s]Adding horizontal slope consistency costs:  34%|███▎      | 429/1279 [00:00<00:01, 763.65it/s]Adding horizontal slope consistency costs:  40%|████      | 515/1279 [00:00<00:00, 792.92it/s]Adding horizontal slope consistency costs:  47%|████▋     | 599/1279 [00:00<00:00, 804.96it/s]Adding horizontal slope consistency costs:  54%|█████▎    | 686/1279 [00:01<00:00, 821.88it/s]Adding horizontal slope consistency costs:  60%|██████    | 772/1279 [00:01<00:00, 831.38it/s]Adding horizontal slope consistency costs:  67%|██████▋   | 859/1279 [00:01<00:00, 841.03it/s]Adding horizontal slope consistency costs:  74%|███████▍  | 945/1279 [00:01<00:00, 846.59it/s]Adding horizontal slope consistency costs:  81%|████████  | 1031/1279 [00:01<00:00, 799.72it/s]Adding horizontal slope consistency costs:  87%|████████▋ | 1116/1279 [00:01<00:00, 814.01it/s]Adding horizontal slope consistency costs:  94%|█████████▍| 1202/1279 [00:01<00:00, 825.62it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 745.08it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   6%|▋         | 44/703 [00:00<00:01, 439.94it/s]Adding vertical slope consistency costs:  35%|███▍      | 244/703 [00:00<00:00, 1355.06it/s]Adding vertical slope consistency costs:  61%|██████    | 428/703 [00:00<00:00, 1573.71it/s]Adding vertical slope consistency costs:  86%|████████▌ | 605/703 [00:00<00:00, 1649.53it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1553.55it/s]
+2026-11-28 23:27:20.171 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 23:27:22.216 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 23:27:23.222 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 23:27:23.668 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 23:27:24.390 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+0 units already done, 16 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/7_uncontrolled_diagnostic
+[1/16] 98_0_1 seed=0 F mae=1.988cm 61.1s
+[2/16] 98_0_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.656cm 9.9s
+[3/16] 98_0_1 seed=0 G:gdino_sam2_glass mae=1.408cm 10.2s
+[4/16] 98_0_1 seed=0 G:oracle mae=5.405cm 13.3s
+[5/16] 94_90_2 seed=0 F mae=25.315cm 16.6s
+[6/16] 94_90_2 seed=0 G:gdino_sam2_glass_dilate3 mae=18.291cm 21.8s
+[7/16] 94_90_2 seed=0 G:gdino_sam2_glass mae=21.849cm 19.2s
+[8/16] 94_90_2 seed=0 G:oracle mae=10.172cm 24.1s
+[9/16] 41_216_1 seed=0 F mae=1.789cm 8.3s
+[10/16] 41_216_1 seed=0 G:gdino_sam2_glass_dilate3 mae=4.857cm 10.1s
+[11/16] 41_216_1 seed=0 G:gdino_sam2_glass mae=3.172cm 8.4s
+[12/16] 41_216_1 seed=0 G:oracle mae=6.665cm 8.4s
+[13/16] 41_216_2 seed=0 F mae=18.468cm 14.4s
+[14/16] 41_216_2 seed=0 G:gdino_sam2_glass_dilate3 mae=15.710cm 15.0s
+[15/16] 41_216_2 seed=0 G:gdino_sam2_glass mae=13.996cm 16.3s
+[16/16] 41_216_2 seed=0 G:oracle mae=18.869cm 12.1s
+16/16 units finished (complete)
+=== pass: 8_all_empty 
+Adding horizontal slope consistency costs:   0%|          | 0/1279 [00:00<?, ?it/s]Adding horizontal slope consistency costs:   0%|          | 1/1279 [00:00<03:57,  5.38it/s]Adding horizontal slope consistency costs:   6%|▋         | 81/1279 [00:00<00:03, 350.23it/s]Adding horizontal slope consistency costs:  13%|█▎        | 170/1279 [00:00<00:01, 555.47it/s]Adding horizontal slope consistency costs:  20%|██        | 256/1279 [00:00<00:01, 662.15it/s]Adding horizontal slope consistency costs:  27%|██▋       | 342/1279 [00:00<00:01, 726.70it/s]Adding horizontal slope consistency costs:  33%|███▎      | 428/1279 [00:00<00:01, 768.97it/s]Adding horizontal slope consistency costs:  40%|████      | 513/1279 [00:00<00:00, 794.40it/s]Adding horizontal slope consistency costs:  47%|████▋     | 600/1279 [00:00<00:00, 815.96it/s]Adding horizontal slope consistency costs:  54%|█████▎    | 685/1279 [00:00<00:00, 826.35it/s]Adding horizontal slope consistency costs:  60%|██████    | 770/1279 [00:01<00:00, 832.57it/s]Adding horizontal slope consistency costs:  67%|██████▋   | 857/1279 [00:01<00:00, 843.31it/s]Adding horizontal slope consistency costs:  74%|███████▎  | 943/1279 [00:01<00:00, 848.03it/s]Adding horizontal slope consistency costs:  80%|████████  | 1029/1279 [00:01<00:00, 800.94it/s]Adding horizontal slope consistency costs:  87%|████████▋ | 1115/1279 [00:01<00:00, 816.67it/s]Adding horizontal slope consistency costs:  94%|█████████▍| 1200/1279 [00:01<00:00, 826.03it/s]Adding horizontal slope consistency costs: 100%|██████████| 1279/1279 [00:01<00:00, 747.98it/s]
+Adding vertical slope consistency costs:   0%|          | 0/703 [00:00<?, ?it/s]Adding vertical slope consistency costs:   7%|▋         | 49/703 [00:00<00:01, 487.96it/s]Adding vertical slope consistency costs:  36%|███▋      | 256/703 [00:00<00:00, 1414.21it/s]Adding vertical slope consistency costs:  65%|██████▌   | 458/703 [00:00<00:00, 1688.88it/s]Adding vertical slope consistency costs:  94%|█████████▍| 661/703 [00:00<00:00, 1820.19it/s]Adding vertical slope consistency costs: 100%|██████████| 703/703 [00:00<00:00, 1664.04it/s]
+2026-11-28 23:32:08.054 -05:00 | INFO     | jaxls._problem:analyze:237 - Building optimization problem with 3602496 terms and 901560 variables: 3602496 costs, 0 eq_zero, 0 leq_zero, 0 geq_zero
+2026-11-28 23:32:10.080 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 899840 costs, 2 variables each: slope_consistency_residuals_vertical_batched
+2026-11-28 23:32:11.150 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 900416 costs, 2 variables each: slope_consistency_residuals_horizontal_batched
+2026-11-28 23:32:11.636 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 1 variables each: unary_sensor_residuals_batched
+2026-11-28 23:32:12.378 -05:00 | INFO     | jaxls._problem:analyze:364 - Vectorizing group with 901120 costs, 3 variables each: ternary_mde_residuals_batched
+0 units already done, 84 to run -> ~/csc478/lab_controls/results/anchord_controlled/smoke_20261128_225012/8_all_empty
+[1/84] 41_107_2 seed=0 F mae=8.702cm 60.7s
+[2/84] 41_107_2 seed=0 G:gdino_sam2_glass_dilate3 mae=8.702cm 14.2s
+[3/84] 41_107_2 seed=0 G:gdino_sam2_glass mae=8.702cm 14.2s
+[4/84] 45_220_1 seed=0 F mae=1.093cm 16.3s
+[5/84] 45_220_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.093cm 15.7s
+[6/84] 45_220_1 seed=0 G:gdino_sam2_glass mae=1.093cm 15.7s
+[7/84] 45_236_2 seed=0 F mae=18.010cm 22.1s
+[8/84] 45_236_2 seed=0 G:gdino_sam2_glass_dilate3 mae=18.010cm 21.4s
+[9/84] 45_236_2 seed=0 G:gdino_sam2_glass mae=18.010cm 21.4s
+[10/84] 91_120_2 seed=0 F mae=20.935cm 18.0s
+[11/84] 91_120_2 seed=0 G:gdino_sam2_glass_dilate3 mae=20.935cm 17.4s
+[12/84] 91_120_2 seed=0 G:gdino_sam2_glass mae=20.935cm 17.4s
+[13/84] 94_90_2 seed=0 F mae=27.216cm 16.1s
+[14/84] 94_90_2 seed=0 G:gdino_sam2_glass_dilate3 mae=27.216cm 15.5s
+[15/84] 94_90_2 seed=0 G:gdino_sam2_glass mae=27.216cm 15.5s
+[16/84] 94_80_1 seed=0 F mae=2.138cm 8.7s
+[17/84] 94_80_1 seed=0 G:gdino_sam2_glass_dilate3 mae=2.138cm 8.2s
+[18/84] 94_80_1 seed=0 G:gdino_sam2_glass mae=2.138cm 8.2s
+[19/84] 94_80_2 seed=0 F mae=9.190cm 18.3s
+[20/84] 94_80_2 seed=0 G:gdino_sam2_glass_dilate3 mae=9.190cm 17.7s
+[21/84] 94_80_2 seed=0 G:gdino_sam2_glass mae=9.190cm 17.7s
+[22/84] 94_163_1 seed=0 F mae=1.484cm 8.9s
+[23/84] 94_163_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.484cm 8.3s
+[24/84] 94_163_1 seed=0 G:gdino_sam2_glass mae=1.484cm 8.3s
+[25/84] 94_163_2 seed=0 F mae=13.111cm 10.8s
+[26/84] 94_163_2 seed=0 G:gdino_sam2_glass_dilate3 mae=13.111cm 10.2s
+[27/84] 94_163_2 seed=0 G:gdino_sam2_glass mae=13.111cm 10.2s
+[28/84] 95_175_2 seed=0 F mae=11.308cm 20.3s
+[29/84] 95_175_2 seed=0 G:gdino_sam2_glass_dilate3 mae=11.308cm 19.7s
+[30/84] 95_175_2 seed=0 G:gdino_sam2_glass mae=11.308cm 19.7s
+[31/84] 95_148_2 seed=0 F mae=8.348cm 17.4s
+[32/84] 95_148_2 seed=0 G:gdino_sam2_glass_dilate3 mae=8.348cm 16.8s
+[33/84] 95_148_2 seed=0 G:gdino_sam2_glass mae=8.348cm 16.8s
+[34/84] 95_131_2 seed=0 F mae=10.095cm 17.6s
+[35/84] 95_131_2 seed=0 G:gdino_sam2_glass_dilate3 mae=10.095cm 17.1s
+[36/84] 95_131_2 seed=0 G:gdino_sam2_glass mae=10.095cm 17.1s
+[37/84] 97_184_2 seed=0 F mae=7.587cm 20.3s
+[38/84] 97_184_2 seed=0 G:gdino_sam2_glass_dilate3 mae=7.587cm 19.7s
+[39/84] 97_184_2 seed=0 G:gdino_sam2_glass mae=7.587cm 19.8s
+[40/84] 98_0_1 seed=0 F mae=1.390cm 10.6s
+[41/84] 98_0_1 seed=0 G:gdino_sam2_glass_dilate3 mae=1.390cm 10.0s
+[42/84] 98_0_1 seed=0 G:gdino_sam2_glass mae=1.390cm 10.0s
+[43/84] 41_107_2 seed=1 F mae=8.050cm 17.1s
+[44/84] 41_107_2 seed=1 G:gdino_sam2_glass_dilate3 mae=8.050cm 17.1s
+[45/84] 41_107_2 seed=1 G:gdino_sam2_glass mae=8.050cm 17.1s
+[46/84] 45_220_1 seed=1 F mae=1.095cm 15.2s
+[47/84] 45_220_1 seed=1 G:gdino_sam2_glass_dilate3 mae=1.095cm 15.2s
+[48/84] 45_220_1 seed=1 G:gdino_sam2_glass mae=1.095cm 15.2s
+[49/84] 45_236_2 seed=1 F mae=19.730cm 23.1s
+[50/84] 45_236_2 seed=1 G:gdino_sam2_glass_dilate3 mae=19.730cm 23.1s
+[51/84] 45_236_2 seed=1 G:gdino_sam2_glass mae=19.730cm 23.1s
+[52/84] 91_120_2 seed=1 F mae=19.776cm 24.3s
+[53/84] 91_120_2 seed=1 G:gdino_sam2_glass_dilate3 mae=19.776cm 24.3s
+[54/84] 91_120_2 seed=1 G:gdino_sam2_glass mae=19.776cm 24.3s
+[55/84] 94_90_2 seed=1 F mae=14.927cm 24.8s
+[56/84] 94_90_2 seed=1 G:gdino_sam2_glass_dilate3 mae=14.927cm 24.8s
+[57/84] 94_90_2 seed=1 G:gdino_sam2_glass mae=14.927cm 24.8s
+[58/84] 94_80_1 seed=1 F mae=2.075cm 8.6s
+[59/84] 94_80_1 seed=1 G:gdino_sam2_glass_dilate3 mae=2.075cm 8.6s
+[60/84] 94_80_1 seed=1 G:gdino_sam2_glass mae=2.075cm 8.6s
+[61/84] 94_80_2 seed=1 F mae=10.828cm 18.7s
+[62/84] 94_80_2 seed=1 G:gdino_sam2_glass_dilate3 mae=10.828cm 18.7s
+[63/84] 94_80_2 seed=1 G:gdino_sam2_glass mae=10.828cm 18.7s
+[64/84] 94_163_1 seed=1 F mae=1.338cm 8.2s
+[65/84] 94_163_1 seed=1 G:gdino_sam2_glass_dilate3 mae=1.338cm 8.3s
+[66/84] 94_163_1 seed=1 G:gdino_sam2_glass mae=1.338cm 8.3s
+[67/84] 94_163_2 seed=1 F mae=13.412cm 10.6s
+[68/84] 94_163_2 seed=1 G:gdino_sam2_glass_dilate3 mae=13.412cm 10.7s
+[69/84] 94_163_2 seed=1 G:gdino_sam2_glass mae=13.412cm 10.7s
+[70/84] 95_175_2 seed=1 F mae=9.141cm 19.0s
+[71/84] 95_175_2 seed=1 G:gdino_sam2_glass_dilate3 mae=9.141cm 19.0s
+[72/84] 95_175_2 seed=1 G:gdino_sam2_glass mae=9.141cm 19.0s
+[73/84] 95_148_2 seed=1 F mae=9.126cm 20.4s
+[74/84] 95_148_2 seed=1 G:gdino_sam2_glass_dilate3 mae=9.126cm 20.4s
+[75/84] 95_148_2 seed=1 G:gdino_sam2_glass mae=9.126cm 20.4s
+[76/84] 95_131_2 seed=1 F mae=10.886cm 17.6s
+[77/84] 95_131_2 seed=1 G:gdino_sam2_glass_dilate3 mae=10.886cm 17.6s
+[78/84] 95_131_2 seed=1 G:gdino_sam2_glass mae=10.886cm 17.6s
+[79/84] 97_184_2 seed=1 F mae=12.624cm 18.0s
+[80/84] 97_184_2 seed=1 G:gdino_sam2_glass_dilate3 mae=12.624cm 18.0s
+[81/84] 97_184_2 seed=1 G:gdino_sam2_glass mae=12.624cm 18.1s
+[82/84] 98_0_1 seed=1 F mae=1.633cm 10.1s
+[83/84] 98_0_1 seed=1 G:gdino_sam2_glass_dilate3 mae=1.633cm 10.1s
+[84/84] 98_0_1 seed=1 G:gdino_sam2_glass mae=1.633cm 10.1s
+84/84 units finished (complete)
+PASS: all 14 empty cases: F and G inputs equal (shape, dtype, NaN positions, bytes) (56/56 pairs, all with zero mask pixels)
+PASS: all 14 empty cases: F and G give matching depth (56/56 pairs match)
+PASS: a different frame list gives the same results for shared units (12/12 units match)
+# AnchorD control checks: PASSED
+
+Device: NVIDIA GeForce RTX 4080 (gpu), scale 1.0. AnchorD commit: 040d835d9b2e78e6778cb71d90ec3d296033874c.
+Tolerances (declared in code before running): pixel 1 mm, glass MAE 0.01 cm, initial s/b 1e-06.
+
+| Check | Result | Worst pixel diff (mm) | Worst MAE diff (cm) | Detail |
+|---|---|---:|---:|---|
+| keys: one per (frame, seed), shared by all conditions, matching the declared rule | PASS | - | - | 8 frame/seed keys |
+| seed control: changing the seed changes the starting estimate | PASS | - | - | 16/16 units have a different initial scale |
+| empty smoke cases: F and G inputs equal (shape, dtype, NaN positions, bytes) | PASS | - | - | 8/8 pairs, all with zero mask pixels |
+| empty smoke cases: F and G give matching depth | PASS | 0.000000 | 0.000000 | 8/8 pairs match |
+| nonempty cases really change AnchorD's sensor input | PASS | - | - | 6/6 |
+| repeat in a fresh process | PASS | 0.000000 | 0.000000 | 16/16 units match |
+| method order reversed | PASS | 0.000000 | 0.000000 | 16/16 units match |
+| frame order reversed | PASS | 0.000000 | 0.000000 | 16/16 units match |
+| seed order reversed (different earlier calls) | PASS | 0.000000 | 0.000000 | 32/32 units match |
+| resume: stopped run continues without redoing or losing units | PASS | - | - | stopped at 5, then ran 11 more |
+| resume: results match the uninterrupted run | PASS | 0.000000 | 0.000000 | 16/16 units match |
+| all 14 empty cases: F and G inputs equal (shape, dtype, NaN positions, bytes) | PASS | - | - | 56/56 pairs, all with zero mask pixels |
+| all 14 empty cases: F and G give matching depth | PASS | 0.000000 | 0.000000 | 56/56 pairs match |
+| a different frame list gives the same results for shared units | PASS | 0.000000 | 0.000000 | 12/12 units match |
+
+Diagnostic (not pass/fail): with random state left uncontrolled, empty-mask F vs G largest pixel difference was 3127.888 mm.
+
+## Seed effect on glass MAE (cm)
+
+| Frame | Condition | Seed 0 | Seed 1 |
+|---|---|---:|---:|
+| 41_216_1 | F | 2.315 | 1.914 |
+| 41_216_1 | G:gdino_sam2_glass | 4.614 | 3.923 |
+| 41_216_1 | G:gdino_sam2_glass_dilate3 | 5.690 | 3.048 |
+| 41_216_1 | G:oracle | 6.317 | 6.734 |
+| 41_216_2 | F | 15.022 | 17.960 |
+| 41_216_2 | G:gdino_sam2_glass | 15.189 | 10.863 |
+| 41_216_2 | G:gdino_sam2_glass_dilate3 | 8.003 | 5.694 |
+| 41_216_2 | G:oracle | 6.008 | 26.021 |
+| 94_90_2 | F | 27.216 | 14.927 |
+| 94_90_2 | G:gdino_sam2_glass | 27.216 | 14.927 |
+| 94_90_2 | G:gdino_sam2_glass_dilate3 | 27.216 | 14.927 |
+| 94_90_2 | G:oracle | 21.483 | 28.308 |
+| 98_0_1 | F | 1.390 | 1.633 |
+| 98_0_1 | G:gdino_sam2_glass | 1.390 | 1.633 |
+| 98_0_1 | G:gdino_sam2_glass_dilate3 | 1.390 | 1.633 |
+| 98_0_1 | G:oracle | 5.383 | 5.519 |
+
+Median 15.5 s per AnchorD call (first call of each process excluded). AnchorD time for 152 frames: about 0.65 h per condition per seed.

@@ -1,8 +1,30 @@
 # CSC 478 Project: How It Works and Results So Far
 
-**Review update, 2026-11-28:** AnchorD's random initialization was not controlled as a paired comparison in these runs. All F/G-involving comparisons below, including apparent benefits or harms from masking, are historical observations and remain provisional pending controlled repeats. A–E comparisons are unaffected by that initialization issue. The team has also received the 152-frame predicted-mask depth results. Read [PILOT_MASK_CONTROLS.md](PILOT_MASK_CONTROLS.md) for the current status and control cases. The dated results and figures below are retained as the original evidence.
+**Update, 2026-11-30:** AnchorD's random initialization was not controlled in the runs dated 2026-11-26 below. **All their numbers, figures and conclusions involving F or G are superseded** by the controlled repeated-seed pilot in the next section. A–E are unaffected by that initialization issue. The dated results and figures are retained as the original evidence.
 
-Status as of 2026-11-26 (Weeks 1-2 with oracle masks, confidence intervals, mask-edge study).
+## Predicted masks and controlled AnchorD (2026-11-30)
+
+The same 152 frames, with Grounding DINO + SAM 2 masks (prompt "glass", 3-pixel dilation). AnchorD F and G were each run with five seeds, using the same random key for F and G on each frame. Errors are glass MAE in cm, scored on ground-truth glass pixels; lower is better. Method details, all conditions and per-seed values: [ANCHORD_CONTROLS.md](ANCHORD_CONTROLS.md#pilot-results).
+
+| Method | D435 | L515 |
+|---|---:|---:|
+| C: global fit, sensor kept | 1.04 | 20.66 |
+| D: mask-aware global fit, predicted mask | 1.67 | 15.34 |
+| D with reference mask | 2.70 | 11.99 |
+| F: AnchorD, no mask | 2.39 | 15.07 |
+| G: AnchorD, predicted mask | 3.83 | 13.53 |
+| G with reference mask | 4.95 | 14.89 |
+
+- **G − F, the main AnchorD comparison:** +1.44 [+0.77, +2.25] on D435 (masking is worse) and −1.55 [−2.50, −0.73] on L515 (masking is better). Brackets are 95% scene-bootstrap intervals; all five seeds agree in sign.
+- **The reference mask did not reproduce the L515 gain:** G − F was −0.19 [−2.63, +2.68]. So the predicted-mask gain is not evidence that removing exactly the glass readings helps AnchorD. We have not established why.
+- **D against AnchorD with predicted masks:** on D435, D is better than F by 0.72 [0.29, 1.13] cm. On L515, D and F show no clear difference (+0.27 [−1.04, +1.61]), and G is better than D by 1.82 [0.46, 3.22] cm.
+- **D against C with predicted masks:** the mask-aware fit and fusion lower L515 error by 5.31 [3.37, 7.49] cm and raise D435 error by 0.63 [0.37, 0.94] cm.
+
+There is no single best method across both cameras. These are 13 pilot scenes; secondary comparisons are not corrected for multiple comparisons.
+
+## Earlier results with reference masks (2026-11-26)
+
+Weeks 1-2 with oracle masks, confidence intervals and the mask-edge study. The F and G values below are superseded.
 
 ## The problem and the idea
 
@@ -97,6 +119,8 @@ This tests only edges that are too tight or too loose, not missed objects or fal
 
 ## Takeaways, caveats and what is left
 
+*The AnchorD (F and G) statements in this section and the sections above it, dated 2026-11-26, are superseded by the controlled pilot at the top.*
+
 We found no evidence that masking improves AnchorD. Over all frames, G has 9.7 cm error against 8.7 cm for F and wins on only 35% of frames, but the interval for the mean difference includes zero. On the D435, G is clearly worse. On the L515, we cannot tell them apart. Our masked global method (D) has lower error than AnchorD on glass pixels overall and on the L515.
 
 - **Camera matters most.** On the D435 the raw depth on glass is already accurate (0.8 cm error), so any masking loses information. On the L515 the raw depth fails (20.9 cm) and masking cuts error to 12.0 cm (method D).
@@ -109,7 +133,7 @@ We found no evidence that masking improves AnchorD. Over all frames, G has 9.7 c
 **Still to do.**
 
 - [x] Bootstrap confidence intervals over scenes
-- [ ] Week 3: Grounding DINO + SAM 2 masks, then rerun D, E, F and G with them
+- [x] Week 3: Grounding DINO + SAM 2 masks, then rerun D, E, F and G with them (F and G repeated under controlled seeds)
 - [x] Mask-quality study with eroded and dilated masks
 - [ ] SprayD for background accuracy, and the ClearGrasp test set
 - [ ] Week 4: point clouds and the written report

@@ -8,10 +8,52 @@
 | Control checks, CPU, quarter resolution | All 14 passed |
 | Control checks, lab GPU, full resolution, default XLA settings | Failed: small differences between matching runs |
 | Control checks, lab GPU, full resolution, deterministic XLA settings | **All 14 passed** |
-| Repeated-seed pilot (152 frames) | **Proposed, not run.** Needs agreement on the protocol below |
+| Repeated-seed pilot (152 frames) | **Complete:** 3,040/3,040 calls; [results](#pilot-results), [protocol](controls/anchord_pilot_v1/PROTOCOL.md), [files](results/anchord_pilot_v1/) |
 | Depth evaluation on the 39 new scenes | On hold |
 
-Earlier comparisons involving F or G remain provisional. The original result files are unchanged. A–E were not rerun.
+The pilot supersedes earlier single-run comparisons involving F or G. The original result files are unchanged. A–E were not rerun.
+
+## Pilot results
+
+Glass MAE in cm, mean over 152 frames' seed averages (76 per camera, 13 scenes). Lower is better. D is deterministic and comes from the earlier runs, verified against this run's inputs.
+
+| Method and mask | D435 | L515 |
+|---|---:|---:|
+| F (no mask) | 2.39 | 15.07 |
+| G, predicted, radius 3 | 3.83 | 13.53 |
+| G, predicted, radius 0 | 3.73 | 13.40 |
+| G, reference mask | 4.95 | 14.89 |
+| D, predicted, radius 3 | 1.67 | 15.34 |
+| D, reference mask | 2.70 | 11.99 |
+
+**Primary comparison, radius-3 G minus F** (95% scene-bootstrap interval; negative favors G):
+
+| Camera | Difference (cm) | Seed means, seeds 0–4 | Scenes favoring G | Frames favoring G |
+|---|---:|---|---:|---:|
+| D435 | +1.44 [+0.77, +2.25] | +1.52, +1.40, +1.50, +1.41, +1.36 | 0/13 | 7/76 |
+| L515 | −1.55 [−2.50, −0.73] | −1.60, −1.41, −1.34, −1.95, −1.44 | 10/13 | 46/76 |
+
+**Secondary comparisons** (descriptive, no multiple-comparison correction):
+
+| Comparison (cm) | D435 | L515 |
+|---|---:|---:|
+| Reference-mask G − F | +2.55 [+1.76, +3.37] | −0.19 [−2.63, +2.68] |
+| Radius-0 G − radius-3 G | −0.10 [−0.17, −0.04] | −0.13 [−0.53, +0.26] |
+| Radius-3 G − reference-mask G | −1.12 [−1.63, −0.67] | −1.36 [−3.67, +0.42] |
+| Radius-3 D − F | −0.72 [−1.13, −0.29] | +0.27 [−1.04, +1.61] |
+| Radius-3 D − radius-3 G | −2.16 [−2.77, −1.60] | +1.82 [+0.46, +3.22] |
+| Reference-mask D − F | +0.31 [−0.11, +0.71] | −3.08 [−4.71, −1.57] |
+| Reference-mask D − reference-mask G | −2.25 [−2.79, −1.70] | −2.89 [−4.80, −1.16] |
+
+All conditions had 100% depth coverage on every frame, and every condition was scored on the same pixels. The median per-frame standard deviation of radius-3 G minus F over seeds was 0.33 cm on D435 and 2.23 cm on L515, so single-seed values of individual L515 frames are unreliable.
+
+**Reading.**
+
+- With predicted masks, hiding sensor depth from AnchorD raised glass error on D435 and lowered it on L515. The sign was the same for all five seeds on both cameras.
+- The L515 gain does not show that removing exactly the glass readings helps: with the reference mask, G and F showed no clear difference. These runs do not establish why the predicted and reference masks behave differently.
+- Dilation by 3 pixels made little difference to G.
+- On D435, radius-3 D had lower error than F and than radius-3 G. On L515 with predicted masks, radius-3 G had lower error than radius-3 D, and D showed no clear difference from F. With reference masks, D had lower error than reference-mask G on both cameras.
+- These are 13 pilot scenes from one dataset. They do not establish the result for other scenes.
 
 ## AnchorD randomness
 
@@ -40,7 +82,8 @@ Ordinary F is unchanged: it initializes from all valid sensor pixels. When a mas
 | `code/anchord_control.py` | Keys, inputs, input fingerprints, depth comparison, resume ledger |
 | `code/19_anchord_controlled.py` | Runner for any frame list, seeds and conditions (F, `G:oracle`, `G:<mask folder>`) |
 | `code/20_check_anchord_controls.py` | Control checks; writes `report.md` and `report.json` |
-| `code/21_analyze_anchord_pilot.py` | Paired, per-camera analysis of a complete run |
+| `code/21_analyze_anchord_pilot.py` | Paired, per-camera analysis of a complete run, with per-seed means and depth coverage |
+| `code/22_verify_d_results.py` | Recalculates earlier D results from the run's inputs before they may be compared |
 | `code/run_anchord_controls.sh`, `code/pack_anchord_controls.py`, `code/check_anchord_files.py` | Lab launch script, its package and its file preflight |
 | `code/test_anchord_control.py`, `code/test_anchord_analysis.py` | CPU logic tests with a stand-in solver and made-up rows |
 
@@ -123,11 +166,11 @@ bash lab_controls/run_anchord_controls.sh status
 
 Earlier single-run F and G values can therefore differ substantially from another draw.
 
-## Proposed repeated-seed protocol
+## Repeated-seed protocol
 
-To be agreed and frozen before any pilot result is produced.
+The [protocol record](controls/anchord_pilot_v1/PROTOCOL.md) has the agreed choices, analysis rules, environment, when it was recorded and the archived GPU check reports.
 
-| Choice | Proposal |
+| Choice | Value |
 |---|---|
 | Frames | All 152 in the frozen `manifest.json`, including empty-mask frames |
 | Seeds | 0, 1, 2, 3, 4 |
@@ -140,7 +183,8 @@ To be agreed and frozen before any pilot result is produced.
 - The interval describes uncertainty over scenes. Seed variation is reported beside it as the range of per-seed mean differences and the median per-frame standard deviation over seeds.
 - Scene and frame counts favoring each side are reported. Secondary intervals are descriptive, with no multiple-comparison correction.
 - Seeds are not added, removed or replaced after seeing results. Only complete runs are analyzed. Any failure is investigated and reported.
-- Seeds 0 and 1 also appear in the control checks. The seed list should be agreed without regard to those errors.
+- All five per-seed means, paired differences and depth coverage are reported. Non-finite values stop the analysis.
+- Seeds 0 and 1 also appear in the control checks. The seed list is fixed regardless of results.
 
 At the measured mean of 14.9 s per call, 3,040 calls take about 12.6 hours plus loading. The control frames are not a representative sample, so treat this as approximate. Without the radius-0 condition it would be 2,280 calls, about 9.4 hours. No depth arrays are saved, so disk use is a few megabytes.
 
@@ -148,7 +192,7 @@ Five seeds is a starting proposal. The control frames are too few to show how ma
 
 ### Commands
 
-Run only after the table above is agreed, with the same code, AnchorD version and XLA flags that passed.
+Use the same inference code, AnchorD version and XLA flags that passed. Before starting or resuming, `pgrep -af 19_anchord_controlled` must show no process.
 
 ```bash
 cd ~/csc478 && source venv/bin/activate && cd lab_controls/code
@@ -162,20 +206,29 @@ JAX_ENABLE_X64=true XLA_PYTHON_CLIENT_PREALLOCATE=false nohup python 19_anchord_
 
 Progress: `tail -n 3 ~/csc478/lab_controls/pilot_v1.log`. To resume after an interruption, rerun the same command. Results are in `lab_controls/results/anchord_controlled/pilot_v1/`.
 
-Analysis, from `code/` in a checkout or the lab package, where `PRED` is the folder of predicted-mask result CSVs from `predicted_results.zip` and `ORACLE` is the path to `results/lab/all_oracle.csv` from this repository:
+After the run finishes, check the earlier D files where the data and DA3 cache are (CPU only). Run this from a separate copy of this branch, not from the folder the pilot is running in. `RUN` is the `pilot_v1` result folder, `PRED` holds the predicted-mask CSVs from `predicted_results.zip`, and `ORACLE` is `results/lab/all_oracle.csv`:
 
 ```bash
-python 21_analyze_anchord_pilot.py --run ../results/anchord_controlled/pilot_v1 \
+python 22_verify_d_results.py --run RUN --data-root DATA --cache-dir CACHE \
   --d-results oracle=ORACLE \
   gdino_sam2_glass_dilate3=PRED/all_gdino_sam2_glass_dilate3.csv \
   gdino_sam2_glass=PRED/all_gdino_sam2_glass.csv
 ```
 
-D is taken from the earlier runs, so the DA3 cache must be the one those runs used.
+It writes `RUN/d_provenance.json`, with the source file hashes. Then, from `code/` in a checkout (the lab package does not contain the updated analysis):
+
+```bash
+python 21_analyze_anchord_pilot.py --run RUN \
+  --d-results oracle=ORACLE \
+  gdino_sam2_glass_dilate3=PRED/all_gdino_sam2_glass_dilate3.csv \
+  gdino_sam2_glass=PRED/all_gdino_sam2_glass.csv
+```
+
+A D file that is not verified is left out of the comparisons, and the report says why. On quarter-resolution CPU data (4 frames), files made by `05_run_all_da3.py` for all three masks verified, while undilated results relabelled as radius 3 and a changed DA3 cache file were rejected. On 2026-11-30 the three full-resolution lab files were each reproduced on 152/152 frames.
 
 ## Limits
 
 - Exact GPU repeatability was shown on one RTX 4080 with the software versions and XLA flags above. Another GPU or version needs its own check.
-- No full-resolution performance result exists until the pilot is run.
+- The performance results cover the 152-frame pilot only. The pilot took a median of 14.8 s per call (mean 15.8 s, 13.3 hours of calls in total).
 - Matched keys control repeatability. They do not make F and G sample the same pixels when their inputs differ.
 - The two empty smoke frames were chosen for their large earlier discrepancy and are diagnostic, not a performance sample.

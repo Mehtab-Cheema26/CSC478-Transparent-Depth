@@ -1,0 +1,254 @@
+{
+ "passed": true,
+ "tolerances": {
+  "pixel_m": 0.001,
+  "mae_m": 0.0001,
+  "init": 1e-06
+ },
+ "checks": [
+  {
+   "check": "keys: one per (frame, seed), shared by all conditions, matching the declared rule",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "8 frame/seed keys"
+  },
+  {
+   "check": "seed control: changing the seed changes the starting estimate",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "16/16 units have a different initial scale"
+  },
+  {
+   "check": "empty smoke cases: F and G inputs equal (shape, dtype, NaN positions, bytes)",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "8/8 pairs, all with zero mask pixels"
+  },
+  {
+   "check": "empty smoke cases: F and G give matching depth",
+   "passed": true,
+   "n": 8,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "8/8 pairs match"
+  },
+  {
+   "check": "nonempty cases really change AnchorD's sensor input",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "6/6"
+  },
+  {
+   "check": "repeat in a fresh process",
+   "passed": true,
+   "n": 16,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "16/16 units match"
+  },
+  {
+   "check": "method order reversed",
+   "passed": true,
+   "n": 16,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "16/16 units match"
+  },
+  {
+   "check": "frame order reversed",
+   "passed": true,
+   "n": 16,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "16/16 units match"
+  },
+  {
+   "check": "seed order reversed (different earlier calls)",
+   "passed": true,
+   "n": 32,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "32/32 units match"
+  },
+  {
+   "check": "resume: stopped run continues without redoing or losing units",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "stopped at 5, then ran 11 more"
+  },
+  {
+   "check": "resume: results match the uninterrupted run",
+   "passed": true,
+   "n": 16,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "16/16 units match"
+  },
+  {
+   "check": "all 14 empty cases: F and G inputs equal (shape, dtype, NaN positions, bytes)",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "56/56 pairs, all with zero mask pixels"
+  },
+  {
+   "check": "all 14 empty cases: F and G give matching depth",
+   "passed": true,
+   "n": 56,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "56/56 pairs match"
+  },
+  {
+   "check": "a different frame list gives the same results for shared units",
+   "passed": true,
+   "n": 12,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "12/12 units match"
+  }
+ ],
+ "uncontrolled_empty_F_vs_G_max_pixel_m": [
+  0.1404775719340957,
+  0.13944309885600037,
+  0.274044747521657,
+  3.1278882882057815
+ ],
+ "median_seconds_per_call": 15.50301468372345,
+ "scale": 1.0,
+ "device": {
+  "platform": "gpu",
+  "kind": "NVIDIA GeForce RTX 4080",
+  "xla_flags": "--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0"
+ },
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "1.26.4",
+  "jax": "0.7.1",
+  "jaxlib": "0.7.1",
+  "jaxls": "0.0.0",
+  "jaxlie": "1.5.0",
+  "jax_dataclasses": "1.6.3"
+ },
+ "anchord": {
+  "commit": "040d835d9b2e78e6778cb71d90ec3d296033874c",
+  "local_changes": "",
+  "source_sha256": {
+   "__init__.py": "bfd2f9954d500377f786522b3416a175448dcb4d1589405e890697b690057d69",
+   "anchord.py": "b957abf33799230a570b046560ad5e7088741c6eb185a260042c1b31aaf0d30f",
+   "models.py": "7ee4bcb43407ff80b6d4fbd7fa47fd4ca773738ce9475a2fdf7791edfe98d667",
+   "residuals.py": "10614d735601bc3e8ecffc53184e17962e05ba2149273218d47cb7d5d15186a4",
+   "smoothing.py": "f3005986e891e1980c657ea3e8c15245805f7ffc7343dd1b051695b2ef4887e8",
+   "utils.py": "c34f6788e0648a37bba6fc03897160072b190d651f5ca8f82e877028c03e6861"
+  }
+ },
+ "seed_effect_mae_cm": [
+  {
+   "frame": "41_216_1",
+   "condition": "F",
+   "seed0": 2.3146475106864233,
+   "seed1": 1.9140860165436848
+  },
+  {
+   "frame": "41_216_1",
+   "condition": "G:gdino_sam2_glass",
+   "seed0": 4.613939640389918,
+   "seed1": 3.922750315405871
+  },
+  {
+   "frame": "41_216_1",
+   "condition": "G:gdino_sam2_glass_dilate3",
+   "seed0": 5.6899363340552105,
+   "seed1": 3.048087381427108
+  },
+  {
+   "frame": "41_216_1",
+   "condition": "G:oracle",
+   "seed0": 6.316867413544035,
+   "seed1": 6.733722666454334
+  },
+  {
+   "frame": "41_216_2",
+   "condition": "F",
+   "seed0": 15.02153629230617,
+   "seed1": 17.96046346639739
+  },
+  {
+   "frame": "41_216_2",
+   "condition": "G:gdino_sam2_glass",
+   "seed0": 15.189204799202535,
+   "seed1": 10.862752145406636
+  },
+  {
+   "frame": "41_216_2",
+   "condition": "G:gdino_sam2_glass_dilate3",
+   "seed0": 8.003274537962483,
+   "seed1": 5.694359837383616
+  },
+  {
+   "frame": "41_216_2",
+   "condition": "G:oracle",
+   "seed0": 6.0078716364345395,
+   "seed1": 26.021147177051446
+  },
+  {
+   "frame": "94_90_2",
+   "condition": "F",
+   "seed0": 27.2160364552128,
+   "seed1": 14.926900270321628
+  },
+  {
+   "frame": "94_90_2",
+   "condition": "G:gdino_sam2_glass",
+   "seed0": 27.2160364552128,
+   "seed1": 14.926900270321628
+  },
+  {
+   "frame": "94_90_2",
+   "condition": "G:gdino_sam2_glass_dilate3",
+   "seed0": 27.2160364552128,
+   "seed1": 14.926900270321628
+  },
+  {
+   "frame": "94_90_2",
+   "condition": "G:oracle",
+   "seed0": 21.48287246825494,
+   "seed1": 28.307626304062794
+  },
+  {
+   "frame": "98_0_1",
+   "condition": "F",
+   "seed0": 1.390018782016501,
+   "seed1": 1.633402182334084
+  },
+  {
+   "frame": "98_0_1",
+   "condition": "G:gdino_sam2_glass",
+   "seed0": 1.390018782016501,
+   "seed1": 1.633402182334084
+  },
+  {
+   "frame": "98_0_1",
+   "condition": "G:gdino_sam2_glass_dilate3",
+   "seed0": 1.390018782016501,
+   "seed1": 1.633402182334084
+  },
+  {
+   "frame": "98_0_1",
+   "condition": "G:oracle",
+   "seed0": 5.3829180121744225,
+   "seed1": 5.519186540600913
+  }
+ ]
+}
