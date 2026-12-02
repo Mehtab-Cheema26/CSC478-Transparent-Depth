@@ -92,7 +92,7 @@ def run_identity(root, args):
     return manifest, data_root, name, config, protocol
 
 
-def predict(image, args, detector_processor, detector, sam_processor, sam):
+def predict(image, args, detector_processor, detector, sam_processor, sam, trace=None):
     import numpy as np
     import torch
 
@@ -104,6 +104,8 @@ def predict(image, args, detector_processor, detector, sam_processor, sam):
             text_threshold=args.text_threshold, target_sizes=[image.size[::-1]],
         )[0]
         boxes = detections["boxes"].cpu().tolist()
+        if trace is not None:
+            trace("detector", dict(boxes=boxes, detections=detections, outputs=outputs))
         mask = np.zeros((image.height, image.width), dtype=bool)
         # Chunk boxes to bound decoder and full-resolution postprocessing memory.
         for start in range(0, len(boxes), 8):
@@ -114,6 +116,9 @@ def predict(image, args, detector_processor, detector, sam_processor, sam):
                 segmented.pred_masks.cpu(), sam_inputs["original_sizes"].cpu(),
             )[0]
             mask |= masks.numpy().reshape(-1, image.height, image.width).any(axis=0)
+            if trace is not None:
+                trace("sam", dict(box_offset=start, boxes=boxes[start:start + 8],
+                                  masks=masks, outputs=segmented))
     # No detections deliberately yields an all-black mask.
     return mask
 

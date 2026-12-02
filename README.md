@@ -1,87 +1,72 @@
-# Mask-Aware Metric Depth Grounding for Transparent Objects (CSC 478)
+# Mask-Aware Metric Depth Grounding for Transparent Objects
 
-Training-free test of whether ignoring sensor depth inside a transparent-object mask improves monocular depth grounding (Depth Anything 3 Mono + AnchorD) on TransCG.
+CSC 478 project: test whether excluding transparent-object sensor measurements improves training-free metric grounding of Depth Anything 3 Mono. Grounding DINO and SAM 2.1 predict the exclusion mask; global alignment and AnchorD supply the depth comparisons. Models remain pretrained and frozen.
 
-## Person A handoff
+## Current status — December 1, 2026
 
-Person A's 152-frame pilot pipeline, three-prompt comparison at dilation radii 0 and 3, and failure analysis are on the `masks` branch. **Person B should start with [PERSON_A_HANDOFF.md](PERSON_A_HANDOFF.md).** It identifies the final masks, summarizes the results and implementation choices, and provides the depth-run continuation commands. The detailed mask-method report section is in [MASK_RESULTS.md](MASK_RESULTS.md). The pilot's statistical sufficiency for broader claims remains to be established.
+The TransCG core is complete: six pilot mask conditions, the 1,036-frame mask expansion, pilot empty-mask tracing, predicted-mask depth experiments and the controlled five-seed AnchorD pilot. The original proposal is **not fully complete**: ClearGrasp evaluation, current controlled depth/point-cloud examples and a standalone monocular-prior assessment still need evidence. See the [proposal checklist](PROJECT_STATUS.md) for the full distinction between completed, planned and optional work.
 
-The illustrated findings report is available as a [PDF](reports/Person_A_Findings.pdf) and an [editable Word document](reports/Person_A_Findings.docx), with charts, camera comparisons, and captioned failure examples.
+This checkout combines the reviewed `mask-diagnostics` and `depth-seed-control` work. It retains the frozen manifest, model settings, masks, original results and experiment identities. Start with the [current report](REPORT.md), the [illustrated report](reports/Person_A_Expanded_Findings.pdf), and [reproduction instructions](REPRODUCING.md).
 
-The separate `masks-52-scenes` branch now contains the completed **1,036-frame, 52-scene mask expansion**, retaining the pilot artifacts. On the 39 new scenes, mean IoU is **34.58%**, recall is **36.16%**, and **160/780** predictions are empty. Read [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) or the illustrated [PDF](reports/Person_A_Expanded_Findings.pdf) and [Word report](reports/Person_A_Expanded_Findings.docx). The all-52 mean IoU is 36.65%; the 152 repeated pilot predictions match their originals pixel for pixel. [EXPANSION_PLAN.md](EXPANSION_PLAN.md) records the frozen settings and lab procedure. New depth runs remain on hold pending review of the pilot predicted-mask comparisons. The marker fixture question is tracked in [MARKER_AUDIT.md](MARKER_AUDIT.md).
+## Verified findings
 
-Person B's 152-frame [predicted-mask depth runs](results/lab_predicted/) for radii 0 and 3 are published. Their AnchorD F/G comparisons are superseded by the completed [controlled repeated-seed pilot](ANCHORD_CONTROLS.md#pilot-results): with radius-3 predicted masks, masking AnchorD's input raised glass error on D435 and lowered it on L515. The [pilot mask preservation and control handoff](PILOT_MASK_CONTROLS.md) has the 14 verified empty cases and four-frame smoke list. `python code/18_verify_mask_handoff.py` checks all 1,948 preserved mask PNGs and the control files using CPU only. Keep depth evaluation on the 39 new scenes on hold.
+| Experiment | Result | Scope |
+|---|---|---|
+| Pilot mask comparison | Glass + radius-3 dilation: IoU 43.43%, precision 83.67%, recall 45.64% | 152 frames, 13 development scenes |
+| Expanded mask evaluation | IoU 34.58% [28.88, 40.62]; 160/780 empty predictions | 39 scenes excluded from prompt selection |
+| Pilot empty-mask trace | All 14 empties had no retained DINO boxes; strongest scores were below 0.30 | Diagnostic rerun, all 16 final masks reproduced |
+| Controlled AnchorD, predicted radius-3 G minus F | D435: **+1.44 cm** [0.77, 2.25], worse; L515: **−1.55 cm** [−2.50, −0.73], better | 152 frames, five seeds, 3,040 calls |
+| Oracle AnchorD on L515 | G minus F: −0.19 cm [−2.63, 2.68], inconclusive | Secondary comparison |
 
-## Layout
-- `code/`: pipeline, alignment methods (A, B, C, C2, D, E0, E), batch runner, breakdowns, figure scripts
-- `results/lab/`: full run (152 frames, methods A-G, oracle masks, DA3 Mono): `all_oracle.csv`, breakdown tables, chart
-- `results/figures/`: figures used in the project document
-- `manifest.json`: the 152-frame subset (TransCG test split, scenes 41, 42, 45, 47-49, 91, 94-99)
-- `REPORT.md`: illustrated write-up of the method and results so far
-- `LAB_RUNBOOK.md`: setup, execution and result checks for the lab GPU batch
+Depth values are glass MAE; lower is better. Intervals resample whole scenes after averaging seeds within frames. The L515 predicted-versus-oracle G difference is also inconclusive, so neither a superiority of predicted masks nor the mechanism of the gain is established. Matching keys do not force equal initialization when the valid-pixel pool changes.
 
-## Not in the repo (download / install separately)
-- TransCG dataset (place scenes under `transcg-data-5/transcg`, `transcg-data-10/transcg`, metadata under `transcg-info/transcg`)
-- `third_party/`: clone [AnchorD](https://github.com/robot-learning-freiburg/AnchorD) (GPLv3) and [Depth-Anything-3](https://github.com/ByteDance-Seed/Depth-Anything-3), and use Python 3.12 with JAX 0.7.1
+## What to read
 
-For the existing 152-frame manifest, use the [selective dataset downloader](DATASET_ACQUISITION.md).
-It fetches only the required 608 PNGs and metadata (about 0.332 GB), without saving the full ZIPs or regenerating the manifest.
+| File | Purpose |
+|---|---|
+| [REPORT.md](REPORT.md) | Current methods, controlled results, limitations and sources |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Every proposal commitment and its supporting or missing evidence |
+| [REPRODUCING.md](REPRODUCING.md) | CPU verification, analysis reproduction and coordinated lab work |
+| [ANCHORD_CONTROLS.md](ANCHORD_CONTROLS.md) | Random-state controls, GPU checks and repeated-seed results |
+| [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) | Separate 39-new-scene and all-52 mask results |
+| [MASK_RESULTS.md](MASK_RESULTS.md) | Original three-prompt, two-dilation pilot |
+| [MASK_DIAGNOSTICS.md](MASK_DIAGNOSTICS.md) | Detector/SAM traces, scores, overlays and audit |
+| [PERSON_A_HANDOFF.md](PERSON_A_HANDOFF.md) | Mask interface, ownership and continuation context |
 
-## Run
+## Repository layout
 
-For the current Week 3 comparison, use the committed 152-frame `manifest.json`.
+- `code/`: inference, alignment, acquisition, analysis, verification and offline tests.
+- `manifest.json`: original 152-frame comparison set; preserve it.
+- `manifests/`: separate frozen 1,036-frame expansion and its protocol.
+- `masks/`: 912 pilot predictions across six conditions and 1,036 expansion predictions. These are 1,948 artifacts, not 1,948 unique input frames.
+- `results/anchord_pilot_v1/`: current controlled F/G records, identities, provenance and paired analysis.
+- `results/lab_predicted/`: received predicted-mask A–E results; their uncontrolled G values are historical.
+- `results/lab/`: original oracle and mask-edge experiments. Uncontrolled F/G conclusions are historical, not current evidence.
+- `results/mask_diagnostics/`: reviewed pilot traces and images.
+- `controls/`: mask preservation records, experiment protocol and passing GPU control reports.
+- `reports/`: illustrated PDF/Word documents, figures and clearly labelled historical snapshots.
 
+## Quick local verification
+
+Use Python with NumPy, pandas, SciPy, OpenCV and CPU JAX. No model weights, raw dataset or GPU are needed for saved-artifact checks:
+
+```bash
+python code/23_verify_project.py
+python code/test_stats.py
+python code/test_anchord_control.py
+python code/test_anchord_analysis.py
 ```
-cd code
-python 05_run_all_da3.py --device cuda --out all_oracle   # A-G with DA3 + oracle masks
-python 04_breakdowns.py ../results/all_oracle.csv
-```
-Status: Weeks 1-2 oracle results, confidence intervals and mask-edge study are saved (`results/lab/mask_study/`, per-frame runs in `results/lab/mask_runs/`). Person A's 152-frame pilot covers all three prompts at radii 0 and 3, and the 1,036-frame mask expansion is complete. The final pilot masks remain in `masks/gdino_sam2_glass_dilate3/`; see [mask results](MASK_RESULTS.md). The predicted-mask pilot depth runs and the controlled repeated-seed AnchorD pilot are complete; see [AnchorD controls and results](ANCHORD_CONTROLS.md) and [REPORT.md](REPORT.md). Expanded depth evaluation is still on hold.
 
-### Experiments with other masks
-Methods read the mask from `--mask-dir`; **scoring always uses the ground-truth glass pixels.** Run from `code/` (full resolution):
-```
-bash run_mask_study.sh                                                      # eroded/dilated ground-truth masks
-python 05_run_all_da3.py --device cuda --mask-dir ../masks/gdino_sam2_glass_dilate3 --skip-f   # final predicted masks
-python 10_mask_study.py                                                     # compare every condition with the oracle run
-```
-This script does not control AnchorD's random state, so its F and G values depend on call order and should not be compared. Use the [controlled runner](ANCHORD_CONTROLS.md) for F and G. `python test_stats.py` checks the bootstrap and mask loading.
+The first command verifies the completed core artifacts; it does not declare the unperformed proposal experiments complete. [REPRODUCING.md](REPRODUCING.md) lists the remaining offline suites and exact analysis reproduction commands.
 
-## Week 3 work split
+## Lab work and data
 
-### Note for Person A (2026-11-26)
-The experiments code and mask-edge results are on `main`, so pull before you start.
-- Save your masks as `masks/<method>/<scene>_<idx>_<cam>.png`: one per frame in the manifest, single-channel, 1280x720, nonzero = glass.
-- If you find no glass in a frame, still save an all-black mask.
-- In our edge test, growing the correct masks cost method D little but made AnchorD with the mask (G) slightly worse. Details are in [REPORT.md](REPORT.md#what-if-the-mask-edges-are-wrong).
-- Let's agree on one dilation amount, used for every method, before testing your masks.
+Raw TransCG images, DA3 caches, model weights and environments remain machine-local. [DATASET_ACQUISITION.md](DATASET_ACQUISITION.md) describes selective acquisition of the original pilot; [EXPANSION_PLAN.md](EXPANSION_PLAN.md) describes the separate expansion. Reuse verified downloads and the working environment. Coordinate the GPU before any new inference.
 
-**Shared interface:** predicted masks are saved as `masks/<method>/<scene>_<idx>_<cam>.png`, one per manifest frame, 1280x720, nonzero = glass. `<method>` is a name such as `gdino_sam2` or `gt_dilate5`.
+Use `code/19_anchord_controlled.py` for current F/G experiments. The older `05_run_all_da3.py`, `run_lab.sh` and `run_mask_study.sh` do not control AnchorD's key. Their A–E outputs remain useful; their F/G values must not be presented as controlled masking effects. Borrowing F with `--skip-f` does not repair that problem.
 
-### Person A: real masks
-1. Set up Grounding DINO + SAM 2 and run them on the 152 manifest frames; compare text prompts ("glass", "transparent bottle", "plastic cup") against ground truth.
-2. Dilate masks by a few pixels.
-3. Score masks against ground truth: IoU, precision, recall, per camera.
-4. Collect failure cases (windows or reflections detected, glass missed).
-5. Write masks to the shared folder. Needs the lab GPU.
+Depth evaluation on the 39 new scenes remains on hold. ClearGrasp and qualitative export require separate fixed inputs and output directories; do not replace the pilot manifest or tune the frozen masks using new scenes.
 
-### Person B: experiments with masks
-1. Add `--mask-dir` to `code/05_run_all_da3.py` so masks are read from disk instead of ground truth.
-2. Mask-quality study from ground-truth masks eroded and dilated by different amounts (no dependency on Person A).
-3. Bootstrap confidence intervals over scenes in `code/04_breakdowns.py`.
-4. Rerun D, E, F and G with Person A's masks and regenerate tables and charts.
+## Original work split
 
-### Shared
-- Report sections: A writes the mask pipeline and mask-quality results; B writes experiments, confidence intervals and the F vs G analysis.
-- Optional extras (SprayD, ClearGrasp, point clouds) after the core works.
-
-### Avoiding collisions
-- Separate files per person; `05_run_all_da3.py` and `04_breakdowns.py` are B's.
-- One branch each (`masks`, `experiments`), merge at the end of the week; `git pull` before pushing.
-- One person on the lab GPU at a time for long runs.
-
-### Timeline
-- Day 1: agree the interface; A starts segmentation setup; B adds `--mask-dir` and eroded/dilated masks.
-- Days 2-3: A produces and scores masks; B runs the perturbed-mask study and confidence intervals.
-- Day 4: B reruns D, E, F, G with A's real masks.
-- Day 5: combine results, start the report.
+Person A implemented and evaluated the text-guided mask pipeline, selective acquisition, expansion, mask diagnostics and illustrated mask reporting. Person B owns the alignment/AnchorD harness, controlled depth experiments and depth analysis. Shared work is the combined report and interpretation. The completed core addresses the original Week 3 split; the proposal checklist also retains the later cross-dataset and qualitative commitments.

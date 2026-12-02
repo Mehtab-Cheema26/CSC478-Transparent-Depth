@@ -1,0 +1,12 @@
+[
+  {
+    "box_index": 0,
+    "mask_file": "sam_box_000.png",
+    "foreground_pixels": 28345,
+    "logit_min": -28.872304916381836,
+    "logit_max": 7.529194355010986,
+    "predicted_quality": [
+      0.9337509870529175
+    ]
+  }
+]

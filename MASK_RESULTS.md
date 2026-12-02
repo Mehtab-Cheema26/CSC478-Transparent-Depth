@@ -6,7 +6,7 @@ Grounding DINO Tiny and SAM 2.1 Small produced masks for all 152 manifest frames
 
 This is the inherited 152-frame comparison subset specified in the README. It covers 78 viewpoints across 13 TransCG test scenes, with six sampled viewpoints per scene and 76 available images per camera. The sampling code uses a fixed seed and selects from test scenes available in the downloaded archives. Statistical sufficiency and representativeness across the full benchmark have yet to be established. [Sampling code](code/01_make_manifest.py).
 
-This report retains the pilot mask experiment. The subsequently completed expansion evaluates 1,036 frames from all 52 official test scenes with frozen settings and separate outputs. Read [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) for its 39-new-scene and all-52 results. The original manifest remains the matched pilot baseline. The proposal's ClearGrasp evaluation and downstream depth comparisons remain separate work; new depth runs are on hold pending review of the pilot predicted-mask comparisons.
+This report retains the pilot mask experiment. The expanded study evaluates 1,036 frames across 52 test scenes with frozen settings and separate outputs; read [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md). The original manifest remains the matched depth pilot. Its controlled depth results are now complete; remaining ClearGrasp/qualitative work is in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Method and evaluation
 
@@ -63,7 +63,7 @@ For dilated glass, approximate 95 percent scene-bootstrap intervals are 33.72 to
 | transparent bottle | 3 of 152 | 7 | 63 |
 | plastic cup | 2 of 152 | 2 | 61 |
 
-The glass condition has four empty D435 masks and ten empty L515 masks. The saved six lowest-IoU glass examples are all empty predictions. Their overlays show substantial reference object regions in green. Entire reference regions are missed. The saved final masks and score files do not include intermediate detection boxes, so attributing each failure to Grounding DINO or SAM 2 requires additional intermediate outputs. [Failure counts](results/predicted_masks/failure_counts.csv).
+The glass condition has four empty D435 masks and ten empty L515 masks. A later [fixed-setting trace](MASK_DIAGNOSTICS.md) reproduced all 14 pilot empties and found zero retained DINO boxes in every one, so SAM was never called. Historical intermediates were not saved. [Failure counts](results/predicted_masks/failure_counts.csv).
 
 Manual inspection covered the six saved glass failures, six additional failure examples from the narrower prompts, and the two initial glass test frames. In the overlays, red represents the prediction, green represents the reference, and yellow represents their overlap. The saved failure examples are selected by low IoU and describe difficult cases.
 
@@ -99,7 +99,7 @@ The same operation increased overall mean IoU by 1.70 percentage points for tran
 
 Although the commands regenerated predictions, direct pixel-by-pixel comparison confirmed exact dilation for all 456 masks across the three prompts. Glass has fourteen empty masks, comprising four D435 and ten L515 frames. The other dilated conditions have three empty masks for transparent bottle and two for plastic cup. Reference masks continue to define the evaluation target. [Validation receipt](results/predicted_masks/final_mask_validation.json), [Dilated failure counts](results/predicted_masks/dilated_failure_counts.csv).
 
-The downstream depth experiments remain pending. They will evaluate how these prediction errors affect D, E, and G, with F included through the existing oracle-baseline comparison workflow. The final mask folder is ready for those experiments.
+The predicted-mask A–E experiments and controlled five-seed AnchorD pilot are complete. Read [REPORT.md](REPORT.md) and [ANCHORD_CONTROLS.md](ANCHORD_CONTROLS.md) for camera-specific outcomes. The original workflow below is historical: borrowing an old F baseline does not control F/G random initialization.
 
 After the depth environment is ready, the existing runner can be called from `code/` with the final masks.
 

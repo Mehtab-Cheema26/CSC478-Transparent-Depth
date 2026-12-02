@@ -103,7 +103,7 @@ The report produces six rows covering new-39 and all-52 cohorts, each for D435, 
 
 Review representative successes and failures, both cameras and no-detection cases. Keep the marker attachment issue visible in the interpretation. See [MARKER_AUDIT.md](MARKER_AUDIT.md).
 
-**New depth runs remain on hold** until the existing 152-frame predicted-mask depth results have been checked and the team has agreed on the comparisons. The expansion scripts do not launch depth estimation. Broader evaluation and any ClearGrasp work remain separate scope decisions.
+**Current status, December 1:** the original 152-frame predicted-mask results and controlled repeated-seed AnchorD pilot have been reviewed. Depth on the 39 new scenes remains on hold pending a separate broader-evaluation protocol. The expansion scripts do not launch depth estimation. ClearGrasp and qualitative proposal commitments are tracked in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Local verification
 

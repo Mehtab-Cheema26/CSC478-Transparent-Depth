@@ -50,8 +50,8 @@ All conditions had 100% depth coverage on every frame, and every condition was s
 **Reading.**
 
 - With predicted masks, hiding sensor depth from AnchorD raised glass error on D435 and lowered it on L515. The sign was the same for all five seeds on both cameras.
-- The L515 gain does not show that removing exactly the glass readings helps: with the reference mask, G and F showed no clear difference. These runs do not establish why the predicted and reference masks behave differently.
-- Dilation by 3 pixels made little difference to G.
+- On L515, the predicted-mask variant improves over F. Reference-mask G minus F is −0.19 cm [−2.63, 2.68], and predicted radius-3 G minus reference G is −1.36 cm [−3.67, 0.42]. Both intervals include zero. Neither superiority over reference masks nor the mechanism of the gain is established; an inconclusive interval is not proof of no effect. Matching keys need not give equal initialization when sampling pools differ.
+- Undilated G is 0.10 cm better than radius-3 G on D435 [0.04, 0.17]; their L515 difference is inconclusive. These are secondary comparisons.
 - On D435, radius-3 D had lower error than F and than radius-3 G. On L515 with predicted masks, radius-3 G had lower error than radius-3 D, and D showed no clear difference from F. With reference masks, D had lower error than reference-mask G on both cameras.
 - These are 13 pilot scenes from one dataset. They do not establish the result for other scenes.
 

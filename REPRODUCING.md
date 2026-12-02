@@ -1,0 +1,75 @@
+# Verify and reproduce the saved project
+
+The completed core can be checked locally without raw RGB-D files or pretrained weights. New inference needs the lab data, the original DA3 cache and a coordinated GPU. Preserve the experiment identities and original outputs.
+
+## CPU checks
+
+Python with NumPy, SciPy, pandas, OpenCV, Matplotlib and JAX 0.7.1/jaxlib 0.7.1 is sufficient for the offline checks. A recorded Linux GPU environment is in [lab_pip_freeze.txt](results/anchord_pilot_v1/lab_pip_freeze.txt); it is evidence, not a portable Windows installation command.
+
+```bash
+python code/23_verify_project.py
+python -m unittest discover -s code -p test_acquire_transcg.py -v
+python -m unittest discover -s code -p test_expansion.py -v
+python -m unittest discover -s code -p test_overnight.py -v
+python -m unittest discover -s code -p test_mask_diagnostics.py -v
+python code/test_stats.py
+python code/test_anchord_control.py
+python code/test_anchord_analysis.py
+```
+
+The four unittest suites contain 41 tests. The three scripts exercise additional numerical/control assertions. The shell tests use Bash (Git Bash on Windows). Do not use unrestricted discovery to run `test_anchord_one.py`: that older integration smoke needs the actual dataset, AnchorD and model cache.
+
+## Rebuild the controlled analysis without changing evidence
+
+Copy `results/anchord_pilot_v1/` to a new local directory, for example `results/anchord_controlled/review_copy/`. The analysis script writes `analysis.md` and `paired.csv`, so keep the committed originals intact.
+
+```bash
+python code/21_analyze_anchord_pilot.py \
+  --run results/anchord_controlled/review_copy \
+  --d-results oracle=results/anchord_pilot_v1/d_results/all_oracle.csv \
+  gdino_sam2_glass_dilate3=results/lab_predicted/all_gdino_sam2_glass_dilate3.csv \
+  gdino_sam2_glass=results/lab_predicted/all_gdino_sam2_glass.csv
+```
+
+The existing provenance record must accompany the copy. The script rejects nonfinite metrics and omits D files that do not match their verified file hashes and run inputs. The legacy oracle schema exception is disclosed in [the protocol](controls/anchord_pilot_v1/PROTOCOL.md): it compares reproduced MAE, scored-pixel count, coverage and reference-mask area because that old file has no mask columns.
+
+`code/24_summarize_pilot.py` generates supplementary all-metric, runtime, mask-area and quality plots from the completed records only. These are descriptive summaries; they do not change the frozen primary endpoints or launch inference. Use a new output directory when regenerating them.
+
+## Reuse the lab assets
+
+Known lab project layouts have included `~/csc478` for the depth work and `~/CSC478-Transparent-Depth` / `~/CSC478-Expansion` for the mask work. These names do not establish that the same user account has both datasets and caches. Check the actual machine and paths before running anything.
+
+The controlled depth runner requires:
+
+- Original 152-frame raw sensor depth, reference depth, reference mask and RGB files.
+- The original `cache/DA3MONO-LARGE/<scene>_<idx>_<cam>_s1.0.npy` priors.
+- Frozen predicted masks already in this repository.
+- AnchorD commit `040d835d9b2e78e6778cb71d90ec3d296033874c`, with the passed environment and solver settings.
+- `XLA_FLAGS="--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0"`, JAX x64, and one active writer per output directory.
+
+The older `02b_run_da3.py` uses filenames without `_s1.0`; do not silently relabel or substitute those caches for a run's fingerprinted priors. The current F/G runner never generates missing cache files. A new cache or software environment requires a new identity and control checks.
+
+## Short qualitative export still needed
+
+The 3,040-call pilot stored metrics and input identities, not full output depth maps. Reusing the four existing smoke frames and seed 0 gives a declared illustration set. From the actual depth lab checkout, with the existing compatible environment active:
+
+```bash
+XLA_FLAGS="--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0" \
+JAX_ENABLE_X64=true XLA_PYTHON_CLIENT_PREALLOCATE=false \
+python code/19_anchord_controlled.py \
+  --out qualitative_smoke_seed0 \
+  --frames controls/pilot_masks/smoke_frames.json --seeds 0 \
+  --conditions F G:gdino_sam2_glass_dilate3 G:oracle \
+  --data-root PATH_TO_TRANSCG --cache-dir PATH_TO_ORIGINAL_CACHE \
+  --device cuda --save-depth
+```
+
+This is 12 calls, not a rerun of the full pilot. Confirm the output name is new and no other process uses it. Transfer the complete run identity, inputs, rows and `depth/*.npz`, plus the selected RGB/sensor/reference files and genuine per-camera intrinsics. Recompute the saved metrics before presenting maps; reconstruct point clouds with the supplied calibration. Until those artifacts exist, the corresponding proposal item stays incomplete.
+
+## Fresh environments
+
+Prefer reusing the verified environment. `setup_lab.sh` is for a **new** Python 3.12 Linux/CUDA environment and refuses an existing destination. Its pinned direct requirements are a starting point for reproduction; rerun the full control checks on any newly installed environment before collecting results. Do not install a complete unrelated notebook environment from the recorded `pip freeze` merely to read CSVs.
+
+## Historical commands
+
+`05_run_all_da3.py`, `06_frame_walkthrough.py`, `run_lab.sh` and `run_mask_study.sh` predate seed controls. They are retained to explain earlier A–E results and historical figures. Do not use their F/G values as a new controlled benchmark or overwrite the original published figures with a different random draw.

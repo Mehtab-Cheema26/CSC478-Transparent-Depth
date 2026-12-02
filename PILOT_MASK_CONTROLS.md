@@ -8,9 +8,9 @@ The team received `predicted_results.zip` containing complete 152-frame predicte
 
 On L515, the primary dilated-mask D run has mean absolute error 15.34 cm compared with 20.66 cm for C. D has lower scene-average error in all 13 pilot scenes. On D435, D is worse than C: 1.67 cm versus 1.04 cm. These A–E comparisons are unaffected by the reported AnchorD initialization issue.
 
-All comparisons involving F or G are provisional pending controlled random-state checks and repeated-seed evaluation. The existing results remain observations from their original runs. Do not interpret their differences as solely caused by masking. This caution also applies to earlier oracle F/G comparisons and comparisons between G mask conditions. D versus F currently includes a stochastic F baseline and should not be described as equivalence.
+The [controlled five-seed pilot](results/anchord_pilot_v1/analysis.md) is complete and supersedes matching single-run F/G conditions. The original uncontrolled observations, including older mask-edge runs, cannot support causal masking conclusions. Current controlled D-versus-F comparisons use a fresh controlled F, and the old D files were reproduced against the pilot's inputs before use. [Current interpretation](REPORT.md).
 
-The source ZIP SHA-256 is `ad13bfee0f0d71b459a010aa6fa5bd785a5b645c748aae45978f607bb29e4373`. The original received files remain preserved separately; Person B should publish their run outputs and provenance through the agreed results workflow.
+The source ZIP SHA-256 is `ad13bfee0f0d71b459a010aa6fa5bd785a5b645c748aae45978f607bb29e4373`. The received files are published under [results/lab_predicted/](results/lab_predicted/), with originals preserved separately and D provenance in [the controlled pilot](results/anchord_pilot_v1/d_provenance.json).
 
 ## Files for Person B
 
@@ -43,7 +43,7 @@ Dataset paths in the CSV are relative to the directory containing `sceneN/` fold
 
 ## Empty mask observations
 
-All 14 cases have zero predicted foreground and a positive reference foreground area. They comprise four D435 and ten L515 frames. Both mask variants are empty for every listed case. Their existence does not identify whether the detector or segmenter caused each empty output.
+All 14 cases have zero predicted foreground and a positive reference foreground area. They comprise four D435 and ten L515 frames. Both mask variants are empty for every listed case. A later [fixed-setting diagnostic rerun](MASK_DIAGNOSTICS.md) found no retained DINO boxes in all 14, with strongest query scores below 0.30; SAM was never called. All final masks reproduced exactly. Historical intermediates were not saved, and this pilot diagnosis does not establish the path for every expanded-set empty or fix the separate AnchorD initialization issue.
 
 The received results reproduce an absolute F/G MAE gap of up to 3.8941 cm on L515 empty-mask cases. Matching inputs and controlled initialization should remove a mask-induced difference when the mask itself changes no sensor pixels. The raw depth arrays, initial states and installed AnchorD revision were not included in the ZIP, so the rerun should explicitly compare its arrays and record that metadata.
 
@@ -51,9 +51,11 @@ The two mask runs' G errors on these empty cases differ by at most 0.0035 cm, ap
 
 The two selected empty smoke cases are chosen to reproduce the largest observed discrepancy for each camera. They are diagnostic examples, not an unbiased performance sample. The nonempty smoke cases are scene 41, viewpoint 216, from both cameras.
 
-## Proposed control checks
+## Control checks implemented and passed
 
-Person B should implement these checks before scheduling a complete repeated-seed comparison:
+The checklist below records the implemented design. Passing full-resolution GPU checks and completed repeated-seed results are in [ANCHORD_CONTROLS.md](ANCHORD_CONTROLS.md). It is methodological context, not an unfinished task list.
+
+The implemented control checks were:
 
 1. Record the installed AnchorD revision, software versions, solver settings, mask/manifest fingerprints and DA3 cache identity. Reuse the existing cached DA3 predictions and fixed scoring region.
 2. Assign explicit random keys from frame identity, camera and repeat seed. Reset the solver's actual internal random state for each method call. Seeding NumPy once does not control a separate JAX random generator.
@@ -66,4 +68,4 @@ Matching random keys on different valid-pixel pools can produce different starti
 
 Report paired frame/seed differences, variation across seeds and uncertainty over scenes. Repeating one frame across seeds does not create additional independent scenes. Controlled oracle-mask G runs are needed when revisiting the old oracle AnchorD claims; the predicted radius-3 condition remains primary and radius 0 remains secondary.
 
-Depth evaluation on the 39 new scenes stays on hold until the pilot controls and method/settings are agreed. Existing mask evaluation on those scenes remains complete and frozen. Person A can maintain the mask inventory and case documentation; Person B owns the depth harness and solver changes. Optional detector/segmenter failure diagnosis remains separate from this AnchorD control task.
+Depth evaluation on the 39 new scenes stays on hold pending a new agreed scope and protocol; the pilot controls and repeated-seed run are complete. Mask evaluation on those scenes and pilot empty-mask diagnosis are complete and frozen. Remaining original-proposal commitments are tracked in [PROJECT_STATUS.md](PROJECT_STATUS.md).

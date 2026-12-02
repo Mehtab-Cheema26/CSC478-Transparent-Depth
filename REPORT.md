@@ -1,139 +1,152 @@
-# CSC 478 Project: How It Works and Results So Far
+# Mask-Aware Metric Depth Grounding for Transparent Objects
 
-**Update, 2026-11-30:** AnchorD's random initialization was not controlled in the runs dated 2026-11-26 below. **All their numbers, figures and conclusions involving F or G are superseded** by the controlled repeated-seed pilot in the next section. A–E are unaffected by that initialization issue. The dated results and figures are retained as the original evidence.
+Current TransCG findings, reviewed December 1, 2026. Authors: Rahul Gurukiran and Mehtab Cheema. The completed core and remaining proposal commitments are distinguished in [PROJECT_STATUS.md](PROJECT_STATUS.md). All neural models were used pretrained; this project performed no network training or fine-tuning.
 
-## Predicted masks and controlled AnchorD (2026-11-30)
+## Abstract
 
-The same 152 frames, with Grounding DINO + SAM 2 masks (prompt "glass", 3-pixel dilation). AnchorD F and G were each run with five seeds, using the same random key for F and G on each frame. Errors are glass MAE in cm, scored on ground-truth glass pixels; lower is better. Method details, all conditions and per-seed values: [ANCHORD_CONTROLS.md](ANCHORD_CONTROLS.md#pilot-results).
+Transparent objects can produce missing or background-biased depth measurements. We test whether a text-guided transparent-object mask improves training-free grounding of monocular depth. Grounding DINO and SAM 2.1 supply predicted masks; Depth Anything 3 Mono supplies a relative depth prior. We compare global robust affine alignment, output fusion and AnchorD with and without masked sensor inputs.
 
-| Method | D435 | L515 |
+On a controlled 152-frame, 13-scene TransCG pilot with five fixed seeds, radius-3 predicted-mask AnchorD raises D435 glass MAE by 1.44 cm [0.77, 2.25] and lowers L515 MAE by 1.55 cm [−2.50, −0.73]. The L515 reference-mask comparison and predicted-versus-reference comparison are both inconclusive. The benefit for the predicted variant therefore does not establish an advantage over reference masks or isolate removal of corrupted glass constraints as its mechanism. A separate frozen segmentation expansion covers 1,036 camera frames across 52 scenes; on the 39 scenes excluded from prompt selection, mean IoU is 34.58% and 20.51% of masks are empty.
+
+## Motivation and research question
+
+Depth sensors may see the surface behind a transparent container or return no measurement. A dense RGB-based prediction can supply geometry, but the relative model's output needs metric grounding and may itself be geometrically wrong. Our question is whether explicitly excluding suspect sensor regions improves grounding beyond robust losses alone, and how the observed result depends on masks and camera stream.
+
+Robotic manipulation motivates this work; no robot or grasp-success benchmark was implemented. “Training-free” means we did not update pretrained network weights in this project, not that the models had never been trained on images containing glass.
+
+## System and methods
+
+Grounding DINO Tiny receives a lowercase text prompt ending in a period. Boxes above the 0.30 score threshold are supplied to SAM 2.1 Small, with text threshold 0.25. SAM returns one mask per box; their union is saved as a binary 1280 × 720 PNG. The selected mask condition uses prompt `glass` and a radius-3 dilation with a 7 × 7 elliptical kernel. Grounding DINO's text-to-region grounding and metric depth grounding are separate operations.
+
+DA3 Mono predicts a depth-like relative prior. In the global method we fit scale and shift, `D_aligned = s D_mono + b`, using a robust Huber loss. Let V be valid sensor pixels and V' = V outside the mask. Changing the fitting set and changing which sensor pixels are retained in the final result are tested separately. AnchorD is an alternative patch-wise affine/factor-graph grounding method; it replaces the simple global fit/fusion branch.
+
+![Global alignment pipeline](results/figures/fig_pipeline.png)
+
+The diagram shows the global branch. For F/G, AnchorD supplies the optimized output. Both branches use the same cached DA3 prior; neither DINO nor SAM predicts depth.
+
+| Label | Fit / optimization input | Output |
+|---|---|---|
+| A | Raw sensor only | Available valid sensor depth |
+| B | Classical inpainting | Filled sensor holes |
+| C | Global Huber fit on V | Aligned prior, retaining sensor on V |
+| C2 | Same fit as C | Retain sensor only on V' |
+| D | Global Huber fit on V' | Retain sensor only on V' |
+| E0 | Simplified patch-wise fit on V | Retain sensor only on V' |
+| E | Simplified patch-wise fit on V' | Retain sensor only on V' |
+| F | Ordinary AnchorD | AnchorD output, no transparent-mask removal |
+| G | AnchorD with sensor values inside the mask marked missing | AnchorD output |
+
+C → C2 measures output exclusion; C2 → D measures the additional fit exclusion. E/E0 is our simplified patch-wise method, not AnchorD's factor graph. The legacy global methods filter sensor values to (0.1, 4) m; F/G use the existing AnchorD-runner filter (0, 20) m. Cross-family comparisons include that preprocessing difference. F/G comparisons hold preprocessing fixed apart from the mask.
+
+## Data and evaluation
+
+The pilot contains 152 camera frames from 78 viewpoints across 13 TransCG test scenes: 76 D435 and 76 L515. Prompt comparison used this development subset. The expanded segmentation set contains 1,036 frames from 52 test scenes, including all pilot frames. Its 39 additional scenes contribute 780 frames and are reported separately. They were excluded from our prompt selection; we cannot establish whether they were absent from a foundation model's pretraining corpus.
+
+Segmentation scores are per-frame IoU, precision and recall against released reference masks, averaged with equal frame weight. Empty predictions receive zero precision/recall when the reference is nonempty. Reference masks retain attached tracking fixtures; their optical transparency and contribution to the score deficit remain unresolved. No reference pixels were removed.
+
+Depth metrics use released transparent-object regions with valid reference depth. MAE is the primary outcome; saved records also contain RMSE, REL and δ at 1.05, 1.10 and 1.25, scored-pixel counts and finite-depth coverage. Current F/G/D records have 100% coverage and identical scored-pixel counts on the evaluated frames. This does not establish independent background-depth accuracy: TransCG background reference depth is substantially sensor-derived.
+
+Each pilot F/G frame is averaged over fixed seeds 0–4 before a frame-weighted whole-scene bootstrap (10,000 replicates, seed 0). The resulting 95% intervals concern the 13 sampled scenes conditional on those seeds; seeds are not additional scenes. Per-seed results are shown separately. Secondary comparisons and supplementary subgroups are descriptive, with no multiplicity correction.
+
+## Segmentation results
+
+| Pilot prompt | No-dilation IoU | Radius-3 IoU | Radius-3 precision | Radius-3 recall |
+|---|---:|---:|---:|---:|
+| Glass | 41.79% | 43.43% | 83.67% | 45.64% |
+| Transparent bottle | 35.99% | 37.69% | 85.67% | 39.40% |
+| Plastic cup | 34.21% | 35.88% | 88.99% | 37.20% |
+
+Glass dilation increases pilot IoU by 1.64 percentage points and recall by 2.56 points, while precision falls by 2.54 points. It cannot create foreground from an empty prediction. [All six pilot conditions](results/predicted_masks/prompt_dilation_comparison.csv).
+
+| Frozen expanded cohort | Frames / scenes | IoU [95% interval] | Precision | Recall | Empty |
+|---|---|---|---:|---:|---:|
+| New 39 scenes | 780 / 39 | 34.58% [28.88, 40.62] | 72.82% | 36.16% | 160 |
+| All 52 scenes | 1,036 / 52 | 36.65% [31.63, 41.89] | 75.06% | 38.37% | 188 |
+
+![Mask cohort results](reports/figures/expanded_52/cohort_scores.png)
+
+Among the 620 nonempty new-scene predictions, precision is 91.61% but recall remains 45.49%. These conditional scores do not replace complete-cohort results. Omissions are present beyond empty outputs. The 152 pilot masks repeated in the expansion match their originals pixel for pixel. [Expanded analysis](EXPANDED_MASK_RESULTS.md).
+
+## Empty-mask diagnosis
+
+A fixed-setting trace reran all 14 pilot empties plus two nonempty controls. Every final mask reproduced its original exactly. Each empty case had zero retained DINO boxes; its strongest query score was between 0.191323 and 0.298015, below the fixed 0.30 box threshold. SAM was never called for those cases. This explains the observed processing path; the model score is not accuracy or a calibrated probability.
+
+![Detector score cutoff](reports/figures/expanded_52/pilot_detector_scores.png)
+
+![Selected diagnostic overlays](reports/figures/expanded_52/pilot_diagnostic_examples.png)
+
+The two controls produce masks but retain substantial reference-only regions. No retained-box/entirely-empty-SAM outcome occurred in the selected cases. Historical intermediates were unavailable, and the 188 expanded-set empties have not all been traced. Clutter and viewing angle are visible, but neither has been isolated as a cause. [Original traces, images and audit](results/mask_diagnostics/pilot_20261128T212040Z_402198/FINDINGS.md).
+
+## Controlled depth results
+
+The primary F/G study contains all 3,040 planned frame/seed/condition calls, including empty-mask frames. Input hashes, passed-control identities and per-frame keys were checked. The 140 empty-mask G/F comparisons have identical recorded inputs and MAE; per-pixel repeatability was established in the earlier archived GPU controls. Full output arrays were not retained for every pilot call.
+
+| Method | D435 glass MAE (cm) | L515 glass MAE (cm) |
 |---|---:|---:|
-| C: global fit, sensor kept | 1.04 | 20.66 |
-| D: mask-aware global fit, predicted mask | 1.67 | 15.34 |
-| D with reference mask | 2.70 | 11.99 |
-| F: AnchorD, no mask | 2.39 | 15.07 |
-| G: AnchorD, predicted mask | 3.83 | 13.53 |
-| G with reference mask | 4.95 | 14.89 |
+| C, unmasked global | 1.04 | 20.66 |
+| C2, predicted mask used for output | 1.39 | 16.00 |
+| D, predicted radius-3 mask | 1.67 | 15.34 |
+| D, reference mask | 2.70 | 11.99 |
+| F, ordinary AnchorD | 2.39 | 15.07 |
+| G, predicted radius-3 mask | 3.83 | 13.53 |
+| G, undilated predicted mask | 3.73 | 13.40 |
+| G, reference mask | 4.95 | 14.89 |
 
-- **G − F, the main AnchorD comparison:** +1.44 [+0.77, +2.25] on D435 (masking is worse) and −1.55 [−2.50, −0.73] on L515 (masking is better). Brackets are 95% scene-bootstrap intervals; all five seeds agree in sign.
-- **The reference mask did not reproduce the L515 gain:** G − F was −0.19 [−2.63, +2.68]. So the predicted-mask gain is not evidence that removing exactly the glass readings helps AnchorD. We have not established why.
-- **D against AnchorD with predicted masks:** on D435, D is better than F by 0.72 [0.29, 1.13] cm. On L515, D and F show no clear difference (+0.27 [−1.04, +1.61]), and G is better than D by 1.82 [0.46, 3.22] cm.
-- **D against C with predicted masks:** the mask-aware fit and fusion lower L515 error by 5.31 [3.37, 7.49] cm and raise D435 error by 0.63 [0.37, 0.94] cm.
+![Current controlled AnchorD results](results/pilot_supplement/controlled_camera_mae.png)
 
-There is no single best method across both cameras. These are 13 pilot scenes; secondary comparisons are not corrected for multiple comparisons.
+| Paired contrast (cm; negative favors first) | D435 | L515 |
+|---|---|---|
+| Predicted radius-3 G − F, primary | +1.44 [0.77, 2.25] | −1.55 [−2.50, −0.73] |
+| Reference G − F | +2.55 [1.76, 3.37] | −0.19 [−2.63, 2.68] |
+| Predicted radius-3 G − reference G | −1.12 [−1.63, −0.67] | −1.36 [−3.67, 0.42] |
+| Predicted radius-0 G − radius-3 G | −0.10 [−0.17, −0.04] | −0.13 [−0.53, 0.26] |
+| Predicted radius-3 D − F | −0.72 [−1.13, −0.29] | +0.27 [−1.04, 1.61] |
+| Predicted radius-3 D − predicted radius-3 G | −2.16 [−2.77, −1.60] | +1.82 [0.46, 3.22] |
 
-## Earlier results with reference masks (2026-11-26)
+All five seed-average primary differences agree in sign. Radius-3 G improves 10/13 L515 scene means and 46/76 frame seed averages; corresponding D435 counts are 0/13 and 7/76. Individual frame results can vary substantially across seeds. [All per-seed values and coverage](results/anchord_pilot_v1/analysis.md).
 
-Weeks 1-2 with oracle masks, confidence intervals and the mask-edge study. The F and G values below are superseded.
+![Primary differences by seed](results/pilot_supplement/primary_seed_differences.png)
 
-## The problem and the idea
+With predicted masks, D versus C lowers L515 error by 5.31 cm [3.37, 7.49] and raises D435 error by 0.63 cm [0.37, 0.94]. The L515 reduction is 25.7% relative to C. Most of the mean change is output exclusion: C2 lowers it to 16.00 cm, and excluding masked pixels from the fit further lowers it to 15.34 cm. This is a different comparison from the 1.55 cm AnchorD result.
 
-Depth cameras return wrong or missing depth on glass, because light passes through and the sensor reports the wall or table behind it. This project tests whether ignoring the sensor's readings inside a glass mask gives better depth, with no network trained on transparent objects.
+Reference-mask D evaluates the metric-grounded monocular prediction inside the reference region, because those pixels retain no sensor depth. It provides evidence about the grounded prior, but does not isolate intrinsic monocular geometry error from alignment error.
 
-The pipeline has four steps, all using pretrained models:
+## Mask size, other metrics and runtime
 
-1. **Monocular depth (Depth Anything 3 Mono):** guesses depth for every pixel from the RGB image alone. The shape is plausible but the units are arbitrary.
-2. **Mask (Grounding DINO + SAM 2):** finds the glass objects. In Weeks 1 and 2 we used the dataset's ground-truth masks to test the idea without segmentation errors.
-3. **Alignment:** fits a scale and shift so the monocular guess matches the sensor in metres. The change we test is fitting only on pixels outside the mask, so wrong glass readings cannot bias the fit.
-4. **Fusion:** keep the real sensor depth where it is trusted and use the aligned guess inside the glass.
+The [supplement](results/pilot_supplement/README.md) reports all saved metrics and AnchorD call times. Its mask-area groups are post-hoc descriptive summaries using common tertile cutoffs from 152 unique reference-mask areas, not separately selected cutoffs per method.
 
-The comparison point is AnchorD (Dorer et al., 2026), a published method that does the alignment patch by patch with a factor-graph optimizer and trusts every sensor pixel, including the glass ones.
+| Reference-area group | D435 frames / mean G−F (cm) | L515 frames / mean G−F (cm) |
+|---|---|---|
+| Small | 20 / +0.80 | 31 / −1.02 |
+| Medium | 19 / +1.08 | 31 / −2.54 |
+| Large | 37 / +1.97 | 14 / −0.51 |
 
-![Pipeline: RGB and sensor depth go in; a monocular guess and a glass mask feed an alignment that fits only on trusted pixels; fusion gives corrected depth](results/figures/fig_pipeline.png)
+These groups contain different numbers of scenes and frames; they do not establish an area-driven cause. [Group counts and pointwise intervals](results/pilot_supplement/mask_area_contrasts.csv).
 
-## One real frame, step by step
+The pilot's measured AnchorD-call mean is 15.76 s and median 14.83 s, totaling 13.31 hours of calls. These figures include the first call but exclude segmentation, DA3 inference, acquisition and process loading. They are not end-to-end latency or a real-time guarantee.
 
-This is one L515 frame from TransCG scene 41, cropped around three glass objects that cover 8% of the image. It is a single example, not a typical frame: on the L515 overall, AnchorD with the mask (14.4 cm) is only slightly better than plain AnchorD (14.9 cm).
+The earlier oracle erosion/dilation study remains useful for A–E. Its uncontrolled F/G perturbation results cannot establish AnchorD sensitivity to eroded or dilated reference masks; the new pilot did not rerun all those conditions. [Historical mask-edge table](results/lab/mask_study/mask_study.md).
 
-The raw sensor depth (panel 3) is missing detail on the glass and does not match the ground truth (panel 4). The top-right cup is rendered as a flat blob at the wrong depth.
+## Reproducibility and interpretation
 
-On glass pixels the errors are 16.8 cm for the unmasked global fit (C), 6.5 cm for the masked global fit (D), 19.2 cm for AnchorD (F), and 6.5 cm for AnchorD with the mask (G). In the error maps, darker means worse: AnchorD is dark across the cup, and removing the glass readings (G) clears it, which fits those readings being the cause.
+The harness resets AnchorD's actual JAX key for each frame and seed, with no method dependence. F continues to sample from its full valid-pixel pool. A changed pool in G can change the sampled points and starting estimate even with a matching key. Therefore, the comparison measures the complete mask-aware variant and does not isolate removing corrupted sensor constraints from initialization effects or other excluded regions.
 
-![Walkthrough on one L515 frame: RGB, glass mask, raw sensor depth, ground truth, the depth from methods C, D, F and G, and their error maps](results/figures/fig_frame.png)
+Deterministic XLA flags were needed on the tested RTX 4080 to pass fresh-process, order and resume controls. The passing GPU checks, source identities, frozen input hashes and recorded environment are archived. No cross-device bitwise-repeatability claim is made.
 
-## Results on 152 frames
+The original D CSVs were reproduced on the lab from pilot-matching input files on 152/152 frames per condition. The oracle CSV predates mask columns; its narrowly scoped exception checks reproduced MAE, scored-pixel count, coverage and reference-mask area. The post-run/pre-analysis amendment and protocol-record timing are explicitly disclosed; this was not a fully preregistered experiment. The check establishes reproduction of recorded statistics, not identity of unavailable historical depth maps. [Protocol](controls/anchord_pilot_v1/PROTOCOL.md), [D provenance](results/anchord_pilot_v1/d_provenance.json).
 
-All results use ground-truth glass masks, Depth Anything 3 Mono, and 152 frames from 13 TransCG test scenes, scored only on glass pixels. Lower error is better. Full tables: [results/lab/all_oracle_breakdown.md](results/lab/all_oracle_breakdown.md).
+The L515 predicted-mask variant improves this pilot's mean error. The oracle G−F interval and the direct predicted-versus-oracle interval both include zero, so neither superiority over reference masks nor the specific reason for the gain is established. An inconclusive interval is not proof of no effect. There is no single best method across both camera streams. The 39 new scenes have segmentation results only; cross-dataset depth generalization and independent background preservation have not been measured.
 
-### Overall
+## Remaining proposal work
 
-Masking the sensor depth in the output (C2, D, E) cuts error from about 10.9 cm to 7.4-7.7 cm. Masking inside AnchorD (G) has a higher average error than plain AnchorD (F), but over all frames that difference is within the uncertainty (see below).
+The original proposal explicitly includes ClearGrasp real-test evaluation and calibrated point-cloud illustrations. Those outputs are absent. Current controlled qualitative depth arrays also need a short selected-frame export; the historical oracle figure contains uncontrolled F/G panels and is not a current controlled example. Startup-inclusive pipeline timing and any standalone relative-geometry test remain to be defined. SprayD, additional mono models and broad depth expansion are optional extensions. See [the complete status table](PROJECT_STATUS.md) and [lab reproduction/export instructions](REPRODUCING.md).
 
-![Bar chart of mean absolute error on glass pixels for methods A to G](results/figures/fig_overall.png)
+## Sources and archived evidence
 
-### By camera
-
-The D435 and L515 fail on glass in different ways, so the same change helps one and hurts the other. Raw depth (A) is best on the D435 and poor on the L515.
-
-![Two bar charts of error by method, one for the D435 camera and one for the L515](results/figures/fig_camera.png)
-
-### By mask size
-
-The more of the image the glass covers, the more AnchorD with the mask suffers: 8.6 cm against 5.2 cm for plain AnchorD on the largest third of frames.
-
-![Grouped bars of error for methods D, E, F and G across small, medium and large masks](results/figures/fig_area.png)
-
-### Frame-by-frame wins
-
-The wins show how consistent each effect is, not only its average. Masking inside AnchorD (G vs F) wins on 35% of frames. Masking the output (C2 vs C) is a coin flip at 49%, so its gain on average comes from a minority of frames with large corrupted readings.
-
-![Percentage of frames where each masked method beats its unmasked counterpart](results/figures/fig_winrate.png)
-
-### How certain are these differences?
-
-95% confidence intervals from resampling the 13 scenes (not individual frames). A negative difference means the first method has lower error. They are not corrected for multiple comparisons. Full table: [results/lab/all_oracle_breakdown.md](results/lab/all_oracle_breakdown.md).
-
-| Comparison | All frames (cm) | D435 (cm) | L515 (cm) |
-|---|---|---|---|
-| G - F (mask inside AnchorD) | +0.97 [-0.25, 2.40], unclear | +2.46 [1.60, 3.35], F better | -0.52 [-3.01, 2.29], unclear |
-| C2 - C (mask the output) | -3.19 [-4.58, -1.91], C2 better | +0.98 [0.78, 1.19], C better | -7.37 [-10.02, -4.89], C2 better |
-| D - C2 (also mask the fit) | -0.31 [-0.67, 0.04], unclear | +0.68 [0.40, 0.97], C2 better | -1.30 [-2.05, -0.64], D better |
-| E - E0 (mask the patch-wise fit) | -2.12 [-3.07, -1.27], E better | +0.55 [0.24, 0.88], E0 better | -4.80 [-6.71, -3.14], E better |
-| D - F (our global method vs AnchorD) | -1.33 [-2.21, -0.57], D better | +0.27 [-0.21, 0.72], unclear | -2.93 [-4.58, -1.47], D better |
-
-## What if the mask edges are wrong?
-
-We shrank (eroded) and grew (dilated) the ground-truth masks by 3, 7 and 15 pixels and reran the same 152 frames. Methods saw the altered mask; scoring still used the true glass pixels. F uses no mask, so it does not change. Mean mask overlap with the truth (IoU) ranged from 0.94 at 3 px to 0.68 (shrunk 15 px) and 0.76 (grown 15 px). Full tables: [results/lab/mask_study/mask_study.md](results/lab/mask_study/mask_study.md).
-
-![Error on glass for C2, D, E, G and F as the mask goes from shrunk to grown, for all frames, the D435 and the L515](results/lab/mask_study/mask_study.png)
-
-Error on glass in cm (lower is better):
-
-| Camera, method | Shrunk 15 px | Shrunk 7 px | Exact | Grown 7 px | Grown 15 px |
-|---|---|---|---|---|---|
-| L515, D | 14.19 | 12.82 | 11.99 | 12.08 | 12.20 |
-| L515, E | 16.52 | 14.69 | 12.51 | 12.13 | 12.14 |
-| L515, G | 14.17 | 14.46 | 14.40 | 15.08 | 15.43 |
-| D435, D | 2.10 | 2.42 | 2.70 | 2.74 | 2.75 |
-| D435, E | 1.58 | 1.74 | 2.21 | 2.71 | 2.74 |
-| D435, G | 3.97 | 4.47 | 4.89 | 5.10 | 5.15 |
-
-F is 14.92 on the L515 and 2.43 on the D435.
-
-- **On the L515, a mask that is too small costs D much more than one that is too big.** Shrinking by 7 px adds 0.83 cm [0.49, 1.15]; growing by 15 px adds 0.21 cm [0.09, 0.33]. E shows the same pattern in its averages (no interval computed). A likely reason, not tested, is that a small mask lets bad glass-edge readings back in.
-- **The effect of masking the fit (D vs C2) keeps its direction at every mask size.** On the L515 D is better by 0.65 to 1.30 cm; on the D435 it is worse by 0.39 to 0.73 cm; both are clear at every size. Over all frames it is unclear at every size.
-- **On the D435, smaller masks give lower error for D, E and G,** which fits its glass readings being fairly accurate here.
-- **Growing the mask widens G's gap to F.** Over all frames G - F is unclear with the exact mask but G is clearly worse when grown by 7 px (+1.41 cm [0.14, 3.00]) or 15 px (+1.61 cm [0.33, 3.08]). On the L515 it stays unclear at every size.
-
-This tests only edges that are too tight or too loose, not missed objects or false detections. "Clear" means the 95% interval excludes zero; there are many comparisons, uncorrected, from 13 scenes. The dilation used with predicted masks should be fixed beforehand and shared by all methods, not picked per method from these test results.
-
-## Takeaways, caveats and what is left
-
-*The AnchorD (F and G) statements in this section and the sections above it, dated 2026-11-26, are superseded by the controlled pilot at the top.*
-
-We found no evidence that masking improves AnchorD. Over all frames, G has 9.7 cm error against 8.7 cm for F and wins on only 35% of frames, but the interval for the mean difference includes zero. On the D435, G is clearly worse. On the L515, we cannot tell them apart. Our masked global method (D) has lower error than AnchorD on glass pixels overall and on the L515.
-
-- **Camera matters most.** On the D435 the raw depth on glass is already accurate (0.8 cm error), so any masking loses information. On the L515 the raw depth fails (20.9 cm) and masking cuts error to 12.0 cm (method D).
-- **Most of the gain is from masking the output, not the fit.** Dropping the corrupted sensor depth from the result (C to C2) takes error from 10.9 to 7.7 cm. Also masking the fit (C2 to D) adds only 0.3 cm overall, which is not a clear difference. On the L515 alone it is clear (1.3 cm).
-- **Masking the fit does help when alignment is local.** Patch-wise with a masked fit (E) beats patch-wise without (E0) on 60% of frames, 7.4 cm against 9.5 cm.
-- **AnchorD with the mask does worse on large masks.** On the largest third of frames G averages 8.6 cm against 5.2 cm for F (no interval computed for this subset). Our guess, not tested, is that blanking a large region leaves too little to anchor on.
-
-**Caveats.** Masks are ground truth, not yet predicted. There are 152 frames from only 13 scenes, so the confidence intervals are approximate. Method A is scored only where the sensor returns a value. Our patch-wise method is a simplified version we wrote, not AnchorD's factor graph. We do not yet know why the D435 raw depth is so accurate on this dataset.
-
-**Still to do.**
-
-- [x] Bootstrap confidence intervals over scenes
-- [x] Week 3: Grounding DINO + SAM 2 masks, then rerun D, E, F and G with them (F and G repeated under controlled seeds)
-- [x] Mask-quality study with eroded and dilated masks
-- [ ] SprayD for background accuracy, and the ClearGrasp test set
-- [ ] Week 4: point clouds and the written report
+- [TransCG dataset](https://graspnet.net/transcg), Hongjie Fang, Hao-Shu Fang, Sheng Xu and Cewu Lu. Scene photographs and released masks retain their source attribution.
+- [Grounding DINO](https://huggingface.co/IDEA-Research/grounding-dino-tiny), pretrained text-guided detection.
+- [SAM 2.1](https://huggingface.co/facebook/sam2.1-hiera-small), pretrained promptable segmentation.
+- [DA3 Mono](https://huggingface.co/depth-anything/DA3MONO-LARGE), pretrained relative monocular depth.
+- [AnchorD](https://github.com/robot-learning-freiburg/AnchorD/tree/040d835d9b2e78e6778cb71d90ec3d296033874c), metric grounding by factor-graph optimization.
+- [Current controlled records](results/anchord_pilot_v1/README.md), [mask traces](MASK_DIAGNOSTICS.md), [CPU verification](REPRODUCING.md).
+- [Previous report snapshot](reports/archive/REPORT_before_integration.md). Its uncontrolled F/G figures and conclusions are historical; source CSVs and figures have not been altered.

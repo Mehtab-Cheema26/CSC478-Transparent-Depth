@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "frames": 16,
+  "empty_frames": 14,
+  "nonempty_controls": 2,
+  "source_files": 120,
+  "all_final_masks_match_saved": true,
+  "all_sam_unions_match_individual_masks": true,
+  "all_dilations_match": true,
+  "all_run_csv_case_records_agree": true,
+  "all_empty_max_query_scores_below_threshold": true,
+  "empty_max_query_score_min": 0.19132281839847565,
+  "empty_max_query_score_max": 0.29801487922668457,
+  "raw_rgb_and_reference_files": "Not transferred; recorded input hashes and lab CRC preflight available",
+  "metric_scope": "IoU/precision/recall copied from validated matching records; reference pixels not locally available for fresh scoring"
+}

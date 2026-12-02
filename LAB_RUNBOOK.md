@@ -1,10 +1,12 @@
 # Lab execution runbook
 
+**Historical workflow.** The commands below predate AnchorD seed control. Use [REPRODUCING.md](REPRODUCING.md) and [ANCHORD_CONTROLS.md](ANCHORD_CONTROLS.md) for current verification and F/G inference. Preserve these instructions as context for original A–E results; their F/G outputs are uncontrolled and cannot support masking comparisons.
+
 The project tests whether ignoring sensor depth inside a transparent-object mask improves training-free depth grounding with Depth Anything 3 Mono and AnchorD. The lab package contains 152 TransCG test frames from both cameras, reference depth and masks, the pipeline in `code/`, and `setup_lab.sh`.
 
 Run the commands below in the lab machine's SSH terminal from the project directory. Check the current experiment scope in `README.md` before starting a new batch. Use the existing method code and retain the original results.
 
-1. Inspect the GPU and CUDA driver with `nvidia-smi`. For a new environment, run `bash setup_lab.sh <compatible-cu-tag>` using the appropriate cu121, cu124 or cu126 package selection. Check the final output for a CUDA JAX device and `True` for PyTorch GPU access. Reuse an existing working environment when available.
+1. Inspect the GPU and CUDA driver with `nvidia-smi`. Reuse the existing verified environment. A fresh Python 3.12 environment can use `bash setup_lab.sh NEW_VENV_DIRECTORY`, which pins the recorded CUDA 12.6 wheel/source versions and refuses existing destinations. Check CUDA JAX and PyTorch access, then repeat the current control checks before new F/G experiments.
 2. Run a two-frame smoke test from `code/`:
 
    ```bash
