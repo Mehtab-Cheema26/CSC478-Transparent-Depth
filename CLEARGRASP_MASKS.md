@@ -60,6 +60,8 @@ For the teammate, transfer the full mask folder with its receipts and the score 
 
 ## Supplementary checks after the mask batch
 
+December 5 availability update: the user's TransCG data is present, but no original DA3 cache or depth environment was found under the lab home. Follow [DEPTH_CHECKS_SETUP.md](DEPTH_CHECKS_SETUP.md) for an independent setup and separately recorded fresh-cache diagnostic. These tasks do not require waiting for another account's paths. The original-cache instructions below remain useful if that cache is later recovered.
+
 The protocol is recorded in `controls/final_checks_v1/PROTOCOL.md`. Both checks are implemented and covered by offline numerical tests, but no measurements have been collected yet.
 
 Full-pipeline timing needs an environment containing both the original segmentation packages and the recorded DA3/AnchorD dependencies. Do not replace the working mask environment merely to read results. Reuse the depth environment where possible, and verify its versions before inference. The original DA3 weights must already be cached; timing sets Hugging Face offline mode so network downloads do not contaminate runtime.

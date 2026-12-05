@@ -1,4 +1,4 @@
-"""Evaluate the standalone, original cached DA3 prior without sensor-output fusion.
+"""Evaluate a verified original or separately recorded fresh DA3 prior without sensor-output fusion.
 
 CPU only. Does not regenerate or alter cache files. See controls/final_checks_v1/PROTOCOL.md.
 """
@@ -13,15 +13,18 @@ import common
 from common import CAMS, metrics
 from align import apply_affine, fit_affine, valid_mask
 import cleargrasp_masks as cm
-from prior_checks import geometry_diagnostics
+from prior_checks import check_fingerprints, geometry_diagnostics
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", nargs="+", type=Path, required=True)
     parser.add_argument("--cache-dir", type=Path, required=True)
-    parser.add_argument("--out", type=Path, default=cm.ROOT / "results/standalone_da3_v1")
+    parser.add_argument("--cache-kind", choices=["original", "fresh"], default="original")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    if args.out is None:
+        args.out = cm.ROOT / ("results/standalone_da3_fresh_v1" if args.cache_kind == "fresh" else "results/standalone_da3_v1")
     manifest = cm.ROOT / "manifest.json"
     expected_manifest = "8687675134654ca5c203c0d8efea350b0d9e343acce75e0567fde66fbb162bcd"
     if cm.sha256(manifest) != expected_manifest:
@@ -31,6 +34,21 @@ def main():
     common.DATA_DIRS[:] = [str(path.resolve()) for path in args.data_root]
     frames = json.loads(manifest.read_text())
     original = json.loads((cm.ROOT / "results/anchord_pilot_v1/inputs.json").read_text())
+    cache_identity = None
+    if args.cache_kind == "fresh":
+        import da3_runtime
+        cache_identity = json.loads((args.cache_dir / "identity.json").read_text())
+        fresh_receipt = json.loads((args.cache_dir / "receipt.json").read_text())
+        expected_keys = {f"{r['scene']}_{r['idx']}_{r['cam']}" for r in frames}
+        if (cache_identity.get("kind") != "fresh_transcg_da3_diagnostic_v1" or
+                cache_identity.get("manifest_sha256") != expected_manifest or
+                cache_identity.get("n_frames") != 152 or
+                cache_identity["checkpoint"]["repo_id"] != da3_runtime.MODEL_ID or
+                cache_identity["checkpoint"]["revision"] != da3_runtime.MODEL_REVISION or
+                cache_identity["da3_source"]["commit"] != da3_runtime.SOURCE_REVISION or
+                cache_identity["inference"] != dict(model="mono", process_res="image_width", resize="nearest", dtype="float32") or
+                not fresh_receipt.get("complete") or set(fresh_receipt["frames"]) != expected_keys):
+            raise ValueError("Fresh cache provenance is incomplete or uses different declared settings")
     inputs = {}
     for row in frames:
         key = f"{row['scene']}_{row['idx']}_{row['cam']}"
@@ -39,9 +57,16 @@ def main():
         paths = dict(da3_cache=cache, **{f"depth{row['cam']}{suffix}.png": base / f"depth{row['cam']}{suffix}.png"
                                      for suffix in ("", "-gt", "-gt-mask")})
         inputs[key] = {name: cm.sha256(path) for name, path in paths.items()}
-        if any(digest != original[key][name] for name, digest in inputs[key].items()):
-            raise ValueError(f"Input or cached DA3 prediction differs from the controlled pilot: {key}")
-    print("PASS: all 152 input/cache fingerprints match the controlled pilot", flush=True)
+        check_fingerprints(inputs[key], original[key], args.cache_kind)
+        if args.cache_kind == "fresh":
+            if inputs[key]["da3_cache"] != fresh_receipt["frames"][key]["sha256"]:
+                raise ValueError(f"Fresh prior differs from its receipt: {key}")
+            if set(cache_identity["inputs"][key]) != {f"rgb{row['cam']}.png", *paths.keys() - {"da3_cache"}}:
+                raise ValueError(f"Fresh diagnostic input inventory is incomplete: {key}")
+            for name, checksum in cache_identity["inputs"][key].items():
+                if cm.sha256(base / name) != checksum:
+                    raise ValueError(f"Fresh diagnostic input changed: {key}/{name}")
+    print(f"PASS: all 152 data fingerprints verified; cache kind={args.cache_kind}", flush=True)
     records = []
     for number, row in enumerate(frames, 1):
         key = f"{row['scene']}_{row['idx']}_{row['cam']}"
@@ -87,12 +112,15 @@ def main():
     cm.write_json(args.out / "summary.json", summary)
     import scipy
     import cv2
+    protocol = "final_checks_fresh_v1" if args.cache_kind == "fresh" else "final_checks_v1"
     cm.write_json(args.out / "identity.json", dict(manifest_sha256=expected_manifest, inputs=inputs,
-                  protocol_sha256=cm.sha256(cm.ROOT / "controls/final_checks_v1/PROTOCOL.md"),
+                  cache_kind=args.cache_kind, fresh_cache_identity=cache_identity,
+                  historical_cache_matches=sum(inputs[key]["da3_cache"] == original[key]["da3_cache"] for key in inputs),
+                  protocol_sha256=cm.sha256(cm.ROOT / f"controls/{protocol}/PROTOCOL.md"),
                   versions=dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__, opencv=cv2.__version__),
                   code_sha256={name: cm.sha256(Path(__file__).with_name(name))
                   for name in ("32_check_da3_prior.py", "prior_checks.py", "align.py", "common.py")}))
-    lines = ["# Standalone DA3 prior checks", "", "152 development frames; no sensor values copied into outputs.", "",
+    lines = ["# Standalone DA3 prior checks", "", f"Cache kind: {args.cache_kind}. 152 development frames; no sensor values copied into outputs.", "",
              "Sensor-aligned priors use the existing depth-space affine fitter.",
              "Reference-affine values fit to the scoring reference itself: diagnostic only, not deployable accuracy.",
              "Oracle-excluded sensor alignment uses reference masks. Background is not independently evaluated.", "",
@@ -105,6 +133,8 @@ def main():
                      f"{rho} | {row['undefined_spearman']} |")
     lines += ["", "Inspect coverage, fitted parameters and the constant-reference diagnostic in the CSV/JSON.",
               "A low reference-fitted error alone does not establish useful geometry; a flat reference can be fitted by a constant."]
+    if args.cache_kind == "fresh":
+        lines += ["", "This is a separately generated diagnostic cache, not a claimed reproduction of historical F/G results."]
     (args.out / "REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines), flush=True)
 

@@ -67,13 +67,13 @@ def main():
     models, versions = diagnostic.load_models(frozen)
     import torch
     import anchord
-    from anchord.models import get_da3
+    import da3_runtime
     runner19 = cm.module("19_anchord_controlled")
     source_identity = runner19.anchord_identity(anchord)
     expected_source = json.loads((cm.ROOT / "results/anchord_pilot_v1/identity.json").read_text())["anchord"]
     if source_identity["source_sha256"] != expected_source["source_sha256"]:
         raise ValueError("Use the recorded AnchorD source for this timing protocol")
-    da3 = get_da3(model="mono", device="cuda")
+    da3, da3_identity = da3_runtime.load("cuda")
     solvers = {}
     if args.grounding == "anchord":
         import jax
@@ -180,10 +180,10 @@ def main():
                   startup_s=startup_s, warmup_s=warmup_s, stages=summary,
                   changed_mask_pixels=sum(r["changed_mask_pixels"] for r in records)))
     cm.write_json(out / "identity.json", dict(inputs=inputs, versions=versions, settings=frozen,
-                  anchord=source_identity, xla_flags=os.environ["XLA_FLAGS"], seed=0,
-                  protocol_sha256=cm.sha256(cm.ROOT / "controls/final_checks_v1/PROTOCOL.md"),
+                  anchord=source_identity, da3=da3_identity, xla_flags=os.environ["XLA_FLAGS"], seed=0,
+                  protocol_sha256=cm.sha256(cm.ROOT / "controls/final_checks_fresh_v1/PROTOCOL.md"),
                   code_sha256={name: cm.sha256(Path(__file__).with_name(name)) for name in
-                               ("31_time_pipeline.py", "11_predict_masks.py", "cleargrasp_masks.py", "align.py")},
+                               ("31_time_pipeline.py", "11_predict_masks.py", "cleargrasp_masks.py", "align.py", "da3_runtime.py")},
                   warmup=warmup))
     lines = [f"# Full-pipeline timing: {args.grounding}", "",
              "Four fixed diagnostic frames, three repetitions, one separate nonempty warmup.",

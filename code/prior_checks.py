@@ -2,6 +2,19 @@
 import numpy as np
 
 
+def check_fingerprints(current, original, cache_kind):
+    """A fresh diagnostic may change the prior, never its sensor/reference inputs."""
+    if cache_kind not in ("original", "fresh"):
+        raise ValueError("Unknown cache kind")
+    if len(current) != 4 or "da3_cache" not in current:
+        raise ValueError("Incomplete input fingerprints")
+    for name, checksum in current.items():
+        if name not in original:
+            raise ValueError(f"Unknown input: {name}")
+        if checksum != original[name] and not (cache_kind == "fresh" and name == "da3_cache"):
+            raise ValueError(f"Input differs from the controlled pilot: {name}")
+
+
 def geometry_diagnostics(prior, reference, region):
     from scipy.stats import spearmanr
     selected = region & np.isfinite(prior) & np.isfinite(reference) & (reference > 0)

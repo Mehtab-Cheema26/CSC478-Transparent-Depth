@@ -2,10 +2,40 @@
 import unittest
 import numpy as np
 import cleargrasp_masks as cm
-from prior_checks import geometry_diagnostics
+from prior_checks import check_fingerprints, geometry_diagnostics
+from unittest.mock import patch
+from types import SimpleNamespace
 
 
 class FinalChecksTest(unittest.TestCase):
+    def test_fresh_prior_allowed_but_original_cache_still_strict(self):
+        original = {"da3_cache": "old", "depth1.png": "sensor", "depth1-gt.png": "reference", "depth1-gt-mask.png": "mask"}
+        fresh = dict(original, da3_cache="new")
+        check_fingerprints(fresh, original, "fresh")
+        with self.assertRaises(ValueError):
+            check_fingerprints(fresh, original, "original")
+        for name in ("depth1.png", "depth1-gt.png", "depth1-gt-mask.png"):
+            changed = dict(fresh)
+            changed[name] = "changed"
+            with self.assertRaises(ValueError):
+                check_fingerprints(changed, original, "fresh")
+
+    def test_missing_fingerprint_cannot_pass_fresh_mode(self):
+        original = {"da3_cache": "old", "depth1.png": "s", "depth1-gt.png": "g", "depth1-gt-mask.png": "m"}
+        with self.assertRaises(ValueError):
+            check_fingerprints({"da3_cache": "new"}, original, "fresh")
+
+    def test_unrecorded_da3_source_is_rejected(self):
+        import da3_runtime
+        import json
+        distribution = SimpleNamespace(version="test", read_text=lambda name: json.dumps(dict(vcs_info=dict(commit_id="different"))))
+        with patch.object(da3_runtime.metadata, "distribution", return_value=distribution):
+            with self.assertRaises(ValueError):
+                da3_runtime.source_identity()
+        distribution.read_text = lambda name: json.dumps(dict(vcs_info=dict(commit_id=da3_runtime.SOURCE_REVISION)))
+        with patch.object(da3_runtime.metadata, "distribution", return_value=distribution):
+            self.assertEqual(da3_runtime.source_identity()["commit"], da3_runtime.SOURCE_REVISION)
+
     def test_affine_prior_recovers_shape_but_is_explicitly_reference_fitted(self):
         reference = np.arange(1, 13, dtype=float).reshape(3, 4)
         prior = (reference - .5) / 3
