@@ -4,7 +4,7 @@ CSC 478 project: test whether excluding transparent-object sensor measurements i
 
 ## Current status — December 1, 2026
 
-The TransCG core is complete: six pilot mask conditions, the 1,036-frame mask expansion, pilot empty-mask tracing, predicted-mask depth experiments and the controlled five-seed AnchorD pilot. The original proposal is **not fully complete**: ClearGrasp evaluation, current controlled depth/point-cloud examples and a standalone monocular-prior assessment still need evidence. See the [proposal checklist](PROJECT_STATUS.md) for the full distinction between completed, planned and optional work.
+The TransCG core is complete: six pilot mask conditions, the 1,036-frame mask expansion, pilot empty-mask tracing, predicted-mask depth experiments and the controlled five-seed AnchorD pilot. December 5 update on `cleargrasp`: [286 frozen ClearGrasp predicted masks and scores](CLEARGRASP_MASK_RESULTS.md) are complete and verified; test-only IoU is 66.87% over 113 images, and the combined test/validation IoU is 70.84%. ClearGrasp predicted-mask depth comparisons, current controlled depth/point-cloud examples, full-pipeline timing and a standalone monocular-prior assessment still need evidence. See the [proposal checklist](PROJECT_STATUS.md) for the full distinction between completed, planned and optional work.
 
 This checkout combines the reviewed `mask-diagnostics` and `depth-seed-control` work. It retains the frozen manifest, model settings, masks, original results and experiment identities. Start with the [current report](REPORT.md), the [illustrated report](reports/Person_A_Expanded_Findings.pdf), and [reproduction instructions](REPRODUCING.md).
 

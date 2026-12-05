@@ -16,3 +16,6 @@ code/32_check_da3_prior.py text eol=lf
 code/prior_checks.py text eol=lf
 code/test_final_checks.py text eol=lf
 code/33_cache_mask_models.py text eol=lf
+# Preserve the verified lab artifact hashes across operating systems.
+masks/cleargrasp_glass_dilate3/** -text
+results/predicted_masks/cleargrasp_glass_dilate3/** -text

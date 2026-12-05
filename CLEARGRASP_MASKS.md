@@ -1,6 +1,6 @@
 # ClearGrasp mask handoff
 
-Status, December 5, 2026: dataset acquisition and all 286 input checks completed on pc07. GPU inference is pending the pinned model-cache repair below. No ClearGrasp mask scores are claimed yet.
+Status, December 5, 2026: all 286 masks and scores completed on pc07 and locally verified after transfer. Combined IoU is 70.84%, with 15 empty masks; the 113 real-test frames alone have IoU 66.87%. See [CLEARGRASP_MASK_RESULTS.md](CLEARGRASP_MASK_RESULTS.md) for split results, interpretation and verification limits. The required mask and score folders are included on this branch.
 
 Lab update, December 5: the user completed acquisition and verified all 286 frame inputs on pc07. The first inference attempt stopped before generating masks because the pinned processor cache was incomplete. The launcher now runs `33_cache_mask_models.py` to fill missing files at the unchanged model revisions and verify offline processor/weight availability. Existing matching cached files are reused. No dataset redownload or output configuration reset is required.
 

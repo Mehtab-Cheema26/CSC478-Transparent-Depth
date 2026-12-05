@@ -1,0 +1,65 @@
+{
+  "archive_sha256": "c88a82b079e280befa34275176e660ab6f7b969bd8a78fe4876f76c2cf877645",
+  "masks": 286,
+  "versions": {
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA GeForce RTX 4080",
+    "reported_detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "reported_segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+  },
+  "summary": [
+    {
+      "split": "all",
+      "camera": "all",
+      "frames": "286",
+      "empty": "15",
+      "iou": "0.7083876626444232",
+      "precision": "0.7659989038264826",
+      "recall": "0.8347132759491457"
+    },
+    {
+      "split": "real-test",
+      "camera": "d415",
+      "frames": "90",
+      "empty": "3",
+      "iou": "0.74633535511194",
+      "precision": "0.7991836149755268",
+      "recall": "0.8786809592603044"
+    },
+    {
+      "split": "real-test",
+      "camera": "d435",
+      "frames": "23",
+      "empty": "8",
+      "iou": "0.3649552109289163",
+      "precision": "0.4518447124716251",
+      "recall": "0.4820536839385347"
+    },
+    {
+      "split": "real-val",
+      "camera": "d435",
+      "frames": "173",
+      "empty": "4",
+      "iou": "0.7343047381784126",
+      "precision": "0.7905013454319609",
+      "recall": "0.8587252939736529"
+    }
+  ],
+  "real_test_only": {
+    "frames": 113,
+    "empty": 11,
+    "iou": 0.6687093080658378,
+    "precision": 0.7284863162357945,
+    "recall": 0.7979515138408291
+  },
+  "verified": [
+    "manifest/key coverage",
+    "input and code identities",
+    "PNG dimensions/mode/binary values",
+    "mask hashes and pixel counts",
+    "metric consistency",
+    "per-frame summary means"
+  ],
+  "limits": "No independent rerun of inference or rescoring against local reference images in this review."
+}
