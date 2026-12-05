@@ -164,9 +164,10 @@ def main():
     module("18_verify_mask_handoff").verify(ROOT)
     result = dict(core_artifacts="PASS", preserved_mask_pngs=1948,
                   controlled=verify_controlled(), diagnostics=verify_diagnostics(), expansion=verify_expansion(),
+                  supplementary=module("35_verify_supplement").verify(),
                   proposal_complete=False,
-                  outstanding=["ClearGrasp evaluation", "Controlled depth and calibrated point-cloud examples",
-                               "Standalone monocular-prior assessment", "Startup-inclusive pipeline timing"])
+                  outstanding=["ClearGrasp depth evaluation", "Controlled depth and calibrated point-cloud examples",
+                               "Instructor-requested Depth Pro comparison", "Final report integration and submission review"])
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

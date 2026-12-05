@@ -1,13 +1,14 @@
 # Verify and reproduce the saved project
 
-The completed core can be checked locally without raw RGB-D files or pretrained weights. New inference needs the lab data, the original DA3 cache and a coordinated GPU. Preserve the experiment identities and original outputs.
+The completed core and December 5 supplements can be checked locally without raw RGB-D files or pretrained weights. New inference needs lab data, fingerprinted priors and a coordinated GPU. Preserve experiment identities and original outputs. All 152 freshly generated diagnostic priors matched the historical cache hashes; this does not certify a new environment for historical AnchorD reruns.
 
 ## CPU checks
 
-Python with NumPy, SciPy, pandas, OpenCV, Matplotlib and JAX 0.7.1/jaxlib 0.7.1 is sufficient for the offline checks. A recorded Linux GPU environment is in [lab_pip_freeze.txt](results/anchord_pilot_v1/lab_pip_freeze.txt); it is evidence, not a portable Windows installation command.
+Python with NumPy, SciPy, pandas, OpenCV, Pillow, Matplotlib and JAX 0.7.1/jaxlib 0.7.1 is sufficient for the offline checks. A recorded Linux GPU environment is in [lab_pip_freeze.txt](results/anchord_pilot_v1/lab_pip_freeze.txt); it is evidence, not a portable Windows installation command.
 
 ```bash
 python code/23_verify_project.py
+python code/35_verify_supplement.py
 python -m unittest discover -s code -p test_acquire_transcg.py -v
 python -m unittest discover -s code -p test_expansion.py -v
 python -m unittest discover -s code -p test_overnight.py -v
@@ -15,9 +16,23 @@ python -m unittest discover -s code -p test_mask_diagnostics.py -v
 python code/test_stats.py
 python code/test_anchord_control.py
 python code/test_anchord_analysis.py
+python -m unittest discover -s code -p test_cleargrasp_masks.py -v
+python -m unittest discover -s code -p test_final_checks.py -v
 ```
 
-The four unittest suites contain 41 tests. The three scripts exercise additional numerical/control assertions. The shell tests use Bash (Git Bash on Windows). Do not use unrestricted discovery to run `test_anchord_one.py`: that older integration smoke needs the actual dataset, AnchorD and model cache.
+The first four unittest suites contain 41 tests. The three scripts exercise additional numerical/control assertions; the newer mask/prior suites check the supplementary code. The shell tests use Bash (Git Bash on Windows). Do not use unrestricted discovery to run `test_anchord_one.py`: that older integration smoke needs the actual dataset, AnchorD and model cache.
+
+`35_verify_supplement.py` needs only NumPy and Pillow. It checks all 286 mask PNGs, their input/model/source identities, score arithmetic and split summaries; the 152 prior receipts and historical hash matches; and all timing rows and summary arithmetic. `23_verify_project.py` includes this supplement in the combined check. These verify saved records, not fresh inference or independent pixel rescoring. They read original results without changing them; `--out NEW_JSON_PATH` can save a new receipt.
+
+## Rebuild the report exports
+
+`REPORT.md` is the source. Install python-docx, ReportLab, Matplotlib and Pillow in a separate local reporting environment, then run:
+
+```bash
+python code/build_final_report.py --out reports
+```
+
+This rebuilds `Final_Report_Draft.docx`, `Final_Report_Draft.pdf` and the system diagram; it does not modify experiment records. Exported evidence links point to the existing `cleargrasp` branch. The files remain drafts until the [submission checklist](SUBMISSION_CHECKLIST.md) is resolved. No final page limit or final-report deadline has been confirmed.
 
 ## Rebuild the controlled analysis without changing evidence
 

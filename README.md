@@ -6,7 +6,7 @@ CSC 478 project: test whether excluding transparent-object sensor measurements i
 
 The TransCG core is complete: six pilot mask conditions, the 1,036-frame mask expansion, pilot empty-mask tracing, predicted-mask depth experiments and the controlled five-seed AnchorD pilot. December 5 update on `cleargrasp`: [286 frozen ClearGrasp predicted masks and scores](CLEARGRASP_MASK_RESULTS.md) are complete and verified; test-only IoU is 66.87% over 113 images, and combined test/validation IoU is 70.84%. [Standalone DA3 diagnostics and full-pipeline timing](DA3_AND_RUNTIME_RESULTS.md) are also complete, with all 152 regenerated priors matching the historical hashes. ClearGrasp predicted-mask depth comparisons and current controlled depth/point-cloud examples still need evidence. See the [proposal checklist](PROJECT_STATUS.md) for the full distinction between completed, planned and optional work.
 
-This checkout combines the reviewed `mask-diagnostics` and `depth-seed-control` work. It retains the frozen manifest, model settings, masks, original results and experiment identities. Start with the [current report](REPORT.md), the [illustrated report](reports/Person_A_Expanded_Findings.pdf), and [reproduction instructions](REPRODUCING.md).
+This checkout combines the reviewed `mask-diagnostics` and `depth-seed-control` work. It retains the frozen manifest, model settings, masks, original results and experiment identities. Start with the [integrated report draft](REPORT.md), its [PDF](reports/Final_Report_Draft.pdf) or [editable Word document](reports/Final_Report_Draft.docx), and [reproduction instructions](REPRODUCING.md). The [submission checklist](SUBMISSION_CHECKLIST.md) tracks pending ClearGrasp depth, controlled qualitative exports and the requested Depth Pro comparison. The earlier [illustrated mask report](reports/Person_A_Expanded_Findings.pdf) remains available.
 
 ## Verified findings
 
@@ -38,7 +38,7 @@ Depth values are glass MAE; lower is better. Intervals resample whole scenes aft
 - `code/`: inference, alignment, acquisition, analysis, verification and offline tests.
 - `manifest.json`: original 152-frame comparison set; preserve it.
 - `manifests/`: separate frozen 1,036-frame expansion and its protocol.
-- `masks/`: 912 pilot predictions across six conditions and 1,036 expansion predictions. These are 1,948 artifacts, not 1,948 unique input frames.
+- `masks/`: 912 pilot predictions across six conditions, 1,036 expansion predictions and 286 ClearGrasp predictions. The 1,948 TransCG artifacts include repeated input frames across settings.
 - `results/anchord_pilot_v1/`: current controlled F/G records, identities, provenance and paired analysis.
 - `results/lab_predicted/`: received predicted-mask A–E results; their uncontrolled G values are historical.
 - `results/lab/`: original oracle and mask-edge experiments. Uncontrolled F/G conclusions are historical, not current evidence.

@@ -1,6 +1,6 @@
 # Proposal coverage and remaining work
 
-Reviewed December 1, 2026 against the supplied **CSC478_Project_Proposal (3) (2).pdf**, Sections 3–5. Source PDF SHA-256: `95c82ebceee64f22ca601954bfa5ae4caba6435274a2ca829253d40a3ca89772`.
+Reviewed December 5, 2026 against the supplied **CSC478_Project_Proposal (3) (2).pdf**, Sections 3–5, and the instructor feedback. Source PDF SHA-256: `95c82ebceee64f22ca601954bfa5ae4caba6435274a2ca829253d40a3ca89772`. The integrated [report draft](REPORT.md), [PDF](reports/Final_Report_Draft.pdf), [Word document](reports/Final_Report_Draft.docx) and [submission checklist](SUBMISSION_CHECKLIST.md) include all currently verified supplements.
 
 The implemented TransCG core is complete and has reproducible saved evidence. This is not a claim that every proposed deliverable is complete. The proposal explicitly includes ClearGrasp and point-cloud illustrations, while an older README described them collectively as optional. The original proposal controls this checklist unless the team documents an agreed scope change.
 
@@ -21,7 +21,8 @@ The implemented TransCG core is complete and has reproducible saved evidence. Th
 | Mask-area grouping (§5.3) | Complete as descriptive analysis | Original A–E study plus current controlled pilot supplementary table; no post-hoc change to primary endpoints |
 | Independently assess the monocular prior (§4.4) | Complete for the declared diagnostic | [152-frame standalone assessment](DA3_AND_RUNTIME_RESULTS.md): no output fusion, sensor-aligned priors, rank and explicitly reference-fitted geometry diagnostics. All regenerated priors match original hashes; reference-fitted error is not deployable accuracy |
 | Side-by-side depth maps and 3D point clouds (§5.4) | **Partial** | Historical oracle depth figure exists. Current controlled qualitative depth maps and calibrated point-cloud artifacts were not saved with the pilot; a short selected-frame export is needed |
-| Final report (§4.3) | Current core report complete; full-proposal submission pending | Current report, illustrated report and evidence links are consolidated. Remaining experiment gaps must be reported or explicitly scoped out |
+| Final report (§4.3) | Integrated draft; final submission pending | TransCG, ClearGrasp segmentation, standalone DA3 and runtime results are integrated. ClearGrasp depth is explicitly pending. Final format and report deadline remain unconfirmed |
+| Instructor-requested Depth Pro comparison | **Unperformed in reviewed evidence** | Feedback explicitly requests comparison. No code/results found on published branches; complete it or disclose the omission. No approved scope reduction is recorded |
 | SprayD/independent background-depth test (§4.1, §5.2) | Optional; not completed | Proposal says “may” use SprayD. No independent background reference results found. Do not use TransCG sensor-derived background as independent truth |
 | Additional mono models, separate patchwise method, full-dataset evaluation (§4.4) | Optional | Simplified patchwise E/E0 is implemented. Additional models and broad depth runs are not required to call the declared TransCG pilot complete |
 | Boundary blending / patch-size ablation (§3.5, §5.3) | Optional; not established | The proposal describes these as possible extensions, not completed contributions |
@@ -36,7 +37,7 @@ The 39 additional scenes provide segmentation evidence only. No claim of cross-d
 
 1. Export a few previously fixed pilot examples with the passed seed-control environment and retained depth arrays. Use the existing smoke list, a declared seed and both reference and predicted conditions. Supply actual camera intrinsics for point clouds; never guess calibration. This is a short qualitative run, not another 3,040-call experiment.
 2. Review the teammate's ClearGrasp predicted-mask D/G depth comparisons using the fixed 286-frame manifest and published masks. Keep the 113 test and 173 validation frames separate, and preserve the declared protocol and original TransCG manifest.
-3. Integrate the completed [standalone prior diagnostics and pipeline timings](DA3_AND_RUNTIME_RESULTS.md) into the group report, including their development-frame scope, reference-fitted diagnostic caveat and small timing sample.
-4. Add those results to the current report, or explicitly document a reduced submission scope with the team/instructor. Leave unperformed items marked incomplete.
+3. Resolve the instructor-requested Depth Pro comparison. It remains unperformed in published evidence and must not disappear from the completion checklist.
+4. Finalize the integrated report once the pending evidence arrives. The completed [prior diagnostics and pipeline timings](DA3_AND_RUNTIME_RESULTS.md) are already incorporated, including their reference-fitted and timing-sample caveats. Confirm the final-report requirements and leave unperformed items explicit.
 
 Depth on the 39 new TransCG scenes remains on hold. An available GPU is not a substitute for the missing input/cache access, calibration or benchmark definition. [REPRODUCING.md](REPRODUCING.md) identifies what is needed from the lab.
