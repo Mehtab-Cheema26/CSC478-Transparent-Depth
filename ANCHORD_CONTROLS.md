@@ -10,6 +10,9 @@
 | Control checks, lab GPU, full resolution, deterministic XLA settings | **All 14 passed** |
 | Repeated-seed pilot (152 frames) | **Complete:** 3,040/3,040 calls; [results](#pilot-results), [protocol](controls/anchord_pilot_v1/PROTOCOL.md), [files](results/anchord_pilot_v1/) |
 | Depth evaluation on the 39 new scenes | On hold |
+| ClearGrasp control checks, CPU, quarter resolution | All 8 passed |
+| ClearGrasp control checks, lab GPU, full resolution, deterministic XLA settings | 5/8 passed; one frame missed the pixel tolerance, MAE within tolerance ([details](#cleargrasp)) |
+| ClearGrasp F, seeds 0–4 (286 frames) | Running |
 
 The pilot supersedes earlier single-run comparisons involving F or G. The original result files are unchanged. A–E were not rerun.
 
@@ -225,6 +228,24 @@ python 21_analyze_anchord_pilot.py --run RUN \
 ```
 
 A D file that is not verified is left out of the comparisons, and the report says why. On quarter-resolution CPU data (4 frames), files made by `05_run_all_da3.py` for all three masks verified, while undilated results relabelled as radius 3 and a changed DA3 cache file were rejected. On 2026-11-30 the three full-resolution lab files were each reproduced on 152/152 frames.
+
+## ClearGrasp
+
+`26_cleargrasp_anchord.py` applies the same key rule and ledger to the 286 real ClearGrasp frames (scene = folder number, idx = image number, cam = 415 or 435). `27_check_cleargrasp_controls.py` runs eight checks on four fixed frames (two D415, two D435), seeds 0 and 1, conditions F, empty-mask G and reference-mask G, each pass in a separate process.
+
+**CPU, quarter resolution: all 8 passed** (worst pixel difference 0.016 mm, worst MAE difference 0.000025 cm).
+
+**Lab GPU, full resolution, deterministic XLA flags (2026-12-04): 5 of 8 passed.** Keys, seed control, empty-mask input equality, empty-mask F against G and real input changes passed with zero difference. The three repeat checks failed on a single frame and seed:
+
+| Check | Units matching | Worst pixel diff (mm) | Worst MAE diff (cm) |
+|---|---|---:|---:|
+| Repeat in a fresh process, frames and methods reversed | 21/24 | 4.87 | 0.0040 |
+| Seed order reversed | 23/24 | 4.91 | 0.0040 |
+| Resumed against uninterrupted | 21/24 | 4.91 | 0.0040 |
+
+All seven failing comparisons are `cg_real-test_d435_000000000`, seed 1 (F, empty G and reference G). Their keys, initial scale and bias, and NaN positions matched exactly. Pixel differences reached 1.5 mm (F) and 4.9 mm (reference G), above the 1 mm pixel tolerance, while glass MAE differed by at most 0.004 cm, within the 0.01 cm MAE tolerance. All other units (three frames, both seeds) matched exactly. Empty-mask G still equalled F within each run, so the F/G pairing is unaffected. This is unexplained residual GPU nondeterminism at 1280x720; the same flags gave exact repeats on TransCG.
+
+**Decision.** The F run (seeds 0–4) was started anyway, with the failure recorded here. Tolerances were not changed. The largest MAE difference observed (0.004 cm) is about 0.3% of the smallest G − F effect in the TransCG pilot (1.44 cm), so it cannot change any reported conclusion. ClearGrasp results are described as repeatable within 0.01 cm glass MAE, not pixel-identical.
 
 ## Limits
 
