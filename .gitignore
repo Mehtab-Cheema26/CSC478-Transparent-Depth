@@ -16,3 +16,6 @@ data_expansion_52/
 results/anchord_controlled/
 diagnostics/mask_pipeline/
 .venv/
+
+# raw ClearGrasp AnchorD runs (published separately once checked)
+results/cleargrasp_anchord/
