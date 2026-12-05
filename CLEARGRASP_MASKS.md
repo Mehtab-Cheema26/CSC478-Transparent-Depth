@@ -55,3 +55,27 @@ Means are per-frame averages of pixel IoU, precision and recall. Empty predictio
 Resume refuses changed settings, code, input hashes or previously recorded PNGs. `--score-only` verifies and scores existing outputs without loading neural networks. No TransCG mask, result, manifest or cache is rewritten.
 
 For the teammate, transfer the full mask folder with its receipts and the score folder. This work does not start D or AnchorD G; those depth runs remain the teammate's responsibility.
+
+## Supplementary checks after the mask batch
+
+The protocol is recorded in `controls/final_checks_v1/PROTOCOL.md`. Both checks are implemented and covered by offline numerical tests, but no measurements have been collected yet.
+
+Full-pipeline timing needs an environment containing both the original segmentation packages and the recorded DA3/AnchorD dependencies. Do not replace the working mask environment merely to read results. Reuse the depth environment where possible, and verify its versions before inference. The original DA3 weights must already be cached; timing sets Hugging Face offline mode so network downloads do not contaminate runtime.
+
+```bash
+python code/31_time_pipeline.py --data-root TRANSCG_ROOT --grounding global --check-data
+python -u code/31_time_pipeline.py --data-root TRANSCG_ROOT --grounding global
+python -u code/31_time_pipeline.py --data-root TRANSCG_ROOT --grounding anchord
+```
+
+`TRANSCG_ROOT` is the directory directly containing sceneN folders. Timing writes separate global/AnchorD reports under `results/pipeline_timing_v1/`. It runs the original four diagnostic frames, not the expanded scenes. Cached masks are used only for comparison after fresh timed inference. Existing masks and priors are not changed.
+
+The standalone check is CPU-only. It needs the **original 152-frame DA3 cache from the controlled pilot**, not the ClearGrasp cache. Ask for that cache location if it is under a different account; do not silently regenerate or relabel it.
+
+```bash
+python -u code/32_check_da3_prior.py --data-root TRANSCG_ROOT --cache-dir ORIGINAL_CACHE_ROOT
+```
+
+The cache root contains `DA3MONO-LARGE/41_216_1_s1.0.npy` and the other 151 frames. The script verifies every cached prior and reference/sensor input against `results/anchord_pilot_v1/inputs.json` before scoring. Results go to `results/standalone_da3_v1/`.
+
+The standalone report separates sensor-aligned prior error from reference-fitted relative-geometry diagnostics. Reference-fitted errors use evaluation truth in their fit and must never be presented as deployable depth accuracy. Both checks refuse to overwrite existing reports.
