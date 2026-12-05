@@ -43,4 +43,4 @@ The lab verified all selected RGB/depth/reference/mask files against the frozen 
 
 The transferred archive SHA-256 is `c88a82b079e280befa34275176e660ab6f7b969bd8a78fe4876f76c2cf877645`.
 
-Full-pipeline timing and the standalone original DA3-cache assessment have code and a declared protocol but no collected measurements yet. The successful segmentation environment lacks AnchorD, JAX and depth_anything_3; coordinate the depth environment and original TransCG cache before these runs. Existing TransCG masks, priors and results remain unchanged.
+The subsequent [full-pipeline timing and standalone DA3 assessment](DA3_AND_RUNTIME_RESULTS.md) are complete in a separate depth environment. All 152 regenerated priors match their historical hashes. ClearGrasp predicted-mask depth comparisons remain with the teammate. Existing TransCG masks, priors and results remain unchanged.

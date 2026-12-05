@@ -1,0 +1,41 @@
+[
+  {
+    "camera": "D435",
+    "frames": 76,
+    "undefined_spearman": 0,
+    "negative_scales": 0,
+    "sensor_all_mae": 0.020215879880676146,
+    "sensor_oracle_excluded_mae": 0.02702513384926868,
+    "sensor_all_coverage": 1.0,
+    "sensor_oracle_excluded_coverage": 1.0,
+    "reference_affine_mae_m": 0.01463472531831854,
+    "reference_constant_mae_m": 0.03338365919279956,
+    "spearman": 0.8484869471345501
+  },
+  {
+    "camera": "L515",
+    "frames": 76,
+    "undefined_spearman": 0,
+    "negative_scales": 0,
+    "sensor_all_mae": 0.13290993545792604,
+    "sensor_oracle_excluded_mae": 0.11991788054767408,
+    "sensor_all_coverage": 1.0,
+    "sensor_oracle_excluded_coverage": 1.0,
+    "reference_affine_mae_m": 0.05669006627746988,
+    "reference_constant_mae_m": 0.18966834572540056,
+    "spearman": 0.9189444653816817
+  },
+  {
+    "camera": "overall",
+    "frames": 152,
+    "undefined_spearman": 0,
+    "negative_scales": 0,
+    "sensor_all_mae": 0.0765629076693011,
+    "sensor_oracle_excluded_mae": 0.07347150719847138,
+    "sensor_all_coverage": 1.0,
+    "sensor_oracle_excluded_coverage": 1.0,
+    "reference_affine_mae_m": 0.035662395797894195,
+    "reference_constant_mae_m": 0.11152600245910005,
+    "spearman": 0.8837157062581159
+  }
+]

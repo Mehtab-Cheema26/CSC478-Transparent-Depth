@@ -17,9 +17,9 @@ The implemented TransCG core is complete and has reproducible saved evidence. Th
 | TransCG official test split with permitted subsampling (§4.1, §5.1) | Complete for the declared subsets | Pilot depth: 152/13 scenes. Expanded **segmentation only**: 1,036/52 scenes, new 39 reported separately |
 | ClearGrasp real test set, initially a subset if needed (§4.1, §5.1) | **Partial, updated December 5** | [286 frozen masks and segmentation scores](CLEARGRASP_MASK_RESULTS.md) completed and verified: 113 test frames plus 173 validation frames. Predicted-mask depth comparisons remain pending; the teammate owns D/G depth runs |
 | RMSE, MAE, REL and δ thresholds (§5.2) | Complete in saved depth records | Current supplementary summary reports all metrics; MAE remains the primary endpoint |
-| Runtime and valid-depth coverage (§5.2) | Partial | Controlled AnchorD call timings and coverage are recorded. Startup-inclusive RGB→mask→DA3→grounding runtime has not been benchmarked |
+| Runtime and valid-depth coverage (§5.2) | Complete for the declared diagnostic sample | [Full-pipeline timings](DA3_AND_RUNTIME_RESULTS.md): four fixed frames, three repetitions per grounder; startup and warmup separate. Prior coverage is recorded. Not a representative runtime benchmark |
 | Mask-area grouping (§5.3) | Complete as descriptive analysis | Original A–E study plus current controlled pilot supplementary table; no post-hoc change to primary endpoints |
-| Independently assess the monocular prior (§4.4) | Partial | Oracle D evaluates the grounded DA3 prior on transparent pixels without retaining their sensor readings. Intrinsic relative-geometry error is not isolated from grounding error by a standalone assessment |
+| Independently assess the monocular prior (§4.4) | Complete for the declared diagnostic | [152-frame standalone assessment](DA3_AND_RUNTIME_RESULTS.md): no output fusion, sensor-aligned priors, rank and explicitly reference-fitted geometry diagnostics. All regenerated priors match original hashes; reference-fitted error is not deployable accuracy |
 | Side-by-side depth maps and 3D point clouds (§5.4) | **Partial** | Historical oracle depth figure exists. Current controlled qualitative depth maps and calibrated point-cloud artifacts were not saved with the pilot; a short selected-frame export is needed |
 | Final report (§4.3) | Current core report complete; full-proposal submission pending | Current report, illustrated report and evidence links are consolidated. Remaining experiment gaps must be reported or explicitly scoped out |
 | SprayD/independent background-depth test (§4.1, §5.2) | Optional; not completed | Proposal says “may” use SprayD. No independent background reference results found. Do not use TransCG sensor-derived background as independent truth |
@@ -35,8 +35,8 @@ The 39 additional scenes provide segmentation evidence only. No claim of cross-d
 ## Next work in order
 
 1. Export a few previously fixed pilot examples with the passed seed-control environment and retained depth arrays. Use the existing smoke list, a declared seed and both reference and predicted conditions. Supply actual camera intrinsics for point clouds; never guess calibration. This is a short qualitative run, not another 3,040-call experiment.
-2. Agree a ClearGrasp subset and evaluation protocol before seeing its results. Reuse frozen mask settings, preserve official known/novel labels, verify raw and reference depth conventions and avoid replacing `manifest.json`.
-3. Define any standalone monocular-prior comparison beyond oracle D and a startup-inclusive runtime measurement. Reuse cached priors where their hashes are known.
+2. Review the teammate's ClearGrasp predicted-mask D/G depth comparisons using the fixed 286-frame manifest and published masks. Keep the 113 test and 173 validation frames separate, and preserve the declared protocol and original TransCG manifest.
+3. Integrate the completed [standalone prior diagnostics and pipeline timings](DA3_AND_RUNTIME_RESULTS.md) into the group report, including their development-frame scope, reference-fitted diagnostic caveat and small timing sample.
 4. Add those results to the current report, or explicitly document a reduced submission scope with the team/instructor. Leave unperformed items marked incomplete.
 
 Depth on the 39 new TransCG scenes remains on hold. An available GPU is not a substitute for the missing input/cache access, calibration or benchmark definition. [REPRODUCING.md](REPRODUCING.md) identifies what is needed from the lab.

@@ -21,3 +21,6 @@ code/da3_runtime.py text eol=lf
 # Preserve the verified lab artifact hashes across operating systems.
 masks/cleargrasp_glass_dilate3/** -text
 results/predicted_masks/cleargrasp_glass_dilate3/** -text
+results/standalone_da3_fresh_v1/** -text
+results/pipeline_timing_v1/** -text
+results/final_checks_review/** -text

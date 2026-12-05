@@ -1,0 +1,137 @@
+{
+  "archive_sha256": "3db2370905c73dedf5e0f13354bc626fdacaefa38c32c7b927e101f0e941c0d9",
+  "fresh_priors": 152,
+  "historical_cache_matches": 152,
+  "prior_summary": [
+    {
+      "camera": "D435",
+      "frames": 76,
+      "undefined_spearman": 0,
+      "negative_scales": 0,
+      "sensor_all_mae": 0.020215879880676146,
+      "sensor_oracle_excluded_mae": 0.02702513384926868,
+      "sensor_all_coverage": 1.0,
+      "sensor_oracle_excluded_coverage": 1.0,
+      "reference_affine_mae_m": 0.01463472531831854,
+      "reference_constant_mae_m": 0.03338365919279956,
+      "spearman": 0.8484869471345501
+    },
+    {
+      "camera": "L515",
+      "frames": 76,
+      "undefined_spearman": 0,
+      "negative_scales": 0,
+      "sensor_all_mae": 0.13290993545792604,
+      "sensor_oracle_excluded_mae": 0.11991788054767408,
+      "sensor_all_coverage": 1.0,
+      "sensor_oracle_excluded_coverage": 1.0,
+      "reference_affine_mae_m": 0.05669006627746988,
+      "reference_constant_mae_m": 0.18966834572540056,
+      "spearman": 0.9189444653816817
+    },
+    {
+      "camera": "overall",
+      "frames": 152,
+      "undefined_spearman": 0,
+      "negative_scales": 0,
+      "sensor_all_mae": 0.0765629076693011,
+      "sensor_oracle_excluded_mae": 0.07347150719847138,
+      "sensor_all_coverage": 1.0,
+      "sensor_oracle_excluded_coverage": 1.0,
+      "reference_affine_mae_m": 0.035662395797894195,
+      "reference_constant_mae_m": 0.11152600245910005,
+      "spearman": 0.8837157062581159
+    }
+  ],
+  "timings": {
+    "global": {
+      "grounding": "global",
+      "frames": 4,
+      "repetitions": 3,
+      "startup_s": 16.780921855999622,
+      "warmup_s": 0.8857365290023154,
+      "stages": {
+        "read_s": {
+          "mean": 0.029784349831364427,
+          "median": 0.02988754849502584,
+          "minimum": 0.026511046991799958,
+          "maximum": 0.03323673200793564
+        },
+        "mask_s": {
+          "mean": 0.16324113783290764,
+          "median": 0.1612876535000396,
+          "minimum": 0.13853953299985733,
+          "maximum": 0.19664785100030713
+        },
+        "da3_s": {
+          "mean": 0.1492051186663351,
+          "median": 0.1495860015056678,
+          "minimum": 0.14380094200896565,
+          "maximum": 0.16007576500123832
+        },
+        "grounding_s": {
+          "mean": 0.023536172666354105,
+          "median": 0.022958767505770084,
+          "minimum": 0.012233949004439637,
+          "maximum": 0.036463115000515245
+        },
+        "pipeline_s": {
+          "mean": 0.36602169658484246,
+          "median": 0.3638416225076071,
+          "minimum": 0.3236253489885712,
+          "maximum": 0.3999923929950455
+        }
+      },
+      "changed_mask_pixels": 0
+    },
+    "anchord": {
+      "grounding": "anchord",
+      "frames": 4,
+      "repetitions": 3,
+      "startup_s": 21.125574557998334,
+      "warmup_s": 69.86156385700451,
+      "stages": {
+        "read_s": {
+          "mean": 0.029824109914140234,
+          "median": 0.030320769998070318,
+          "minimum": 0.026117896995856427,
+          "maximum": 0.03344147298776079
+        },
+        "mask_s": {
+          "mean": 0.15279963150048084,
+          "median": 0.15204027250001673,
+          "minimum": 0.13238878799893428,
+          "maximum": 0.1743267290003132
+        },
+        "da3_s": {
+          "mean": 0.1471096333322445,
+          "median": 0.1460115760055487,
+          "minimum": 0.14487909300078172,
+          "maximum": 0.15446108099422418
+        },
+        "grounding_s": {
+          "mean": 16.049257649582916,
+          "median": 15.895055779001268,
+          "minimum": 10.024740888009546,
+          "maximum": 22.116620172004332
+        },
+        "pipeline_s": {
+          "mean": 16.37926766866561,
+          "median": 16.243164859995886,
+          "minimum": 10.331403032003436,
+          "maximum": 22.46353543800069
+        }
+      },
+      "changed_mask_pixels": 0
+    }
+  },
+  "verified": [
+    "manifest and input/cache identities",
+    "source and checkpoint pins",
+    "all 152 analysis rows",
+    "12 timing units per method",
+    "summary arithmetic",
+    "coverage/metric consistency"
+  ],
+  "limits": "Raw fresh priors and input images are not in this handoff; no independent inference or pixel rescoring was performed locally."
+}

@@ -2,9 +2,9 @@
 
 CSC 478 project: test whether excluding transparent-object sensor measurements improves training-free metric grounding of Depth Anything 3 Mono. Grounding DINO and SAM 2.1 predict the exclusion mask; global alignment and AnchorD supply the depth comparisons. Models remain pretrained and frozen.
 
-## Current status — December 1, 2026
+## Current status — December 5, 2026
 
-The TransCG core is complete: six pilot mask conditions, the 1,036-frame mask expansion, pilot empty-mask tracing, predicted-mask depth experiments and the controlled five-seed AnchorD pilot. December 5 update on `cleargrasp`: [286 frozen ClearGrasp predicted masks and scores](CLEARGRASP_MASK_RESULTS.md) are complete and verified; test-only IoU is 66.87% over 113 images, and the combined test/validation IoU is 70.84%. ClearGrasp predicted-mask depth comparisons, current controlled depth/point-cloud examples, full-pipeline timing and a standalone monocular-prior assessment still need evidence. See the [proposal checklist](PROJECT_STATUS.md) for the full distinction between completed, planned and optional work.
+The TransCG core is complete: six pilot mask conditions, the 1,036-frame mask expansion, pilot empty-mask tracing, predicted-mask depth experiments and the controlled five-seed AnchorD pilot. December 5 update on `cleargrasp`: [286 frozen ClearGrasp predicted masks and scores](CLEARGRASP_MASK_RESULTS.md) are complete and verified; test-only IoU is 66.87% over 113 images, and combined test/validation IoU is 70.84%. [Standalone DA3 diagnostics and full-pipeline timing](DA3_AND_RUNTIME_RESULTS.md) are also complete, with all 152 regenerated priors matching the historical hashes. ClearGrasp predicted-mask depth comparisons and current controlled depth/point-cloud examples still need evidence. See the [proposal checklist](PROJECT_STATUS.md) for the full distinction between completed, planned and optional work.
 
 This checkout combines the reviewed `mask-diagnostics` and `depth-seed-control` work. It retains the frozen manifest, model settings, masks, original results and experiment identities. Start with the [current report](REPORT.md), the [illustrated report](reports/Person_A_Expanded_Findings.pdf), and [reproduction instructions](REPRODUCING.md).
 

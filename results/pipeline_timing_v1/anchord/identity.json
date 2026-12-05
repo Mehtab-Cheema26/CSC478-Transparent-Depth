@@ -1,0 +1,100 @@
+{
+  "inputs": {
+    "98_0_1": {
+      "rgb_sha256": "0300c243fc723ca3ca01782b44115c9492a01a772c6fba925a1d8f99423bf680",
+      "sensor_sha256": "15377a5d55e35796f1ecde199b4a00190454ed895e1825c2e838ba16577b1081",
+      "saved_mask_sha256": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f"
+    },
+    "94_90_2": {
+      "rgb_sha256": "b3c96bfb2e8afd6e5ccfd94b9bcfece1e2fadddc4e052540439ebdc1c8da47d6",
+      "sensor_sha256": "c6ae03fd720f64f1dd667ea636506cea1223283fb07a9215fb98c3d4441b8ff3",
+      "saved_mask_sha256": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f"
+    },
+    "41_216_1": {
+      "rgb_sha256": "1e67462cfd2791b32e13ad1637c58fa8ff1db719b950ab28de7c371c3b401bff",
+      "sensor_sha256": "172292380b70ca98904de705f8ff24321fb8f30e0a4c48a2cdd7fe62f92dc88c",
+      "saved_mask_sha256": "febfb5664b6f63e9020a3f1b66e71bff03e4f614d113110690051f0be95b97c4"
+    },
+    "41_216_2": {
+      "rgb_sha256": "678ce0d5d9265aca8bf360707a750cf092706d09b2a8f19d2ee7f9cfc34f7e66",
+      "sensor_sha256": "0861c8c9e45ddb2a22cca09b77a97dff21f028e01dfa0b7016c83199dbf44217",
+      "saved_mask_sha256": "0f65c8363527bdd6860a4356d5de5445c2457ebc2abd0eb4d1f732e7a40038e7"
+    }
+  },
+  "versions": {
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "gpu": "NVIDIA GeForce RTX 4080",
+    "reported_detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "reported_segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+    "python": "3.12.16",
+    "numpy": "1.26.4",
+    "opencv": "4.11.0",
+    "depth-anything-3": "0.0.0",
+    "torchvision": "0.23.0+cu126",
+    "pillow": "13.0.0",
+    "scipy": "1.17.1",
+    "jaxlib": "0.7.1",
+    "jax": "0.7.1",
+    "device_kind": "NVIDIA GeForce RTX 4080"
+  },
+  "settings": {
+    "prompt": "glass",
+    "dilation_radius": 3,
+    "box_threshold": 0.3,
+    "text_threshold": 0.25,
+    "detector": "IDEA-Research/grounding-dino-tiny",
+    "segmenter": "facebook/sam2.1-hiera-small",
+    "transformers": "4.57.1",
+    "detector_revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "segmenter_revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+  },
+  "anchord": {
+    "commit": "040d835d9b2e78e6778cb71d90ec3d296033874c",
+    "local_changes": "",
+    "source_sha256": {
+      "__init__.py": "bfd2f9954d500377f786522b3416a175448dcb4d1589405e890697b690057d69",
+      "anchord.py": "b957abf33799230a570b046560ad5e7088741c6eb185a260042c1b31aaf0d30f",
+      "models.py": "7ee4bcb43407ff80b6d4fbd7fa47fd4ca773738ce9475a2fdf7791edfe98d667",
+      "residuals.py": "10614d735601bc3e8ecffc53184e17962e05ba2149273218d47cb7d5d15186a4",
+      "smoothing.py": "f3005986e891e1980c657ea3e8c15245805f7ffc7343dd1b051695b2ef4887e8",
+      "utils.py": "c34f6788e0648a37bba6fc03897160072b190d651f5ca8f82e877028c03e6861"
+    }
+  },
+  "da3": {
+    "checkpoint": {
+      "repo_id": "depth-anything/DA3MONO-LARGE",
+      "revision": "f465978e618db8cc79c83b8bbf24964857db1875",
+      "config_sha256": "649809acdfe99631293430bfb8bcd85620a1bba47bb4e27689bd204c645a4204",
+      "weights_sha256": "7a799a7f95eb8d4c404c2ca8be3dc3276b350a417ddc4420db72ba850cc0e960"
+    },
+    "source": {
+      "version": "0.0.0",
+      "commit": "10c00f31ea73211019a3095226d60627922bb9d9"
+    }
+  },
+  "xla_flags": "--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0",
+  "seed": 0,
+  "protocol_sha256": "e7f09e99ded19caf74f8d3f0b164166c6a16d8ac8b03f523696915fd7c662173",
+  "code_sha256": {
+    "31_time_pipeline.py": "8ce280da8d583f1889e3ca1bdd0a3975b75ef23d97605efe7b8436e21f977ee7",
+    "11_predict_masks.py": "7cfaa5c738a92d189e7303dbfd396cf167f307da02d38d09df3f8ec15d726388",
+    "cleargrasp_masks.py": "428c9977586d546d84a7f88c21d8190530b07a11d82a46a03afd6542dc2a1605",
+    "align.py": "a2e4fd32bffa45fd2f41e1b138cef013d744441f270564779e104ce0817f39c1",
+    "da3_runtime.py": "ff4a96f9c834e2b778726d0ef35c8522654d8a8bb3a117c1ce5246c08785c9ce"
+  },
+  "warmup": {
+    "frame_key": "41_216_1",
+    "scene": 41,
+    "idx": 216,
+    "cam": 1,
+    "camera": "D435",
+    "read_s": 0.04495797499839682,
+    "mask_s": 0.5986452439974528,
+    "da3_s": 0.266658741995343,
+    "grounding_s": 68.93683546299872,
+    "pipeline_s": 69.84735460899537,
+    "foreground_pixels": 63673,
+    "changed_mask_pixels": 0
+  }
+}

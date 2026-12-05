@@ -1,0 +1,7 @@
+{
+  "frames": 152,
+  "max_abs_mae_difference_m": 9.922618282587337e-16,
+  "tolerance_m": 1e-10,
+  "comparison": "fresh standalone oracle-excluded prior vs historical global method D on reference glass",
+  "passed": true
+}
