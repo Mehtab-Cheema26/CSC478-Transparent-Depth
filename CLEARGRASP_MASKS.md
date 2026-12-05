@@ -1,6 +1,8 @@
 # ClearGrasp mask handoff
 
-Status: implementation and offline checks prepared on December 5, 2026. GPU inference and dataset verification are pending. No ClearGrasp mask scores are claimed yet.
+Status, December 5, 2026: dataset acquisition and all 286 input checks completed on pc07. GPU inference is pending the pinned model-cache repair below. No ClearGrasp mask scores are claimed yet.
+
+Lab update, December 5: the user completed acquisition and verified all 286 frame inputs on pc07. The first inference attempt stopped before generating masks because the pinned processor cache was incomplete. The launcher now runs `33_cache_mask_models.py` to fill missing files at the unchanged model revisions and verify offline processor/weight availability. Existing matching cached files are reused. No dataset redownload or output configuration reset is required.
 
 Use the existing segmentation environment: torch 2.8.0+cu126 and transformers 4.57.1. The runner reuses `11_predict_masks.predict` without modifying it, and uses the same cached DINO/SAM model revisions and loading routine as the verified TransCG diagnostics. No thresholds, prompt or dilation can be changed through this runner.
 

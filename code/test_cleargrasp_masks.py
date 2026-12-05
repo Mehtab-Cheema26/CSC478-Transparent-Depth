@@ -168,6 +168,36 @@ class ClearGraspMasksTest(unittest.TestCase):
                 archive.write_bytes(b"wrong archive")
                 acquisition.acquire(archive, root / "data", {"real-test/d415/frame.png": "0" * 64})
 
+    def test_complete_model_cache_does_not_download(self):
+        cache = cm.module("33_cache_mask_models")
+        from unittest.mock import Mock
+        download = Mock()
+        with contextlib.redirect_stdout(io.StringIO()):
+            cache.ensure_cache(cm.settings(), lambda: None, download)
+        download.assert_not_called()
+
+    def test_missing_model_cache_downloads_only_pinned_revisions(self):
+        cache = cm.module("33_cache_mask_models")
+        from unittest.mock import Mock
+        probe = Mock(side_effect=[OSError("missing tokenizer configuration"), None])
+        download = Mock()
+        frozen = cm.settings()
+        with contextlib.redirect_stdout(io.StringIO()):
+            cache.ensure_cache(frozen, probe, download)
+        self.assertEqual(probe.call_count, 2)
+        self.assertEqual(download.call_count, 2)
+        for kind, call in zip(("detector", "segmenter"), download.call_args_list):
+            self.assertEqual(call.kwargs["repo_id"], frozen[kind])
+            self.assertEqual(call.kwargs["revision"], frozen[kind + "_revision"])
+            self.assertFalse(call.kwargs["local_files_only"])
+
+    def test_model_cache_failure_stops_instead_of_changing_settings(self):
+        cache = cm.module("33_cache_mask_models")
+        from unittest.mock import Mock
+        probe = Mock(side_effect=OSError("still unavailable"))
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(OSError):
+            cache.ensure_cache(cm.settings(), probe, Mock())
+
 
 if __name__ == "__main__":
     unittest.main()

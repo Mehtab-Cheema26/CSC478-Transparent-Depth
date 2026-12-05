@@ -28,6 +28,8 @@ stage "acquire or reuse verified ClearGrasp data"
 python -u code/30_acquire_cleargrasp.py --data-root "$DATA_ROOT"
 stage "verify all 286 frame inputs"
 python -u code/29_cleargrasp_masks.py --data-root "$DATA_ROOT" --check-data
+stage "check or fill frozen segmentation model caches"
+python -u code/33_cache_mask_models.py
 stage "two-frame inference check with frozen settings"
 python -u code/29_cleargrasp_masks.py --data-root "$DATA_ROOT" --limit 2
 stage "generate and score all 286 masks"
