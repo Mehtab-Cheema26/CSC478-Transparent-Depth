@@ -19,3 +19,6 @@ diagnostics/mask_pipeline/
 
 # raw ClearGrasp AnchorD runs (published separately once checked)
 results/cleargrasp_anchord/
+data_cleargrasp/
+downloads/
+results/cleargrasp_launch/

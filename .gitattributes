@@ -6,3 +6,8 @@ results/mask_diagnostics/**/raw/** -text whitespace=cr-at-eol
 reports/*.pdf binary
 reports/*.docx binary
 *.sh text eol=lf
+# Keep segmentation code fingerprints stable in the cross-platform handoff.
+code/cleargrasp_masks.py text eol=lf
+code/29_cleargrasp_masks.py text eol=lf
+code/30_acquire_cleargrasp.py text eol=lf
+code/test_cleargrasp_masks.py text eol=lf
