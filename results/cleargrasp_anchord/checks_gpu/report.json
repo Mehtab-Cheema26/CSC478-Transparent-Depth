@@ -1,0 +1,80 @@
+{
+ "passed": false,
+ "keys": [
+  "cg_real-test_d415_000000000",
+  "cg_real-test_d415_000000045",
+  "cg_real-test_d435_000000000",
+  "cg_real-val_d435_000000086"
+ ],
+ "conditions": [
+  "F",
+  "G:empty",
+  "G:oracle"
+ ],
+ "results": [
+  {
+   "check": "keys follow the declared rule and are shared by all conditions",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "24 units"
+  },
+  {
+   "check": "changing the seed changes the initial estimate",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "4/4 frames"
+  },
+  {
+   "check": "G:empty inputs equal F (shape, dtype, NaN positions, bytes)",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "8/8"
+  },
+  {
+   "check": "G:empty depth matches F",
+   "passed": true,
+   "n": 8,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "8/8"
+  },
+  {
+   "check": "the reference mask really changes AnchorD's sensor input",
+   "passed": true,
+   "n": 0,
+   "worst_pixel_m": 0.0,
+   "worst_mae_diff_m": 0.0,
+   "detail": "8/8"
+  },
+  {
+   "check": "repeat in a fresh process, frames and methods reversed",
+   "passed": false,
+   "n": 24,
+   "worst_pixel_m": 0.004869324412183573,
+   "worst_mae_diff_m": 3.992201919384222e-05,
+   "detail": "21/24 units match"
+  },
+  {
+   "check": "seed order reversed",
+   "passed": false,
+   "n": 24,
+   "worst_pixel_m": 0.004907140788091624,
+   "worst_mae_diff_m": 4.0047953731648864e-05,
+   "detail": "23/24 units match"
+  },
+  {
+   "check": "resume after interruption matches the uninterrupted run",
+   "passed": false,
+   "n": 24,
+   "worst_pixel_m": 0.004912095107286518,
+   "worst_mae_diff_m": 3.997054645952375e-05,
+   "detail": "21/24 units match"
+  }
+ ]
+}

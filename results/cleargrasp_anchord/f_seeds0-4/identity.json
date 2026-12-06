@@ -1,0 +1,85 @@
+{
+ "dataset": "cleargrasp",
+ "manifest_sha256": "67a041aaab2ab39513c706b4dd71586862cb659b5e47939d87a575a811b58724",
+ "frames_sha256": "7f1944e014ac4f45a89578228b509a722f2c00585df9cee2838c34fe882b8518",
+ "n_frames": 286,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "conditions": [
+  "F"
+ ],
+ "scale": 1.0,
+ "uncontrolled": false,
+ "inputs_sha256": "c3cf5b70524619958acc4b3f0a7e60dd201caf1dab0bab2d51465faaea9260a3",
+ "code_sha256": {
+  "26_cleargrasp_anchord.py": "59bbb8e2381794872eff4c46882b06bdc29c21b5208301745e8b0ab31164036b",
+  "anchord_control.py": "fd34559fb9cab7803b300a72eb76aca772aad3922188ad222acf19088777e4d8",
+  "cleargrasp_data.py": "8f13b333cf2fce509ca81913db892d83456baf19c74c8a82f8e5aff155b205a1",
+  "common.py": "f3faf27ea9112ca1a59fae24e6ee20fd8197aa489e818ba6728d5974baa45ea1",
+  "maskio.py": "2c12b10b851f31a859e3d9dab87ab7fca2a4b36a7edb9ba035c38182a47666f7"
+ },
+ "anchord": {
+  "commit": "040d835d9b2e78e6778cb71d90ec3d296033874c",
+  "local_changes": "",
+  "source_sha256": {
+   "__init__.py": "bfd2f9954d500377f786522b3416a175448dcb4d1589405e890697b690057d69",
+   "anchord.py": "b957abf33799230a570b046560ad5e7088741c6eb185a260042c1b31aaf0d30f",
+   "models.py": "7ee4bcb43407ff80b6d4fbd7fa47fd4ca773738ce9475a2fdf7791edfe98d667",
+   "residuals.py": "10614d735601bc3e8ecffc53184e17962e05ba2149273218d47cb7d5d15186a4",
+   "smoothing.py": "f3005986e891e1980c657ea3e8c15245805f7ffc7343dd1b051695b2ef4887e8",
+   "utils.py": "c34f6788e0648a37bba6fc03897160072b190d651f5ca8f82e877028c03e6861"
+  }
+ },
+ "solver": {
+  "anchord": {
+   "patch_size": 64,
+   "sensor_cost_weight": 0.5,
+   "mde_cost_weight": 2.5,
+   "slope_cost_weight": 1.0,
+   "huber_delta_unary": 0.002,
+   "huber_delta_slope": 0.01,
+   "patch_slope_multiplier": 1.0,
+   "gaussian_sigma": 64.0
+  },
+  "jaxls_solve_defaults": {
+   "initial_vals": "None",
+   "linear_solver": "'conjugate_gradient'",
+   "trust_region": "TrustRegionConfig(lambda_initial=0.0005, lambda_factor=2.0, lambda_min=1e-05, lambda_max=1000000.0, step_quality_min=0.001)",
+   "termination": "TerminationConfig(max_iterations=100, early_termination=True, cost_tolerance=1e-05, gradient_tolerance=0.0001, gradient_tolerance_start_step=10, parameter_tolerance=1e-06)",
+   "sparse_mode": "'blockrow'",
+   "verbose": "True",
+   "augmented_lagrangian": "None",
+   "return_summary": "False"
+  },
+  "sizes": [
+   [
+    480,
+    848
+   ],
+   [
+    720,
+    1280
+   ]
+  ]
+ },
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "1.26.4",
+  "jax": "0.7.1",
+  "jaxlib": "0.7.1",
+  "jaxls": "0.0.0",
+  "jaxlie": "1.5.0",
+  "jax_dataclasses": "1.6.3"
+ },
+ "device": {
+  "platform": "gpu",
+  "kind": "NVIDIA GeForce RTX 4080",
+  "xla_flags": "--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0"
+ },
+ "key_rule": "fold_in(fold_in(fold_in(PRNGKey(seed), folder number), image number), 415 or 435)"
+}

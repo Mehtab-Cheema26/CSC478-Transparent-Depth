@@ -24,3 +24,6 @@ results/predicted_masks/cleargrasp_glass_dilate3/** -text
 results/standalone_da3_fresh_v1/** -text
 results/pipeline_timing_v1/** -text
 results/final_checks_review/** -text
+# Keep exact bytes: identity files record hashes of these result files.
+results/cleargrasp_anchord/** -text
+results/cleargrasp_simple/** -text

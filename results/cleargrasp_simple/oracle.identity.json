@@ -1,0 +1,14 @@
+{
+ "mask": "oracle",
+ "n_frames": 286,
+ "inputs_sha256": "c3cf5b70524619958acc4b3f0a7e60dd201caf1dab0bab2d51465faaea9260a3",
+ "csv_sha256": "498f5b3ef02f04770dcf1ff969a1b5a8b554690823251328b3d60333ed2e01f3",
+ "manifest_sha256": "67a041aaab2ab39513c706b4dd71586862cb659b5e47939d87a575a811b58724",
+ "code_sha256": {
+  "28_cleargrasp_simple.py": "de74ab7fb8577a6956f7bae397a5aca5791ddf130192af4ad9eefa3210516fea",
+  "align.py": "3b23ad2af3cfa60039a517951dcea7d0131b6786d4394380180ba63573263fde",
+  "common.py": "f3faf27ea9112ca1a59fae24e6ee20fd8197aa489e818ba6728d5974baa45ea1",
+  "cleargrasp_data.py": "8f13b333cf2fce509ca81913db892d83456baf19c74c8a82f8e5aff155b205a1",
+  "maskio.py": "2c12b10b851f31a859e3d9dab87ab7fca2a4b36a7edb9ba035c38182a47666f7"
+ }
+}

@@ -17,8 +17,8 @@ results/anchord_controlled/
 diagnostics/mask_pipeline/
 .venv/
 
-# raw ClearGrasp AnchorD runs (published separately once checked)
-results/cleargrasp_anchord/
+# saved depth maps from ClearGrasp control checks (large)
+results/cleargrasp_anchord/*/depth/
 data_cleargrasp/
 downloads/
 results/cleargrasp_launch/
