@@ -60,4 +60,4 @@ The transferred package checksum is `3db2370905c73dedf5e0f13354bc626fdacaefa38c3
 
 The raw fresh priors remain at `$HOME/CSC478-Depth-Checks/cache/da3_standalone_fresh_v1/DA3MONO-LARGE/`. Existing TransCG masks/results and the manifest were not overwritten, and no depth runs on the 39 expanded scenes were started.
 
-The three assigned Person A tasks now have saved evidence: ClearGrasp masks, pipeline timing and standalone prior diagnostics. ClearGrasp predicted-mask D/G depth experiments remain with the depth teammate, and their results are still needed for final cross-dataset depth conclusions. Other proposal/report deliverables remain tracked in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+The three assigned Person A tasks have saved evidence: ClearGrasp masks, pipeline timing and standalone prior diagnostics. Update December 6: the teammate's [ClearGrasp depth results](results/cleargrasp_results/README.md) are also published and reviewed. They do not show a mean AnchorD benefit from masking in the three evaluated folders. Other proposal/report deliverables remain tracked in [PROJECT_STATUS.md](PROJECT_STATUS.md).

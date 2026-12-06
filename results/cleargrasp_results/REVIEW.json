@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "frames": 286,
+  "seeds": 5,
+  "anchord_calls": 4290,
+  "simple_rows": 4004,
+  "coverage": 1.0,
+  "empty_frames": 15,
+  "empty_seed_pairs": 75,
+  "max_empty_individual_mae_difference_cm": 0.00948721443527617,
+  "max_empty_seed_averaged_mae_difference_cm": 0.002011392398093264,
+  "numerical_analysis_csvs_reproduced": 5,
+  "archived_gpu_controls_passed": false,
+  "limits": "Saved identities and arithmetic verified; raw priors, depth arrays and input images were not rescored locally. GPU controls retained their recorded per-pixel failures."
+}

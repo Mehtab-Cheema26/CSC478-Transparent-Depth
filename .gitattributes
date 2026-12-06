@@ -27,3 +27,6 @@ results/final_checks_review/** -text
 # Keep exact bytes: identity files record hashes of these result files.
 results/cleargrasp_anchord/** -text
 results/cleargrasp_simple/** -text
+code/36_analyze_cleargrasp.py text eol=lf
+code/37_verify_cleargrasp_depth.py text eol=lf
+code/test_cleargrasp_analysis.py text eol=lf

@@ -30,7 +30,7 @@ The mask settings selected on TransCG transfer to these ClearGrasp images withou
 
 Performance is uneven. The 23-frame real-test/d435 group is much weaker than the other two groups. Since the scene/image composition also differs, these summaries do not isolate a causal camera effect. In particular, real-val/d435 performs substantially better than real-test/d435 despite using the same camera label.
 
-The 15 empty outputs have not been traced to a particular pipeline stage. The earlier TransCG diagnosis does not establish their cause. Nonempty outputs can also be wrong; at least one nonempty prediction has zero IoU. Segmentation overlap does not guarantee useful sensor exclusion or better depth. ClearGrasp D and controlled AnchorD G comparisons remain the depth teammate's next step.
+The 15 empty outputs have not been traced to a particular pipeline stage. The earlier TransCG diagnosis does not establish their cause. Nonempty outputs can also be wrong; at least one nonempty prediction has zero IoU. Segmentation overlap does not guarantee useful sensor exclusion or better depth. The subsequent [ClearGrasp depth comparisons](results/cleargrasp_results/README.md), reviewed December 6, show no mean AnchorD benefit from masking in the three folders.
 
 ## Files and verification
 
@@ -43,4 +43,4 @@ The lab verified all selected RGB/depth/reference/mask files against the frozen 
 
 The transferred archive SHA-256 is `c88a82b079e280befa34275176e660ab6f7b969bd8a78fe4876f76c2cf877645`.
 
-The subsequent [full-pipeline timing and standalone DA3 assessment](DA3_AND_RUNTIME_RESULTS.md) are complete in a separate depth environment. All 152 regenerated priors match their historical hashes. ClearGrasp predicted-mask depth comparisons remain with the teammate. Existing TransCG masks, priors and results remain unchanged.
+The subsequent [full-pipeline timing and standalone DA3 assessment](DA3_AND_RUNTIME_RESULTS.md) are complete in a separate depth environment. All 152 regenerated priors match their historical hashes. ClearGrasp depth results are now [published and reviewed](results/cleargrasp_results/README.md), with separate test/validation reporting and numerical-repeatability caveats. Existing TransCG masks, priors and results remain unchanged.

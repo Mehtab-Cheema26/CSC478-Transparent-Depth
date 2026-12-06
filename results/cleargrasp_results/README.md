@@ -19,7 +19,7 @@ package versions, device and raw input files, and each has 1,430/1,430 finite re
 | All | 286 | 3.09 | 2.37 | 1.57 | 1.70 | 1.88 | 1.64 | 2.34 | 2.38 |
 
 \*Raw sensor is scored only where it gives a reading (38% of glass pixels on D415 test, 72% on D435 test, 60% on D435 val),
-so it is not comparable with the full-coverage columns. C is the global fit over trusted pixels. D and E use the mask given.
+so it is not comparable with the full-coverage columns. C fits all valid sensor pixels; D and E use the stated mask.
 
 ## Does hiding the sensor's glass readings help? (G minus F)
 
@@ -79,12 +79,14 @@ By folder, G(ref) - F: real-test/d415 small +0.04 cm (n=27); real-test/d415 medi
 
 ## Checks and notes
 
-- 15 frames have an empty predicted mask (real-test/d435 8, real-val/d435 4, real-test/d415 3). On them G equals F
-  (largest difference 0.0020 cm). On the other 271 frames G(pred) - F is +0.73 cm [+0.60, +0.86].
+- 15 frames have an empty predicted mask (real-test/d435 8, real-val/d435 4, real-test/d415 3). Their sensor inputs are identical for G and F; numerical outputs are not exactly equal.
+  The largest seed-averaged MAE difference is 0.0020 cm. On the other 271 frames G(pred) - F is +0.73 cm [+0.60, +0.86].
 - Seed range inside a frame (max minus min MAE, averaged over frames): F 0.16 cm, G(pred) 0.10 cm.
 - F and G share the random keys, but their initial scale and bias differ because the sensor pixels they sample differ.
-- Intervals resample frames. ClearGrasp has no scene labels, so frames from one scene are treated as independent and the
-  intervals are probably too narrow, most of all for D435 val.
-- ClearGrasp has no L515-type sensor, so it cannot show a gain from hiding readings on a camera that is bad on glass.
-- GPU control checks: the per-pixel repeat tolerance was missed on one D435 frame (4.9 mm) while glass MAE moved by at most
-  0.004 cm; see ANCHORD_CONTROLS.md.
+- Intervals resample frames independently. The manifest has no scene grouping, so dependence between related images is unmodelled and intervals may be too narrow.
+- ClearGrasp here includes D415 and D435, not L515. This does not replicate the TransCG L515 sensor condition or establish how all sensors with unreliable glass readings behave.
+- Reference-mask G does not reverse the subgroup pattern, suggesting imperfect predicted masks are not the sole explanation. This does not establish causal equivalence between mask types.
+- D(pred) is worse than F on D435 test (+0.38 cm); its D415-test and D435-val intervals include zero. An interval spanning zero does not establish equivalence.
+- Glass-area and IoU groups are post-hoc descriptive comparisons with different image/folder composition. Their associations do not establish a causal size or mask-quality effect; secondary intervals are not multiplicity-adjusted.
+- GPU control checks: the per-pixel repeat tolerance was missed on one D435 frame (4.9 mm) while control glass MAE moved by at most
+  0.00401 cm; see ANCHORD_CONTROLS.md. These control observations are not an upper bound on every full-run numerical difference.

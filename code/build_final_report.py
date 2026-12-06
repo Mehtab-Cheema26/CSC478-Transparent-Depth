@@ -161,7 +161,12 @@ def build(out):
     figure = ROOT / "reports/figures/final/system_overview.png"
     figure.parent.mkdir(parents=True, exist_ok=True)
     pipeline(figure)
-    parsed = list(blocks((ROOT / "REPORT.md").read_text(encoding="utf-8")))
+    source_text = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    parsed = list(blocks(source_text))
+    date_match = re.search(r"\| CSC 478 \| ([A-Za-z]+ \d{1,2}, \d{4})", source_text)
+    if not date_match:
+        raise ValueError("The report author line must include its explicit date")
+    report_date = date_match[1]
     out.mkdir(parents=True, exist_ok=True)
     document = Document()
     section = document.sections[0]
@@ -177,12 +182,12 @@ def build(out):
         document.styles[name].font.color.rgb = RGBColor.from_string(NAVY)
     document.core_properties.title = "Glass in Depth: Report Draft"
     document.core_properties.author = "Mehtab Cheema and Rahul Guru Kiran"
-    document.core_properties.subject = "CSC 478, December 5, 2026; pending items explicitly identified"
+    document.core_properties.subject = f"CSC 478, {report_date}; remaining items explicitly identified"
     header = section.header.paragraphs[0]
     header.text = "CSC 478  |  GLASS IN DEPTH  |  REPORT DRAFT"
     header.style = document.styles["Caption"]
     footer = section.footer.paragraphs[0]
-    footer.text = "December 5, 2026  |  "
+    footer.text = report_date + "  |  "
     field = OxmlElement("w:fldSimple")
     field.set(qn("w:instr"), "PAGE")
     footer._p.append(field)
@@ -259,7 +264,7 @@ def build(out):
         canvas.setFont(body_font, 8)
         canvas.setFillColor(colors.HexColor("#526373"))
         canvas.drawString(50.4, 765, "CSC 478  |  GLASS IN DEPTH  |  REPORT DRAFT")
-        canvas.drawString(50.4, 25, "December 5, 2026")
+        canvas.drawString(50.4, 25, report_date)
         canvas.drawRightString(561.6, 25, str(doc.page))
         canvas.restoreState()
 

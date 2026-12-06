@@ -9,6 +9,7 @@ Python with NumPy, SciPy, pandas, OpenCV, Pillow, Matplotlib and JAX 0.7.1/jaxli
 ```bash
 python code/23_verify_project.py
 python code/35_verify_supplement.py
+python code/37_verify_cleargrasp_depth.py
 python -m unittest discover -s code -p test_acquire_transcg.py -v
 python -m unittest discover -s code -p test_expansion.py -v
 python -m unittest discover -s code -p test_overnight.py -v
@@ -18,11 +19,22 @@ python code/test_anchord_control.py
 python code/test_anchord_analysis.py
 python -m unittest discover -s code -p test_cleargrasp_masks.py -v
 python -m unittest discover -s code -p test_final_checks.py -v
+python -m unittest discover -s code -p test_cleargrasp_analysis.py -v
 ```
 
 The first four unittest suites contain 41 tests. The three scripts exercise additional numerical/control assertions; the newer mask/prior suites check the supplementary code. The shell tests use Bash (Git Bash on Windows). Do not use unrestricted discovery to run `test_anchord_one.py`: that older integration smoke needs the actual dataset, AnchorD and model cache.
 
 `35_verify_supplement.py` needs only NumPy and Pillow. It checks all 286 mask PNGs, their input/model/source identities, score arithmetic and split summaries; the 152 prior receipts and historical hash matches; and all timing rows and summary arithmetic. `23_verify_project.py` includes this supplement in the combined check. These verify saved records, not fresh inference or independent pixel rescoring. They read original results without changing them; `--out NEW_JSON_PATH` can save a new receipt.
+
+`37_verify_cleargrasp_depth.py` checks the 4,290 ClearGrasp AnchorD calls, all frame/seed identities, source/input hashes, published mask identities, matching scoring support, empty-mask numerical differences and 4,004 simple-method rows. It regenerates and compares all five numerical analysis CSVs in a temporary directory. It does not rerun the GPU or declare the archived failed per-pixel controls passed. The combined verifier also includes this check.
+
+To inspect regenerated ClearGrasp summaries separately, use a new output folder:
+
+```bash
+python code/36_analyze_cleargrasp.py --out results/cleargrasp_analysis_review
+```
+
+The default command without `--out` rewrites the published derived summaries. Preserve the original inference ledgers, masks and identity files. Text source fingerprints accept only known LF/CRLF checkout variants; numerical result files keep their original bytes.
 
 ## Rebuild the report exports
 

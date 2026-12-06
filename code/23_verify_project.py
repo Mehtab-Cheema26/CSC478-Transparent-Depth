@@ -1,4 +1,4 @@
-"""Verify the saved TransCG core using CPU only; no downloads or model inference.
+"""Verify saved TransCG and ClearGrasp evidence using CPU only; no model inference.
 
 This checks existing evidence, not completion of the unperformed proposal items.
 Usage: python code/23_verify_project.py [--out NEW_JSON_PATH]
@@ -165,8 +165,9 @@ def main():
     result = dict(core_artifacts="PASS", preserved_mask_pngs=1948,
                   controlled=verify_controlled(), diagnostics=verify_diagnostics(), expansion=verify_expansion(),
                   supplementary=module("35_verify_supplement").verify(),
+                  cleargrasp_depth=module("37_verify_cleargrasp_depth").verify(),
                   proposal_complete=False,
-                  outstanding=["ClearGrasp depth evaluation", "Controlled depth and calibrated point-cloud examples",
+                  outstanding=["Controlled depth and calibrated point-cloud examples",
                                "Instructor-requested Depth Pro comparison", "Final report integration and submission review"])
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

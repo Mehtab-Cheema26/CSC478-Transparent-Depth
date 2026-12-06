@@ -5,7 +5,7 @@ Writes results/cleargrasp_results/: README.md, per_frame.csv, summary.csv, paire
 Checks first that the three AnchorD runs share code, AnchorD, solver, versions, device and input files, and that every
 run is complete and finite. Frame-level numbers: each frame's MAE is averaged over its 5 seeds, then frames are averaged.
 Intervals resample frames (ClearGrasp has no scene labels), so they are probably too narrow. Deterministic (bootstrap seed 0)."""
-import json, os
+import argparse, json, os
 import numpy as np, pandas as pd
 from common import ROOT
 
@@ -28,7 +28,12 @@ def raw_inputs(inputs):
     return {k: {x: v for x, v in d.items() if not x.startswith("mask:")} for k, d in inputs.items()}
 
 
-def check(runs):
+def check(runs, frames=None):
+    if frames is None:
+        with open(os.path.join(ROOT, "cleargrasp_manifest.json")) as source:
+            frames = json.load(source)["frames"]
+    expected_keys = {f"cg_{r['split']}_{r['camera']}_{r['id']}" for r in frames}
+    expected_units = {(key, seed) for key in expected_keys for seed in range(5)}
     ident = {k: runs[k][1] for k in runs}
     for k in ("Gp", "Go"):
         bad = [s for s in SAME if ident[k][s] != ident["F"][s]]
@@ -36,9 +41,26 @@ def check(runs):
             raise SystemExit(f"{RUNS[k]} differs from the F run in {bad}")
         if raw_inputs(runs[k][2]) != raw_inputs(runs["F"][2]):
             raise SystemExit(f"{RUNS[k]}: raw input files differ from the F run")
-    for k, (rows, _, _) in runs.items():
-        if len(rows) != 1430 or rows.groupby(["frame_key", "seed"]).ngroups != 1430 or not np.isfinite(rows.mae).all():
-            raise SystemExit(f"{RUNS[k]}: incomplete or non-finite")
+    expected_conditions = {"F": "F", "Gp": "G:" + MASK, "Go": "G:oracle"}
+    for k, (rows, identity, inputs) in runs.items():
+        actual = set(zip(rows.frame_key, rows.seed))
+        if len(rows) != len(expected_units) or actual != expected_units:
+            raise SystemExit(f"{RUNS[k]}: frame/seed coverage differs from the frozen manifest")
+        if set(inputs) != expected_keys or identity["seeds"] != list(range(5)):
+            raise SystemExit(f"{RUNS[k]}: input keys or declared seeds differ")
+        if identity["conditions"] != [expected_conditions[k]] or set(rows.condition) != {expected_conditions[k]}:
+            raise SystemExit(f"{RUNS[k]}: wrong condition")
+        numeric = rows[["mae", "rmse", "rel", "d105", "d110", "d125", "cov", "n"]]
+        if not np.isfinite(numeric.to_numpy()).all() or (numeric < 0).any().any():
+            raise SystemExit(f"{RUNS[k]}: invalid depth metrics")
+        if not ((rows["n"] > 0) & (rows["cov"] == 1)).all():
+            raise SystemExit(f"{RUNS[k]}: missing scored depth; investigate before comparing means")
+        if not ((rows.rmse + 1e-10 >= rows.mae) & (rows.d105 <= rows.d110) &
+                (rows.d110 <= rows.d125) & (rows.d125 <= 1)).all():
+            raise SystemExit(f"{RUNS[k]}: inconsistent depth metrics")
+    counts = [runs[k][0].set_index(["frame_key", "seed"])["n"].sort_index() for k in runs]
+    if not all(counts[0].equals(value) for value in counts[1:]):
+        raise SystemExit("AnchorD conditions do not share scoring pixel counts")
     return ident["F"]["device"]
 
 
@@ -145,7 +167,7 @@ package versions, device and raw input files, and each has 1,430/1,430 finite re
 {md(summary)}
 
 \\*Raw sensor is scored only where it gives a reading (38% of glass pixels on D415 test, 72% on D435 test, 60% on D435 val),
-so it is not comparable with the full-coverage columns. C is the global fit over trusted pixels. D and E use the mask given.
+so it is not comparable with the full-coverage columns. C fits all valid sensor pixels; D and E use the stated mask.
 
 ## Does hiding the sensor's glass readings help? (G minus F)
 
@@ -169,15 +191,17 @@ By folder, G(ref) - F: {'; '.join(f"{r.folder} {r.area} {r.G_ref_minus_F_cm:+.2f
 
 ## Checks and notes
 
-- {len(empty)} frames have an empty predicted mask ({', '.join(f'{k} {v}' for k, v in empty.folder.value_counts().items())}). On them G equals F
-  (largest difference {cm((empty.Gp - empty.F).abs().max()):.4f} cm). On the other {len(nonempty)} frames G(pred) - F is {ne[0]:+.2f} cm [{ne[1]:+.2f}, {ne[2]:+.2f}].
+- {len(empty)} frames have an empty predicted mask ({', '.join(f'{k} {v}' for k, v in empty.folder.value_counts().items())}). Their sensor inputs are identical for G and F; numerical outputs are not exactly equal.
+  The largest seed-averaged MAE difference is {cm((empty.Gp - empty.F).abs().max()):.4f} cm. On the other {len(nonempty)} frames G(pred) - F is {ne[0]:+.2f} cm [{ne[1]:+.2f}, {ne[2]:+.2f}].
 - Seed range inside a frame (max minus min MAE, averaged over frames): F {cm(t.seed_range_F.mean()):.2f} cm, G(pred) {cm(t.seed_range_Gp.mean()):.2f} cm.
 - F and G share the random keys, but their initial scale and bias differ because the sensor pixels they sample differ.
-- Intervals resample frames. ClearGrasp has no scene labels, so frames from one scene are treated as independent and the
-  intervals are probably too narrow, most of all for D435 val.
-- ClearGrasp has no L515-type sensor, so it cannot show a gain from hiding readings on a camera that is bad on glass.
-- GPU control checks: the per-pixel repeat tolerance was missed on one D435 frame (4.9 mm) while glass MAE moved by at most
-  0.004 cm; see ANCHORD_CONTROLS.md.
+- Intervals resample frames independently. The manifest has no scene grouping, so dependence between related images is unmodelled and intervals may be too narrow.
+- ClearGrasp here includes D415 and D435, not L515. This does not replicate the TransCG L515 sensor condition or establish how all sensors with unreliable glass readings behave.
+- Reference-mask G does not reverse the subgroup pattern, suggesting imperfect predicted masks are not the sole explanation. This does not establish causal equivalence between mask types.
+- D(pred) is worse than F on D435 test (+0.38 cm); its D415-test and D435-val intervals include zero. An interval spanning zero does not establish equivalence.
+- Glass-area and IoU groups are post-hoc descriptive comparisons with different image/folder composition. Their associations do not establish a causal size or mask-quality effect; secondary intervals are not multiplicity-adjusted.
+- GPU control checks: the per-pixel repeat tolerance was missed on one D435 frame (4.9 mm) while control glass MAE moved by at most
+  0.00401 cm; see ANCHORD_CONTROLS.md. These control observations are not an upper bound on every full-run numerical difference.
 """
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
@@ -185,4 +209,9 @@ By folder, G(ref) - F: {'; '.join(f"{r.folder} {r.area} {r.G_ref_minus_F_cm:+.2f
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", help="Optional analysis destination; use a new folder to preserve published summaries")
+    args = parser.parse_args()
+    if args.out:
+        OUT = os.path.abspath(args.out)
     main()

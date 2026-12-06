@@ -2,11 +2,11 @@
 
 CSC 478 project: test whether excluding transparent-object sensor measurements improves training-free metric grounding of Depth Anything 3 Mono. Grounding DINO and SAM 2.1 predict the exclusion mask; global alignment and AnchorD supply the depth comparisons. Models remain pretrained and frozen.
 
-## Current status — December 5, 2026
+## Current status — December 6, 2026
 
-The TransCG core is complete: six pilot mask conditions, the 1,036-frame mask expansion, pilot empty-mask tracing, predicted-mask depth experiments and the controlled five-seed AnchorD pilot. December 5 update on `cleargrasp`: [286 frozen ClearGrasp predicted masks and scores](CLEARGRASP_MASK_RESULTS.md) are complete and verified; test-only IoU is 66.87% over 113 images, and combined test/validation IoU is 70.84%. [Standalone DA3 diagnostics and full-pipeline timing](DA3_AND_RUNTIME_RESULTS.md) are also complete, with all 152 regenerated priors matching the historical hashes. ClearGrasp predicted-mask depth comparisons and current controlled depth/point-cloud examples still need evidence. See the [proposal checklist](PROJECT_STATUS.md) for the full distinction between completed, planned and optional work.
+The TransCG core, [ClearGrasp masks](CLEARGRASP_MASK_RESULTS.md), [standalone DA3 diagnostics and pipeline timing](DA3_AND_RUNTIME_RESULTS.md) are complete. The [ClearGrasp depth comparisons](results/cleargrasp_results/README.md) are now reviewed: all 4,290 AnchorD calls and 4,004 simple-method records are present, with numerical analysis reproduced. Predicted-mask G increases MAE by 0.10 cm on D415 test and 1.09 cm on D435 validation; D435 test is inconclusive. Reference masks do not reverse this pattern. ClearGrasp intervals assume independent frames, and its per-pixel GPU control failures remain disclosed. Current controlled depth/point-cloud examples and the requested Depth Pro comparison still lack evidence. See the [proposal checklist](PROJECT_STATUS.md).
 
-This checkout combines the reviewed `mask-diagnostics` and `depth-seed-control` work. It retains the frozen manifest, model settings, masks, original results and experiment identities. Start with the [integrated report draft](REPORT.md), its [PDF](reports/Final_Report_Draft.pdf) or [editable Word document](reports/Final_Report_Draft.docx), and [reproduction instructions](REPRODUCING.md). The [submission checklist](SUBMISSION_CHECKLIST.md) tracks pending ClearGrasp depth, controlled qualitative exports and the requested Depth Pro comparison. The earlier [illustrated mask report](reports/Person_A_Expanded_Findings.pdf) remains available.
+This checkout combines the reviewed `mask-diagnostics` and `depth-seed-control` work. It retains the frozen manifest, model settings, masks, original results and experiment identities. Start with the [integrated report draft](REPORT.md), its [PDF](reports/Final_Report_Draft.pdf) or [editable Word document](reports/Final_Report_Draft.docx), and [reproduction instructions](REPRODUCING.md). The [submission checklist](SUBMISSION_CHECKLIST.md) tracks controlled qualitative exports, the requested Depth Pro comparison and final submission review. The earlier [illustrated mask report](reports/Person_A_Expanded_Findings.pdf) remains available.
 
 ## Verified findings
 
@@ -17,6 +17,7 @@ This checkout combines the reviewed `mask-diagnostics` and `depth-seed-control` 
 | Pilot empty-mask trace | All 14 empties had no retained DINO boxes; strongest scores were below 0.30 | Diagnostic rerun, all 16 final masks reproduced |
 | Controlled AnchorD, predicted radius-3 G minus F | D435: **+1.44 cm** [0.77, 2.25], worse; L515: **−1.55 cm** [−2.50, −0.73], better | 152 frames, five seeds, 3,040 calls |
 | Oracle AnchorD on L515 | G minus F: −0.19 cm [−2.63, 2.68], inconclusive | Secondary comparison |
+| ClearGrasp predicted G minus F | D415 test: +0.10 cm [0.07, 0.13]; D435 test: +0.05 [-0.03, 0.15]; D435 validation: +1.09 [0.91, 1.28] | Five seeds, separate folders; frame-bootstrap uncertainty caveat |
 
 Depth values are glass MAE; lower is better. Intervals resample whole scenes after averaging seeds within frames. The L515 predicted-versus-oracle G difference is also inconclusive, so neither a superiority of predicted masks nor the mechanism of the gain is established. Matching keys do not force equal initialization when the valid-pixel pool changes.
 

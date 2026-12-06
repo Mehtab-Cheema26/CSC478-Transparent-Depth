@@ -247,7 +247,7 @@ All seven failing comparisons are `cg_real-test_d435_000000000`, seed 1 (F, empt
 
 **Results.** See [results/cleargrasp_results/README.md](results/cleargrasp_results/README.md), made by `code/36_analyze_cleargrasp.py`.
 
-**Decision.** The F run (seeds 0–4) was started anyway, with the failure recorded here. Tolerances were not changed. The largest MAE difference observed (0.004 cm) is about 0.3% of the smallest G − F effect in the TransCG pilot (1.44 cm), so it cannot change any reported conclusion. ClearGrasp results are described as repeatable within 0.01 cm glass MAE, not pixel-identical.
+**Decision.** The F run (seeds 0–4) was started with this failure recorded. Tolerances were not changed. The largest observed control MAE difference was approximately 0.00401 cm, below the declared 0.01-cm tolerance; this does not bound numerical error in every full-run call or make the per-pixel controls pass. Review of all 75 actual empty predicted-mask seed pairs found matching inputs and initialization, with maximum MAE difference 0.00949 cm per call and 0.0020 cm after seed averaging. Both are below the MAE tolerance, but neither establishes pixel-identical repeatability. See the [independent record review](results/cleargrasp_results/REVIEW.json).
 
 ## Limits
 
