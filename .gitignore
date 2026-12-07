@@ -24,3 +24,5 @@ downloads/
 results/cleargrasp_launch/
 results/depth_setup_v1/
 results/final_checks_launch/
+results/transcg_metric_v1/
+results/metric_smoke_launch/

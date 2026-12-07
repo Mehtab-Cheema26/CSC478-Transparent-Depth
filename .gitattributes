@@ -35,3 +35,7 @@ code/test_transcg_metric.py text eol=lf
 calibration/transcg/*.npy binary
 calibration/transcg/release_inspection.json text eol=lf
 code/38_check_transcg_metric_inputs.py text eol=lf
+code/39_run_transcg_metric_smoke.py text eol=lf
+code/40_check_metric_smoke.py text eol=lf
+code/metric_run_support.py text eol=lf
+code/test_metric_smoke.py text eol=lf
