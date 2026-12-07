@@ -1,0 +1,19 @@
+{
+  "kind": "private_metric_pilot_tools_v1",
+  "base_commit": "d3fb2af29f66318dc830e3f67742cd44dd08ed44",
+  "files": {
+    ".gitattributes": "6f4782e318cc44870075355c2e1c910324b5cba7a9dfcecc5e82e8e14791dd96",
+    ".gitignore": "dc50b22b78c3963267f1b73f9d8e27b1f75579c524c39ead98c76615ff2c85af",
+    "METRIC_PILOT_RUN.md": "466c7b2e9a1728848923779dd1a60e48ad50f996e37614c107a74ac8713a500c",
+    "controls/transcg_metric_pilot_v1/PROTOCOL.md": "116e9f01a76dc97b4667f832e83a5c5dfd9b727e8acd76c30b16545ae3237758",
+    "code/41_run_transcg_metric_pilot.py": "94fb406b0205c9e4460e1394c0d4d88c35cf651183050df261717eb7a04b4ad0",
+    "code/42_analyze_transcg_metric_pilot.py": "55b957f033aac9ef112321d437e914a2d3d52571241ceb4f2efd27d2b3413b36",
+    "code/metric_pilot_support.py": "5bb39d392dd8d63e08480323850d940963b03ae0988f343a9abc1b491d889178",
+    "code/run_metric_pilot.sh": "fbc3545d81073b3be4f36bb6c8333899b8d44aa9f30c6d7f1d4a5c5a50d13dc7",
+    "code/check_metric_pilot_package.py": "ecf399693be3f7addd970861d01b4afc990c3c7f11380fb33147e122d07100a5",
+    "code/test_metric_pilot.py": "6128c69f38413214b00c0c684f19048d45cec5ce9c51728c4eecd61050a3dcdb"
+  },
+  "scientific_scope": "76 original L515 frames x 5 seeds x 4 conditions; 1520 calls",
+  "publication": "Private local/lab transfer only; no GitHub publication",
+  "checks": "15 new + 18 smoke + 7 metric tests passed; 72 actual smoke maps reviewed; 24 real lossless roundtrips"
+}

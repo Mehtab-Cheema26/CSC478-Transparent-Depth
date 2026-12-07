@@ -1,5 +1,7 @@
 # TransCG depth-unit audit: L515 correction required
 
+**December 7 resolution for the declared L515 pilot:** corrected inference, deterministic/prior recomputation and review are complete. See the [published corrected results](results/transcg_metric_l515_v1/README.md) and [launch/reproduction guide](METRIC_PILOT_RUN.md). The original observations and workflow below are preserved as the December 6 audit record. This resolution does not relabel old values, rerun D435 or certify the legacy timing benchmark.
+
 Confirmed December 6, 2026 while preparing calibrated qualitative exports. This issue was not detected by the earlier saved-record integrity and arithmetic checks.
 
 ## Confirmed mismatch

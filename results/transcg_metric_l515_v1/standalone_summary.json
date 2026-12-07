@@ -1,0 +1,22 @@
+{
+  "frames": 76,
+  "scenes": 13,
+  "sensor_all_mae": 0.032321103578923566,
+  "sensor_oracle_excluded_mae": 0.03151537115244489,
+  "sensor_all_cov": 1.0,
+  "sensor_oracle_excluded_cov": 1.0,
+  "reference_affine_mae_m": 0.01417251656936747,
+  "reference_constant_mae_m": 0.04741708643135014,
+  "spearman": 0.9189444653816817,
+  "reference_fitted": "Diagnostic fitted to scoring truth; not deployable test accuracy",
+  "defined_frame_counts": {
+    "sensor_all_mae": 76,
+    "sensor_oracle_excluded_mae": 76,
+    "sensor_all_cov": 76,
+    "sensor_oracle_excluded_cov": 76,
+    "reference_affine_mae_m": 76,
+    "reference_constant_mae_m": 76,
+    "spearman": 76
+  },
+  "undefined_spearman": 0
+}

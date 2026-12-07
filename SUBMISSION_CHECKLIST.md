@@ -1,5 +1,7 @@
 # Submission finalization
 
+**December 7 update:** [corrected L515 evaluation and review are complete](results/transcg_metric_l515_v1/README.md). The numerical correction item below is complete for the fixed 76-frame L515 pilot. Integrating the corrected findings into the full report and Word/PDF exports remains open; keep the old L515 claims withdrawn. The remaining Depth Pro, qualitative-export and submission-format items are not completed by this update.
+
 **New required correction, December 6:** [TransCG L515 units used `/1000` instead of `/4000`](TRANSCG_DEPTH_UNITS_AUDIT.md). Historical records remain intact but affected physical-unit conclusions are provisional. Previous completion checkmarks below mean artifacts exist; they do not override this requirement.
 
 Reviewed December 6, 2026. Code is due December 10 according to the team. The final-report format, deadline and page cap have not been supplied; the earlier rubric was for the proposal. Main remains unchanged.
@@ -15,12 +17,13 @@ Reviewed December 6, 2026. Code is due December 10 according to the team. The fi
 - [x] Standalone DA3 assessment; all 152 priors match historical hashes.
 - [x] Fresh full-pipeline timing on four fixed frames, startup and warmup separate.
 - [x] Integrated report draft, with editable Word and PDF exports.
+- [x] Corrected L515 pilot: 1,520 calls, 72-call smoke, 100 empty-mask controls, corrected global/prior comparisons and independent metadata/statistical review. See the December 7 supplement; full report export integration is pending.
 
 ## Needed to finalize the proposed scope
 
 | Item | Owner / input | Completion criterion |
 |---|---|---|
-| Correct TransCG L515 units and re-evaluate | Shared priority | Use verified decoding, new output identities, corrected smoke/control checks and L515 global/prior/AnchorD runs. Review new results before restoring physical-distance claims |
+| Integrate corrected L515 findings into final report | Shared priority | Use the reviewed December 7 supplement, replace withdrawn L515 claims and rebuild/review Word/PDF exports. The corrected runs and result review are complete |
 | Controlled depth and 3D examples | Shared, lab export | Save selected-frame output arrays and identities; recompute metrics; use genuine intrinsics for side-by-side maps and calibrated point clouds |
 | Requested Depth Pro comparison | Team | Complete a fair comparison or explicitly describe it as unperformed. Instructor approval of a scope reduction is not recorded |
 | Final report requirements | Course instructions / team | Confirm deadline, format, page limit and supplementary-material rules |

@@ -1,5 +1,7 @@
 # Glass in Depth
 
+**December 7 supplement available:** the [corrected L515 experiment is complete and reviewed](results/transcg_metric_l515_v1/README.md). Primary AnchorD G minus F is -0.197 cm [-0.426, +0.016], inconclusive; global C to D improves from 5.155 to 3.817 cm. This December 6 report draft and its Word/PDF exports have not yet been fully edited to integrate the new supplement. References below to a pending L515 rerun describe the earlier audit state. Use the corrected supplement for current L515 findings; the historical centimetre claims remain withdrawn.
+
 Mask-Aware Metric Depth Grounding for Transparent Objects
 
 Mehtab Cheema and Rahul Guru Kiran | CSC 478 | December 6, 2026

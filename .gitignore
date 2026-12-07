@@ -26,3 +26,6 @@ results/depth_setup_v1/
 results/final_checks_launch/
 results/transcg_metric_v1/
 results/metric_smoke_launch/
+results/transcg_metric_pilot_v1/
+results/metric_pilot_launch/
+PRIVATE_PILOT_PACKAGE.json

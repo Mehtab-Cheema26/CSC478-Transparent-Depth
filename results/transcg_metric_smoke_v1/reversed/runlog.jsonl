@@ -1,0 +1,1 @@
+{"event": "start", "argv": ["--out", "smoke_20261207T030752Z_210531/reversed", "--data-root", "/student/cheem133/CSC478-Expansion/data_expansion_52/transcg", "--cache-dir", "/student/cheem133/CSC478-Depth-Checks/cache/da3_standalone_fresh_v1", "--seeds", "1,0", "--reverse-frames", "--reverse-methods"], "already_done": 0, "to_do": 24, "utc": "2026-12-07T03:15:27Z"}

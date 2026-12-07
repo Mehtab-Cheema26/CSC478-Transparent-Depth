@@ -39,3 +39,14 @@ code/39_run_transcg_metric_smoke.py text eol=lf
 code/40_check_metric_smoke.py text eol=lf
 code/metric_run_support.py text eol=lf
 code/test_metric_smoke.py text eol=lf
+code/metric_pilot_support.py text eol=lf
+code/41_run_transcg_metric_pilot.py text eol=lf
+code/42_analyze_transcg_metric_pilot.py text eol=lf
+code/test_metric_pilot.py text eol=lf
+code/run_metric_pilot.sh text eol=lf
+code/check_metric_pilot_package.py text eol=lf
+controls/transcg_metric_pilot_v1/PROTOCOL.md text eol=lf
+code/43_verify_transcg_metric_results.py text eol=lf
+# These are preserved experiment receipts, not platform-normalized documents.
+results/transcg_metric_l515_v1/** -text whitespace=cr-at-eol
+results/transcg_metric_smoke_v1/** -text whitespace=cr-at-eol

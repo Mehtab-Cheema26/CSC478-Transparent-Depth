@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "kind": "corrected_l515_pilot_review_v1",
+  "calls": 1520,
+  "frames": 76,
+  "scenes": 13,
+  "identity_sha256": "c7b21b7834a5b4718ceb40c867f5fec2920c2624ae0caf1c703b82fe1fec2bfb",
+  "ledger_sha256": "c30ef4b6830ea875740f3201358d99c9b0ba18bfff0b84f6713c96aaf1b3feb0",
+  "pixel_rescored_maps": 1520,
+  "empty_pairs": 100,
+  "source_sha256": {
+    "42_analyze_transcg_metric_pilot.py": "55b957f033aac9ef112321d437e914a2d3d52571241ceb4f2efd27d2b3413b36",
+    "metric_pilot_support.py": "5bb39d392dd8d63e08480323850d940963b03ae0988f343a9abc1b491d889178",
+    "21_analyze_anchord_pilot.py": "a900ca7b3533f10173b60029b01d6e5fa4c214caa8293d0bfe31ded64e913a65",
+    "stats.py": "c2f2de1431c0d3cd2cea7b61d29a05bc831a56d355f8b5379dd1afd4e7546e58",
+    "align.py": "a2e4fd32bffa45fd2f41e1b138cef013d744441f270564779e104ce0817f39c1",
+    "prior_checks.py": "cc88d0a19a7f93e4f6502ae75850156ef82bcfd2fdba2e841159380659d89c9f",
+    "common.py": "2ebcd08d475799549029ffd9c68ea3e2b6acc6f84512d7d7dfe6842c142f2382"
+  },
+  "output_sha256": {
+    "deterministic.csv": "2d2a208780980244a35d3054f1cd645c5866926e3ecb093a6804f2e1b44fd88c",
+    "standalone_prior.csv": "f011f11cbbc8f173e6dfc9ad18b8d2dc0688790b7a50fdf4263d140deb65eb9a",
+    "paired.csv": "530b199382900c9ce93a0243c5b6b85ab0bf764bf0e9af66b4c850af3b57ba54",
+    "ANALYSIS.md": "f6de8cdbf96ba8c14bbb246c020d544e8ae37a3feff1987a765a6872ce6909e4",
+    "standalone_summary.json": "756c53b17908ab2e027cdddd8c01ca4279f85b57ebad5cc64a289deafeb75eb0",
+    "empty_controls.json": "10ab819d26adae535778d5496180274bada1e43f64adcb69d1514ac3095fed6a"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "opencv": "4.11.0",
+    "pandas": "3.0.6"
+  },
+  "publication": "Not published by this tool"
+}

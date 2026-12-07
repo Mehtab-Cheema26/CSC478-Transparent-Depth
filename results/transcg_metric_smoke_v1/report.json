@@ -1,0 +1,958 @@
+{
+  "passed": true,
+  "kind": "corrected_metric_smoke_v1",
+  "calls": 72,
+  "tolerances": {
+    "pixel_m": 0.001,
+    "mae_m": 0.0001,
+    "init": 1e-06
+  },
+  "checks": [
+    {
+      "check": "Exact manifest/condition/seed coverage",
+      "passed": true,
+      "detail": "24 units per completed pass"
+    },
+    {
+      "check": "Same corrected identity across orders/resume",
+      "passed": true,
+      "detail": "Includes decoder, unit divisors, sources, priors, masks, solver and environment"
+    },
+    {
+      "check": "Correct metric decoder is declared",
+      "passed": true,
+      "detail": "D435 /1000; L515 /4000"
+    },
+    {
+      "check": "Array hashes, actual inputs and pixel-recomputed metrics",
+      "passed": true,
+      "detail": "72 completed output arrays checked"
+    },
+    {
+      "check": "Declared keys shared within frame/seed",
+      "passed": true,
+      "detail": "Eight frame/seed keys, independent of condition"
+    },
+    {
+      "check": "Empty predicted-mask inputs equal F",
+      "passed": true,
+      "detail": "Four empty frame/seed pairs"
+    },
+    {
+      "check": "Empty predicted-mask outputs match within declared tolerances",
+      "passed": true,
+      "detail": [
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "check": "Fresh process with frame/method/seed orders reversed",
+      "passed": true,
+      "detail": [
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            0,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            0,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            0,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            1,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            1,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            1,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            0,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            0,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            0,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            1,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            1,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            1,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            0,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            0,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            0,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            1,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            1,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            1,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            0,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            0,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            0,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            1,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            1,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            1,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        }
+      ]
+    },
+    {
+      "check": "Stopped/resumed output matches uninterrupted output",
+      "passed": true,
+      "detail": [
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            0,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            0,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            0,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            1,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            1,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            1,
+            1,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            0,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            0,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            0,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            1,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            1,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            41,
+            216,
+            2,
+            1,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            0,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            0,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            0,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            1,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            1,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            94,
+            90,
+            2,
+            1,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            0,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            0,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            0,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            1,
+            "F"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            1,
+            "G:gdino_sam2_glass_dilate3"
+          ],
+          "input_fields_differ": []
+        },
+        {
+          "same_shape": true,
+          "same_finite": true,
+          "max_abs_m": 0.0,
+          "mae_diff_m": 0.0,
+          "init_diff": 0.0,
+          "passed": true,
+          "unit": [
+            98,
+            0,
+            1,
+            1,
+            "G:oracle"
+          ],
+          "input_fields_differ": []
+        }
+      ]
+    },
+    {
+      "check": "Resume does not lose or repeat completed units",
+      "passed": true,
+      "detail": "Seven completed units, then seventeen remaining"
+    }
+  ],
+  "identity": {
+    "kind": "unit_corrected_transcg_smoke_v1",
+    "loader": "transcg_metric.load_frame",
+    "depth_units_per_metre": {
+      "1": 1000.0,
+      "2": 4000.0
+    },
+    "output_units": "metres",
+    "protocol_sha256": "4c829d180408006b4376d5e62a18f5fa200b04e73bc7d830b6503ee384198560",
+    "frames_sha256": "df2bb8d68d47f911928b9a5b29f42e4f1b021cca3921cbd89d6b058608ca642e",
+    "n_frames": 4,
+    "seeds": [
+      0,
+      1
+    ],
+    "conditions": [
+      "F",
+      "G:gdino_sam2_glass_dilate3",
+      "G:oracle"
+    ],
+    "scale": 1.0,
+    "inputs_sha256": "d98e4b3d0a4d230f395818b34e265c9070617215b6951ceaf0bd250b1339515c",
+    "save_depth": true,
+    "calibration_sha256": {
+      "1": "46e233ee54ab30d07c24d5a4a039be9c1ff5425b4429b14238780d12e44432d3",
+      "2": "9008a25b717a1880d6997097abcc19b545bfde3f6659c5fd4c092f50bde9e3bf"
+    },
+    "code_sha256": {
+      "39_run_transcg_metric_smoke.py": "597c8e197eaf91b7da2b78bb965f8c83297136a87dcb5927cf8562f0067ccfd5",
+      "metric_run_support.py": "4420760dd01eccef8b874b9da20b784a86037cc31c4c54e33a12a5b5b625fab2",
+      "transcg_metric.py": "bfffa2fe3731d486469db3e713c55468374d325502d5929c37507c93de39429d",
+      "anchord_control.py": "fd34559fb9cab7803b300a72eb76aca772aad3922188ad222acf19088777e4d8",
+      "common.py": "2ebcd08d475799549029ffd9c68ea3e2b6acc6f84512d7d7dfe6842c142f2382",
+      "maskio.py": "849452162911bf67977051ff6a462f30028247009b8f33bb5da66f1ec96fd2ed",
+      "19_anchord_controlled.py": "3cea6e567cf6929f35c7a71c4727c02283a70b8e296f448155e73ab69153f1f3"
+    },
+    "anchord": {
+      "commit": "040d835d9b2e78e6778cb71d90ec3d296033874c",
+      "local_changes": "",
+      "source_sha256": {
+        "__init__.py": "bfd2f9954d500377f786522b3416a175448dcb4d1589405e890697b690057d69",
+        "anchord.py": "b957abf33799230a570b046560ad5e7088741c6eb185a260042c1b31aaf0d30f",
+        "models.py": "7ee4bcb43407ff80b6d4fbd7fa47fd4ca773738ce9475a2fdf7791edfe98d667",
+        "residuals.py": "10614d735601bc3e8ecffc53184e17962e05ba2149273218d47cb7d5d15186a4",
+        "smoothing.py": "f3005986e891e1980c657ea3e8c15245805f7ffc7343dd1b051695b2ef4887e8",
+        "utils.py": "c34f6788e0648a37bba6fc03897160072b190d651f5ca8f82e877028c03e6861"
+      }
+    },
+    "solver": {
+      "anchord": {
+        "height": 720,
+        "width": 1280,
+        "patch_size": 64,
+        "sensor_cost_weight": 0.5,
+        "mde_cost_weight": 2.5,
+        "slope_cost_weight": 1.0,
+        "huber_delta_unary": 0.002,
+        "huber_delta_slope": 0.01,
+        "patch_slope_multiplier": 1.0,
+        "gaussian_sigma": 64.0
+      },
+      "jaxls_solve_defaults": {
+        "initial_vals": "None",
+        "linear_solver": "'conjugate_gradient'",
+        "trust_region": "TrustRegionConfig(lambda_initial=0.0005, lambda_factor=2.0, lambda_min=1e-05, lambda_max=1000000.0, step_quality_min=0.001)",
+        "termination": "TerminationConfig(max_iterations=100, early_termination=True, cost_tolerance=1e-05, gradient_tolerance=0.0001, gradient_tolerance_start_step=10, parameter_tolerance=1e-06)",
+        "sparse_mode": "'blockrow'",
+        "verbose": "True",
+        "augmented_lagrangian": "None",
+        "return_summary": "False"
+      }
+    },
+    "versions": {
+      "python": "3.12.16",
+      "numpy": "1.26.4",
+      "torch": "2.8.0+cu126",
+      "jax": "0.7.1",
+      "jaxlib": "0.7.1",
+      "jaxls": "0.0.0",
+      "jaxlie": "1.5.0",
+      "jax_dataclasses": "1.6.3"
+    },
+    "device": {
+      "platform": "gpu",
+      "kind": "NVIDIA GeForce RTX 4080",
+      "xla_flags": "--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0",
+      "driver": "580.196.07"
+    },
+    "cuda_import_order": "initialize torch CUDA before importing JAX",
+    "key_rule": "fold_in(fold_in(fold_in(PRNGKey(seed), scene), idx), cam); same for every method and mask"
+  },
+  "controller_sha256": "e31d935bee20339afe8e31d582179a6e28e62ff15817ea9a28b6fbac7b2e37c9",
+  "scope": "Four diagnostic frames only; no corrected pilot conclusion or full run has started"
+}

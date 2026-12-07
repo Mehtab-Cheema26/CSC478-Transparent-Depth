@@ -1,5 +1,7 @@
 # Proposal coverage and remaining work
 
+**December 7 update:** the [corrected L515 pilot](results/transcg_metric_l515_v1/README.md) is complete and reviewed: 76 frames, 13 development scenes, five seeds, four conditions, 1,520 calls, plus corrected global/patchwise and standalone prior checks. The primary AnchorD comparison is inconclusive; global C to D improves. The older pending-correction statuses below describe the December 6 audit state and are superseded for this rerun. Full report/Word/PDF integration and the remaining proposal/submission items are still pending.
+
 **December 6 correction:** [TransCG L515 decoding used the wrong divisor](TRANSCG_DEPTH_UNITS_AUDIT.md). Its historical artifacts reproduce numerically, but L515 centimetre claims and method comparisons need corrected evaluation. The TransCG depth core is therefore not physically validated in full. Earlier completion statuses below describe saved historical records. Segmentation and ClearGrasp are separate from this conversion error.
 
 Reviewed December 6, 2026 against the supplied **CSC478_Project_Proposal (3) (2).pdf**, Sections 3–5, and the instructor feedback. Source PDF SHA-256: `95c82ebceee64f22ca601954bfa5ae4caba6435274a2ca829253d40a3ca89772`. The integrated [report draft](REPORT.md), [PDF](reports/Final_Report_Draft.pdf), [Word document](reports/Final_Report_Draft.docx) and [submission checklist](SUBMISSION_CHECKLIST.md) include the reviewed ClearGrasp depth results.
@@ -8,7 +10,7 @@ The implemented TransCG mask work is complete, and historical depth artifacts re
 
 | Proposal item | Status | Evidence or remaining action |
 |---|---|---|
-| Camera-specific physical depth decoding | **Correction required, highest priority** | D435 `/1000` agrees with the release; L515 must use `/4000`. A tested separate decoder is added. Corrected L515 global/prior/AnchorD evaluation and report conclusions remain outstanding |
+| Camera-specific physical depth decoding | **Corrected L515 pilot complete, December 7** | D435 `/1000`; L515 `/4000`. [Corrected L515 global/prior/AnchorD results](results/transcg_metric_l515_v1/README.md) are reviewed. The full report and Word/PDF exports still need integration; old L515 physical-unit findings remain withdrawn |
 | Single-frame RGB + sensor-depth input; no project-specific network training (§3) | Complete on TransCG | Frozen pretrained DINO/SAM/DA3 use; current and original depth runners |
 | Text-guided DINO → SAM masks and a shared small dilation (§3.2) | Complete | Three prompts × two settings, 912 pilot masks; [mask report](MASK_RESULTS.md) |
 | Reference-mask oracle before predicted-mask integration (§3.7) | Complete | Original oracle A–E; controlled oracle F/G; original data retained |

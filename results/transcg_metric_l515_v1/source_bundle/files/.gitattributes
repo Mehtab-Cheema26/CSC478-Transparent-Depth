@@ -1,0 +1,48 @@
+# keep exact bytes: d_provenance.json records the SHA-256 of these result files
+results/anchord_pilot_v1/** -text
+results/lab_predicted/** -text
+# Preserve transferred diagnostic evidence byte for byte on every platform.
+results/mask_diagnostics/**/raw/** -text whitespace=cr-at-eol
+reports/*.pdf binary
+reports/*.docx binary
+*.sh text eol=lf
+# Keep segmentation code fingerprints stable in the cross-platform handoff.
+code/cleargrasp_masks.py text eol=lf
+code/29_cleargrasp_masks.py text eol=lf
+code/30_acquire_cleargrasp.py text eol=lf
+code/test_cleargrasp_masks.py text eol=lf
+code/31_time_pipeline.py text eol=lf
+code/32_check_da3_prior.py text eol=lf
+code/prior_checks.py text eol=lf
+code/test_final_checks.py text eol=lf
+code/33_cache_mask_models.py text eol=lf
+code/34_cache_transcg_da3.py text eol=lf
+code/da3_runtime.py text eol=lf
+# Preserve the verified lab artifact hashes across operating systems.
+masks/cleargrasp_glass_dilate3/** -text
+results/predicted_masks/cleargrasp_glass_dilate3/** -text
+results/standalone_da3_fresh_v1/** -text
+results/pipeline_timing_v1/** -text
+results/final_checks_review/** -text
+# Keep exact bytes: identity files record hashes of these result files.
+results/cleargrasp_anchord/** -text
+results/cleargrasp_simple/** -text
+code/36_analyze_cleargrasp.py text eol=lf
+code/37_verify_cleargrasp_depth.py text eol=lf
+code/test_cleargrasp_analysis.py text eol=lf
+code/transcg_metric.py text eol=lf
+code/test_transcg_metric.py text eol=lf
+calibration/transcg/*.npy binary
+calibration/transcg/release_inspection.json text eol=lf
+code/38_check_transcg_metric_inputs.py text eol=lf
+code/39_run_transcg_metric_smoke.py text eol=lf
+code/40_check_metric_smoke.py text eol=lf
+code/metric_run_support.py text eol=lf
+code/test_metric_smoke.py text eol=lf
+code/metric_pilot_support.py text eol=lf
+code/41_run_transcg_metric_pilot.py text eol=lf
+code/42_analyze_transcg_metric_pilot.py text eol=lf
+code/test_metric_pilot.py text eol=lf
+code/run_metric_pilot.sh text eol=lf
+code/check_metric_pilot_package.py text eol=lf
+controls/transcg_metric_pilot_v1/PROTOCOL.md text eol=lf

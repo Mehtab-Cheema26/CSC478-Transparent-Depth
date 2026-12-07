@@ -1,5 +1,7 @@
 # Verify and reproduce the saved project
 
+**December 7 corrected supplement:** run `python code/43_verify_transcg_metric_results.py` to verify the [completed corrected L515 metadata and statistical analysis](results/transcg_metric_l515_v1/README.md) without a GPU, raw data or model weights. The [launch guide](METRIC_PILOT_RUN.md) distinguishes full-array lab review from metadata verification. Historical L515 records below are preserved, not silently rescaled or overwritten.
+
 **Read the [confirmed unit audit](TRANSCG_DEPTH_UNITS_AUDIT.md) before inference or physical-distance claims.** Historical L515 decoding is wrong. Existing checks reproduce old records, not correct physical units. `transcg_metric.py` is a separately tested decoder for future corrected runs; do not silently insert it into old identities or overwrite their outputs.
 
 The completed core and December 5 supplements can be checked locally without raw RGB-D files or pretrained weights. New inference needs lab data, fingerprinted priors and a coordinated GPU. Preserve experiment identities and original outputs. All 152 freshly generated diagnostic priors matched the historical cache hashes; this does not certify a new environment for historical AnchorD reruns.
