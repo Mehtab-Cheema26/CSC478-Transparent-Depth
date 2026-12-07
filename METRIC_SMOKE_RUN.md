@@ -1,6 +1,6 @@
 # Prepared corrected-unit smoke run
 
-Prepared locally after the user's four-frame input preflight passed on dh2020pc07. This code has not been published or executed on the GPU. Issue-related publication requires the user's explicit approval.
+Prepared after the four-frame input preflight passed on dh2020pc07. On December 6 the user approved publication of this prepared branch and starting its 72-call lab validation. GPU results remain pending. Publication of subsequent issue findings or result changes still requires explicit approval.
 
 ## Scope
 

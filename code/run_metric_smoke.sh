@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepared locally for review. Runs smoke controls only; no full pilot is launched.
+# Corrected-unit smoke controls only; no full pilot is launched.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
