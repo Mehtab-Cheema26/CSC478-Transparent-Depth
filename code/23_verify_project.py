@@ -166,8 +166,12 @@ def main():
                   controlled=verify_controlled(), diagnostics=verify_diagnostics(), expansion=verify_expansion(),
                   supplementary=module("35_verify_supplement").verify(),
                   cleargrasp_depth=module("37_verify_cleargrasp_depth").verify(),
+                  physical_depth_units=dict(status="CORRECTION_REQUIRED", camera="TransCG L515",
+                                            historical_divisor=1000, official_divisor=4000,
+                                            note="Historical integrity does not validate metric labels; see TRANSCG_DEPTH_UNITS_AUDIT.md"),
                   proposal_complete=False,
-                  outstanding=["Controlled depth and calibrated point-cloud examples",
+                  outstanding=["Unit-corrected TransCG L515 evaluation and report claims",
+                               "Controlled depth and calibrated point-cloud examples",
                                "Instructor-requested Depth Pro comparison", "Final report integration and submission review"])
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

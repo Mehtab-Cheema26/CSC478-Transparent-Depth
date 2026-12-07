@@ -1,5 +1,7 @@
 # Verify and reproduce the saved project
 
+**Read the [confirmed unit audit](TRANSCG_DEPTH_UNITS_AUDIT.md) before inference or physical-distance claims.** Historical L515 decoding is wrong. Existing checks reproduce old records, not correct physical units. `transcg_metric.py` is a separately tested decoder for future corrected runs; do not silently insert it into old identities or overwrite their outputs.
+
 The completed core and December 5 supplements can be checked locally without raw RGB-D files or pretrained weights. New inference needs lab data, fingerprinted priors and a coordinated GPU. Preserve experiment identities and original outputs. All 152 freshly generated diagnostic priors matched the historical cache hashes; this does not certify a new environment for historical AnchorD reruns.
 
 ## CPU checks
@@ -20,6 +22,7 @@ python code/test_anchord_analysis.py
 python -m unittest discover -s code -p test_cleargrasp_masks.py -v
 python -m unittest discover -s code -p test_final_checks.py -v
 python -m unittest discover -s code -p test_cleargrasp_analysis.py -v
+python -m unittest discover -s code -p test_transcg_metric.py -v
 ```
 
 The first four unittest suites contain 41 tests. The three scripts exercise additional numerical/control assertions; the newer mask/prior suites check the supplementary code. The shell tests use Bash (Git Bash on Windows). Do not use unrestricted discovery to run `test_anchord_one.py`: that older integration smoke needs the actual dataset, AnchorD and model cache.
@@ -77,6 +80,8 @@ The controlled depth runner requires:
 The older `02b_run_da3.py` uses filenames without `_s1.0`; do not silently relabel or substitute those caches for a run's fingerprinted priors. The current F/G runner never generates missing cache files. A new cache or software environment requires a new identity and control checks.
 
 ## Short qualitative export still needed
+
+The command below documents the historical runner. **Do not launch it unchanged for new metric L515 point clouds:** it uses the shared legacy divisor. A corrected export must explicitly record the new decoder and its protocol. Released intrinsics are now under `calibration/transcg/`, but correct input units remain necessary too.
 
 The 3,040-call pilot stored metrics and input identities, not full output depth maps. Reusing the four existing smoke frames and seed 0 gives a declared illustration set. From the actual depth lab checkout, with the existing compatible environment active:
 

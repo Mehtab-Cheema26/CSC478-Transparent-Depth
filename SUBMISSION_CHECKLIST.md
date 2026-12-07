@@ -1,5 +1,7 @@
 # Submission finalization
 
+**New required correction, December 6:** [TransCG L515 units used `/1000` instead of `/4000`](TRANSCG_DEPTH_UNITS_AUDIT.md). Historical records remain intact but affected physical-unit conclusions are provisional. Previous completion checkmarks below mean artifacts exist; they do not override this requirement.
+
 Reviewed December 6, 2026. Code is due December 10 according to the team. The final-report format, deadline and page cap have not been supplied; the earlier rubric was for the proposal. Main remains unchanged.
 
 ## Completed and integrated
@@ -18,6 +20,7 @@ Reviewed December 6, 2026. Code is due December 10 according to the team. The fi
 
 | Item | Owner / input | Completion criterion |
 |---|---|---|
+| Correct TransCG L515 units and re-evaluate | Shared priority | Use verified decoding, new output identities, corrected smoke/control checks and L515 global/prior/AnchorD runs. Review new results before restoring physical-distance claims |
 | Controlled depth and 3D examples | Shared, lab export | Save selected-frame output arrays and identities; recompute metrics; use genuine intrinsics for side-by-side maps and calibrated point clouds |
 | Requested Depth Pro comparison | Team | Complete a fair comparison or explicitly describe it as unperformed. Instructor approval of a scope reduction is not recorded |
 | Final report requirements | Course instructions / team | Confirm deadline, format, page limit and supplementary-material rules |
@@ -30,7 +33,7 @@ ClearGrasp depth results are available and reviewed; there is no longer a result
 
 - The depth pilot also selected settings and is development evidence.
 - The additional 39 scenes evaluate segmentation only.
-- Predicted-mask AnchorD helps L515 and harms D435 in the pilot. The reference-mask L515 interval crosses zero; the mechanism is unresolved.
+- Predicted-mask AnchorD harms D435 in the historical pilot. The L515 benefit and secondary interpretation are provisional pending unit correction; input-dependent filtering and optimization prevent a final-number rescaling from replacing corrected runs.
 - Reference-fitted prior errors use scoring truth and are optimistic diagnostics.
 - Four timing frames do not establish representative throughput.
 - Using ClearGrasp data is distinct from executing its network.
@@ -42,4 +45,4 @@ ClearGrasp depth results are available and reviewed; there is no longer a result
 
 The combined saved-artifact verifier passed again on December 6: 1,948 preserved TransCG mask artifacts, 3,040 TransCG controlled depth calls, 140 empty-mask pairs, expansion bootstrap summaries, the mask/prior/timing supplement, and all ClearGrasp depth calls, scoring support and regenerated numerical summaries. The 15 ClearGrasp mask tests, 9 supplementary numerical tests and 9 new depth-analysis validation tests passed. These are offline integrity and analysis checks, not fresh GPU inference; archived GPU pixel controls still record failures.
 
-The updated PDF draft has nine pages, two embedded figures and 25 clickable evidence/reference links. Source-relative links resolve; the exported Word document contains 13 editable tables. PDF page bounds were checked and the rendered layout reviewed. Word was checked structurally, without a separate Word application rendering. This review does not resolve the pending experimental scope or final course-format requirements.
+The report exports include two figures and editable Word tables. Source-relative links, PDF page bounds and Word structure were checked, and the rendered PDF reviewed. Word was not separately rendered in Word. The later unit audit supersedes the earlier physical-accuracy interpretation; a structurally valid export or arithmetic check does not resolve that error or the remaining submission scope.

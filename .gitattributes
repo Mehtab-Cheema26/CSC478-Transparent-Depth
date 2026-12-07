@@ -30,3 +30,8 @@ results/cleargrasp_simple/** -text
 code/36_analyze_cleargrasp.py text eol=lf
 code/37_verify_cleargrasp_depth.py text eol=lf
 code/test_cleargrasp_analysis.py text eol=lf
+code/transcg_metric.py text eol=lf
+code/test_transcg_metric.py text eol=lf
+calibration/transcg/*.npy binary
+calibration/transcg/release_inspection.json text eol=lf
+code/38_check_transcg_metric_inputs.py text eol=lf

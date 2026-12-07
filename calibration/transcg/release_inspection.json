@@ -1,0 +1,148 @@
+[
+  {
+    "member": "transcg/camera_intrinsics/1-camIntrinsics-D435.npy",
+    "sha256": "46e233ee54ab30d07c24d5a4a039be9c1ff5425b4429b14238780d12e44432d3",
+    "crc32": "232b7512",
+    "bytes": 200,
+    "url": "https://huggingface.co/datasets/fusinjay/transcg/resolve/f667995c1d6dfc5438006f24bf05eae0e7d74ea9/transcg-info.zip",
+    "archive_bytes": 156511163,
+    "shape": [
+      3,
+      3
+    ],
+    "matrix": [
+      [
+        927.17,
+        0.0,
+        651.32
+      ],
+      [
+        0.0,
+        927.37,
+        349.62
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "member": "transcg/camera_intrinsics/2-camIntrinsics-L515.npy",
+    "sha256": "9008a25b717a1880d6997097abcc19b545bfde3f6659c5fd4c092f50bde9e3bf",
+    "crc32": "39f4a734",
+    "bytes": 200,
+    "url": "https://huggingface.co/datasets/fusinjay/transcg/resolve/f667995c1d6dfc5438006f24bf05eae0e7d74ea9/transcg-info.zip",
+    "archive_bytes": 156511163,
+    "shape": [
+      3,
+      3
+    ],
+    "matrix": [
+      [
+        902.403,
+        0.0,
+        650.961
+      ],
+      [
+        0.0,
+        902.803,
+        365.441
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "member": "transcg/scene41/216/depth1-gt.png",
+    "sha256": "69e4b42c299226563ca52724dcae1c52ce2789d9aea0951dc39d94ca6dcdcb80",
+    "crc32": "259931eb",
+    "bytes": 216776,
+    "url": "https://huggingface.co/datasets/fusinjay/transcg/resolve/f667995c1d6dfc5438006f24bf05eae0e7d74ea9/transcg-data-5.zip",
+    "archive_bytes": 14677886711,
+    "matches_original": true,
+    "dtype": "uint16",
+    "shape": [
+      720,
+      1280
+    ],
+    "raw_positive_percentiles": [
+      331.0,
+      458.0,
+      775.0
+    ],
+    "divisor_1000_median": 0.458,
+    "official_divisor": 1000,
+    "official_median_m": 0.458
+  },
+  {
+    "member": "transcg/scene41/216/depth1.png",
+    "sha256": "172292380b70ca98904de705f8ff24321fb8f30e0a4c48a2cdd7fe62f92dc88c",
+    "crc32": "fd05ad09",
+    "bytes": 215784,
+    "url": "https://huggingface.co/datasets/fusinjay/transcg/resolve/f667995c1d6dfc5438006f24bf05eae0e7d74ea9/transcg-data-5.zip",
+    "archive_bytes": 14677886711,
+    "matches_original": true,
+    "dtype": "uint16",
+    "shape": [
+      720,
+      1280
+    ],
+    "raw_positive_percentiles": [
+      332.0,
+      459.0,
+      1022.0
+    ],
+    "divisor_1000_median": 0.459,
+    "official_divisor": 1000,
+    "official_median_m": 0.459
+  },
+  {
+    "member": "transcg/scene41/216/depth2-gt.png",
+    "sha256": "e121b8f3c5307b5eed0d50348bfed811c0ff1933489b3b12168334732e675fd4",
+    "crc32": "c9e6beb2",
+    "bytes": 425053,
+    "url": "https://huggingface.co/datasets/fusinjay/transcg/resolve/f667995c1d6dfc5438006f24bf05eae0e7d74ea9/transcg-data-5.zip",
+    "archive_bytes": 14677886711,
+    "matches_original": true,
+    "dtype": "uint16",
+    "shape": [
+      720,
+      1280
+    ],
+    "raw_positive_percentiles": [
+      1418.0,
+      2320.0,
+      10364.569999999949
+    ],
+    "divisor_1000_median": 2.32,
+    "official_divisor": 4000,
+    "official_median_m": 0.58
+  },
+  {
+    "member": "transcg/scene41/216/depth2.png",
+    "sha256": "0861c8c9e45ddb2a22cca09b77a97dff21f028e01dfa0b7016c83199dbf44217",
+    "crc32": "ed255121",
+    "bytes": 429769,
+    "url": "https://huggingface.co/datasets/fusinjay/transcg/resolve/f667995c1d6dfc5438006f24bf05eae0e7d74ea9/transcg-data-5.zip",
+    "archive_bytes": 14677886711,
+    "matches_original": true,
+    "dtype": "uint16",
+    "shape": [
+      720,
+      1280
+    ],
+    "raw_positive_percentiles": [
+      1418.0,
+      2331.0,
+      10365.569999999949
+    ],
+    "divisor_1000_median": 2.331,
+    "official_divisor": 4000,
+    "official_median_m": 0.58275
+  }
+]

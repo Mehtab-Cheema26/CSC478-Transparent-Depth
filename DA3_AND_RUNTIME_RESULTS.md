@@ -1,5 +1,7 @@
 # Standalone DA3 diagnostics and full-pipeline timing
 
+**December 6 correction notice:** the [unit audit](TRANSCG_DEPTH_UNITS_AUDIT.md) confirmed L515 sensor/reference decoding used `/1000` instead of `/4000`. The L515 centimetre-labelled scores below are historical, not validated physical errors. Recompute them with corrected units. Timings also measure legacy preprocessing. Prior-cache continuity remains valid, but does not establish correct sensor units. Rescaling final errors alone is insufficient because calibration/optimization also depend on the input scale.
+
 Completed December 5, 2026 on dh2020pc07, NVIDIA GeForce RTX 4080. This completes the two supplementary checks assigned alongside the [ClearGrasp mask evaluation](CLEARGRASP_MASK_RESULTS.md). The new results use TransCG, not ClearGrasp.
 
 ## Input continuity

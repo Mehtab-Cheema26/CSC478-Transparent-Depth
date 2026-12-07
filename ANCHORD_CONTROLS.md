@@ -1,5 +1,7 @@
 # Controlled AnchorD runs
 
+**December 6 depth-unit correction:** the [audit](TRANSCG_DEPTH_UNITS_AUDIT.md) confirmed incorrect L515 decoding in historical TransCG runs. This document preserves the original control/analysis record, but its L515 centimetre labels and claimed benefit are provisional pending corrected-unit evaluation. Random-state checks and numerical reproducibility do not establish correct physical input units. ClearGrasp uses its separate loader.
+
 ## Status
 
 | Item | State |

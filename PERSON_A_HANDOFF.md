@@ -1,5 +1,7 @@
 # Person A and depth-experiment handoff
 
+**December 6 unit correction:** see [TRANSCG_DEPTH_UNITS_AUDIT.md](TRANSCG_DEPTH_UNITS_AUDIT.md). Historical TransCG L515 used `/1000` instead of `/4000`, so its physical depth findings are provisional. Preserve old records and use a separately identified corrected protocol before new L515 depth exports or final claims.
+
 Current on December 1, 2026. The TransCG mask pipeline, mask-quality pilot, frozen expansion, pilot empty-mask diagnosis, predicted-mask depth experiments and controlled AnchorD pilot are complete. The full proposal is not: [PROJECT_STATUS.md](PROJECT_STATUS.md) records the cross-dataset and qualitative gaps.
 
 ## Frozen mask interface

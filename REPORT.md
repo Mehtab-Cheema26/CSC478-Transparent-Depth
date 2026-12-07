@@ -4,11 +4,11 @@ Mask-Aware Metric Depth Grounding for Transparent Objects
 
 Mehtab Cheema and Rahul Guru Kiran | CSC 478 | December 6, 2026
 
-**Report draft.** ClearGrasp depth results have been reviewed and integrated. Current controlled depth-map and calibrated point-cloud examples, and the instructor-requested Depth Pro comparison, are not yet supported by published artifacts. This document reports completed experiments only. [Submission checklist](SUBMISSION_CHECKLIST.md).
+**Report draft, metric-unit correction required.** A December 6 audit confirmed that the historical TransCG loader divides L515 PNG values by 1,000 rather than the official 4,000. The L515 depth findings below are preserved historical records, not validated centimetre results. Unit-corrected runs are pending; do not use the earlier L515 benefit as a final conclusion. D435 conversion and segmentation are unaffected by this specific mismatch; ClearGrasp uses a separate loader. See the [depth-unit audit](TRANSCG_DEPTH_UNITS_AUDIT.md) and [submission checklist](SUBMISSION_CHECKLIST.md).
 
 ## Abstract
 
-Transparent objects can cause depth cameras to return missing measurements or the depth of a background surface. We investigate whether excluding sensor readings in predicted transparent-object regions improves metric grounding of a frozen monocular depth prior. Grounding DINO and SAM 2.1 provide masks; Depth Anything 3 Mono provides relative depth. We evaluate robust global affine grounding with sensor fusion and mask-aware AnchorD optimization, without training or fine-tuning networks. On a 152-frame TransCG development pilot with five controlled seeds, predicted-mask AnchorD increases D435 glass mean absolute error (MAE) by 1.44 cm and decreases L515 MAE by 1.55 cm. The L515 reference-mask contrast is inconclusive, leaving the gain's mechanism unresolved. Frozen segmentation reaches 34.58% mean intersection over union (IoU) on 39 additional TransCG scenes and 66.87% on 113 ClearGrasp test images. On ClearGrasp, predicted-mask AnchorD increases MAE by 0.10 cm on D415 test and 1.09 cm on D435 validation, with an inconclusive D435-test contrast; reference masks do not reverse this pattern. ClearGrasp intervals assume independent frames and may understate uncertainty. Standalone diagnostics show useful prior depth ordering. Four-frame diagnostic timing averages 0.366 seconds with global grounding and 16.379 seconds with AnchorD. The evidence supports sensor- and method-dependent effects rather than a universal benefit from masking.
+Transparent objects can cause depth cameras to return missing measurements or the depth of a background surface. We investigate whether excluding sensor readings in predicted transparent-object regions improves grounding of a frozen monocular prior. Grounding DINO and SAM 2.1 provide masks; Depth Anything 3 Mono provides relative depth. We evaluate robust global alignment and AnchorD without network training. On a 152-frame TransCG development pilot with five controlled seeds, predicted-mask AnchorD increases D435 glass mean absolute error (MAE) by 1.44 cm. The previously reported L515 improvement requires re-evaluation: a camera-specific depth-unit error was found after the original analysis. Frozen segmentation reaches 34.58% mean intersection over union on 39 additional TransCG scenes and 66.87% on 113 ClearGrasp test images. ClearGrasp predicted-mask AnchorD increases MAE by 0.10 cm on D415 test and 1.09 cm on D435 validation, with an inconclusive D435-test contrast; reference masks do not reverse the pattern. Those intervals assume independent frames and may understate uncertainty. The completed records support limits to masking, but corrected TransCG L515 experiments are required before final cross-sensor conclusions.
 
 ## 1. Problem and contribution
 
@@ -50,7 +50,7 @@ Let R be DA3 relative depth, S sensor depth, M the selected mask and V valid sen
 
 C to C2 isolates output replacement; C2 to D measures the additional calibration change. In D, masked pixels receive grounded DA3 even if their sensor values are numerically valid. Unmasked valid pixels retain sensor depth, while unmasked holes receive grounded DA3. Exclusion therefore does not leave final pixels empty.
 
-The repository retains raw sensor A, classical inpainting B and simplified patch-wise E/E0 baselines. E/E0 are separate from AnchorD's factor graph. Global methods use the historical sensor-validity range (0.1, 4) metres; AnchorD uses (0, 20) metres. Cross-family comparisons include that preprocessing difference.
+The repository retains raw sensor A, classical inpainting B and simplified patch-wise E/E0 baselines. E/E0 are separate from AnchorD's factor graph. Historical global methods use numerical sensor-validity limits (0.1, 4), and AnchorD uses (0, 20), intended as metres. The L515 conversion error means those limits did not correspond to their intended physical distances. Cross-family comparisons also include the different validity filters.
 
 ### 3.3 AnchorD and random-state controls
 
@@ -74,7 +74,7 @@ The pilot contains 78 viewpoints. The expansion includes all 152 pilot frames, 1
 
 For predicted region P and reference T, precision is intersection/P, recall is intersection/T and IoU is intersection/union. Scores are averaged per frame with equal weight, retaining empty predictions. Released reference masks are scoring ground truth, but annotation conventions matter: TransCG includes attached fixtures whose optical transparency remains unresolved. We do not edit reference labels.
 
-Depth is scored on transparent-object pixels with valid reference depth. MAE is primary; records also contain RMSE, relative error, threshold accuracies at 1.05/1.10/1.25 and finite-depth coverage. Current controlled F/G and D records have 100% scored-region coverage and matching pixel counts. Differences use unrounded per-frame values, so subtracting displayed rounded means may differ slightly. This does not establish independent background accuracy.
+Depth is scored on transparent-object pixels with valid reference depth. MAE is primary; records also contain RMSE, relative error, threshold accuracies at 1.05/1.10/1.25 and finite-depth coverage. Historical controlled F/G and D records have 100% scored-region coverage and matching pixel counts. This verifies scoring support, not correct unit decoding. The official loader applies divisors of 1,000 for D435 and 4,000 for L515 to both sensor and reference PNGs [9]; our historical shared divisor was 1,000. Released sample hashes confirm the mismatch applies to the evaluated inputs. Differences use unrounded values; independent background accuracy is not established.
 
 For controlled TransCG depth, seeds are averaged within each frame before a frame-weighted whole-scene bootstrap, 10,000 replicates, seed 0. Expansion intervals also resample whole scenes. These 95% intervals concern sampled scenes conditional on chosen seeds; seeds are not additional scenes. ClearGrasp has no scene grouping in the manifest, so its depth intervals instead resample individual seed-averaged frames, 10,000 replicates from bootstrap seed 0. Related images may be dependent, making those intervals too narrow. Test and validation remain separate. Secondary contrasts and post-hoc mask-area groups are descriptive, with no multiplicity correction.
 
@@ -103,9 +103,11 @@ Tracing all 14 pilot empties found no retained DINO boxes. Strongest raw query s
 
 Figure 2. Preserved pilot diagnostics. Green denotes reference-only pixels, red prediction-only pixels and yellow overlap. Nonempty predictions can miss substantial regions. These are segmentation illustrations, not controlled depth outputs.
 
-### 4.2 Global and controlled AnchorD depth
+### 4.2 Historical TransCG depth: L515 units invalidated
 
-| Method | D435 glass MAE (cm) | L515 glass MAE (cm) |
+The L515 column and contrasts in this subsection use the erroneous historical scale. They retain the numerical analysis for provenance and must not be interpreted as physical centimetres. Dividing displayed numbers by four does not establish a correctly evaluated method because filtering and optimization also used incorrectly scaled inputs. Corrected runs and uncertainty estimates are pending.
+
+| Method | D435 glass MAE (cm) | L515 legacy value, invalid cm label |
 |---|---:|---:|
 | C, no mask | 1.04 | 20.66 |
 | C2, radius-3 output exclusion | 1.39 | 16.00 |
@@ -116,16 +118,16 @@ Figure 2. Preserved pilot diagnostics. Green denotes reference-only pixels, red 
 | G, predicted radius 0 | 3.727 | 13.401 |
 | G, reference mask | 4.948 | 14.885 |
 
-Global D reduces L515 MAE by 5.31 cm relative to C, or 25.7%, but increases D435 MAE by approximately 0.63 cm. Most of the L515 reduction occurs through output replacement, C to C2; excluding calibration inputs adds approximately 0.66 cm. These development results do not support a universal sensor-independent gain.
+Global D increases D435 MAE by approximately 0.63 cm relative to C. The historical L515 analysis reported a reduction on its old scale, mainly through output replacement, but this is not a valid physical-accuracy claim after the unit audit. Corrected decoding changes the sensor values admitted to calibration as well as the optimization residuals.
 
-| Controlled G minus F | D435 difference, 95% interval (cm) | L515 difference, 95% interval (cm) |
+| Controlled G minus F | D435 difference, 95% interval (cm) | L515 legacy contrast, invalid cm label |
 |---|---|---|
 | Predicted radius 3, primary | +1.438 [0.766, 2.247] | -1.546 [-2.498, -0.728] |
 | Reference mask, secondary | +2.554 [1.762, 3.369] | -0.188 [-2.630, 2.683] |
 
-Negative differences favour masking. The primary direction is consistent across all five seed means. Predicted G improves 10/13 scene means and 46/76 frame means on L515, versus 0/13 and 7/76 on D435. Seed variability remains material.
+Negative differences favour masking in the retained numerical records. Predicted G improves 0/13 scene means and 7/76 frame means on D435. The previously reported L515 direction, wins and intervals concern the legacy-scaled computation; they require a unit-corrected evaluation. Seed variability remains a separate issue.
 
-The L515 reference-mask interval includes zero. Predicted versus reference G is also inconclusive there: -1.357 cm [-3.670, 0.417]. We cannot claim predicted-mask superiority or isolate removal of corrupted glass constraints as the gain's cause. Radius-0 G slightly lowers mean error relative to radius 3 despite lower segmentation IoU, reinforcing that overlap and depth utility differ.
+The historical L515 reference-mask and predicted-versus-reference contrasts were inconclusive even before the unit issue was identified. Neither those contrasts nor the earlier apparent benefit establishes the corrected method's behavior. On D435, radius-0 G slightly lowers mean error relative to radius 3 despite lower segmentation IoU, reinforcing that overlap and depth utility differ.
 
 The old oracle D file lacks mask columns. After execution but before analysis, its check was amended to compare reproduced MAE, scored-pixel count, coverage and reference-mask area. All 152 frames matched. The protocol discloses this schema exception and its timing; the original file did not contain the missing fields.
 
@@ -147,7 +149,7 @@ Every prediction is a full-resolution, single-channel binary PNG with a complete
 
 Original priors were unavailable in the mask account, so a separately identified cache was generated using pinned source and weights. All 152 prediction-file hashes match the historical pilot cache. The assessment below transforms the prior but never copies sensor pixels into its output.
 
-| Prior assessment | D435 MAE (cm) | L515 MAE (cm) |
+| Prior assessment | D435 MAE (cm) | L515 legacy value, invalid cm label |
 |---|---:|---:|
 | Aligned using all valid sensor readings | 2.02 | 13.29 |
 | Aligned outside the reference mask | 2.70 | 11.99 |
@@ -156,7 +158,7 @@ Original priors were unavailable in the mask account, so a separately identified
 
 The first two rows calibrate from sensors; the second also uses a reference mask. The last two fit the scoring reference itself and are optimistic diagnostics, not deployable accuracy. Affine-fitted predictions improve over a constant-depth diagnostic. Mean within-frame Spearman correlations are 0.8485 for D435 and 0.9189 for L515; all are defined, with no negative fitted scales. This supports useful depth ordering, not guaranteed surface reconstruction.
 
-Both sensor-aligned variants cover 100% of scored glass pixels. Reference-excluded MAEs reproduce historical global D on all 152 frames, maximum absolute difference 9.92e-16 metres against a declared 1e-10 tolerance. This checks prior continuity and calibration metrics, not historical AnchorD arrays.
+Both sensor-aligned variants cover 100% of scored glass pixels. Reference-excluded MAEs reproduce historical global D on all 152 frames, maximum absolute difference 9.92e-16 in the loader's numerical units against a declared 1e-10 tolerance. This establishes continuity of the old computation, not correct L515 physical calibration or historical AnchorD arrays. L515 metric scores need recomputing with the correct decoder; the rank diagnostics are dimensionless.
 
 ### 4.5 Complete pipeline timing
 
@@ -174,7 +176,7 @@ Each timed call reads RGB/sensor depth, predicts a fresh mask, runs fresh DA3 an
 | DA3 inference and resize | 0.149 | 0.147 |
 | Grounding | 0.024 | 16.049 |
 
-AnchorD optimization dominates its time. CUDA is synchronized and optimized output materialized before timing ends. Startup includes initialization and cached model loading, excluding interpreter launch and downloads. Per-frame timings exclude scoring, reference-depth loading and output writing. Regenerated masks match preserved masks exactly. Four selected frames support diagnostic cost comparisons, not representative throughput or real-time claims.
+These timings measure the legacy preprocessing, including its incorrect L515 input scale. Correcting units may change fitting and optimization cost. CUDA was synchronized and output materialized before timing ended. Startup includes initialization and cached model loading, excluding interpreter launch and downloads; frame timings exclude scoring, reference-depth loading and output writing. Regenerated masks match preserved masks exactly. The four selected frames are diagnostic observations, not a corrected-unit throughput or real-time benchmark.
 
 ### 4.6 ClearGrasp depth comparisons
 
@@ -208,7 +210,7 @@ The 13-scene depth pilot is a development set also used for prompt selection, no
 
 Reference annotations do not prove every included fixture is transparent. Exclusions can remove useful readings or change AnchorD initialization. Conditional precision, IoU and depth error measure different properties, especially when a sensor is already accurate.
 
-Old uncontrolled depth illustrations remain historical. Current controlled depth maps and calibrated point clouds need selected-frame exports with genuine camera intrinsics; segmentation overlays cannot satisfy that commitment. Depth Pro also remains unperformed in the reviewed evidence. Final submission should complete these tasks or explicitly disclose their absence. Instructor acceptance of reduced scope has not been established. ClearGrasp depth is now completed for the declared samples, with the frame-dependence and GPU-repeatability caveats above.
+The confirmed L515 unit error is a required correction, not an optional limitation to omit. Unit-corrected depth runs must precede new physical-distance claims or L515 point clouds. Released camera intrinsics have now been retrieved with hashes, but controlled depth exports and calibrated clouds remain pending. Old uncontrolled illustrations are historical. Depth Pro also remains unperformed in the reviewed evidence. ClearGrasp depth is completed for the declared samples, with its separate frame-dependence and GPU-repeatability caveats. Instructor acceptance of reduced submission scope has not been established.
 
 ## 6. Reproducibility and evidence
 
@@ -228,12 +230,13 @@ New diagnostics use Python 3.12.16, PyTorch 2.8.0+cu126, Transformers 4.57.1, Nu
 | ClearGrasp depth and independent record review | [depth analysis](results/cleargrasp_results/README.md), [review receipt](results/cleargrasp_results/REVIEW.json) |
 | Prior and runtime artifacts | [DA3_AND_RUNTIME_RESULTS.md](DA3_AND_RUNTIME_RESULTS.md) |
 | Completion status | [PROJECT_STATUS.md](PROJECT_STATUS.md), [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) |
+| Confirmed depth-unit error and released calibration | [audit](TRANSCG_DEPTH_UNITS_AUDIT.md), [calibration](calibration/transcg/README.md) |
 
 Mehtab led masks, acquisition, expansion, failure diagnostics and the new prior/timing checks. Rahul led depth-method implementation and controlled depth experiments. Interpretation and report integration are shared.
 
 ## 7. Conclusion
 
-Masking is not uniformly beneficial. It improves L515 depth in the declared TransCG predicted-mask comparisons and harms TransCG D435. On ClearGrasp, AnchorD masking increases mean error in all folders, with the small D435-test contrast inconclusive; reference masks do not rescue that pattern. Frozen segmentation can transfer while downstream depth utility remains limited. The retained constraints, grounding method and sample composition matter alongside overlap. Controlled seeds, separate calibration/output interventions and explicit dataset splits are essential. The remaining qualitative and requested-comparator deliverables still prevent calling the full proposal complete.
+Masking harms TransCG D435 under the evaluated conditions, and ClearGrasp AnchorD masking increases mean error in every folder, with its small D435-test contrast inconclusive. Reference masks do not rescue the ClearGrasp pattern. The earlier TransCG L515 claim is provisional following the confirmed unit error and requires corrected experiments. Frozen segmentation can transfer while downstream depth utility remains limited. Correct physical units, controlled seeds, explicit dataset splits and distinct calibration/output interventions are all necessary for interpretation. Unit correction, qualitative exports and the requested comparator remain open before final submission.
 
 ## References
 
@@ -252,3 +255,5 @@ Masking is not uniformly beneficial. It improves L515 depth in the declared Tran
 [7] Cheng et al. Rethinking Transparent Object Grasping: Depth Completion with Monocular Depth Estimation and Instance Mask (ReMake). IEEE Robotics and Automation Letters, 2026. [Paper](https://arxiv.org/abs/2508.02507).
 
 [8] Bochkovskii et al. Depth Pro: Sharp Monocular Metric Depth in Less Than a Second. ICLR, 2025. [Paper](https://arxiv.org/abs/2410.02073).
+
+[9] TransCG official implementation, revision 135f9e0ad20592cb40b288c152aff5eda033a765. Camera-specific depth conversion in [data preparation](https://github.com/Galaxies99/TransCG/blob/135f9e0ad20592cb40b288c152aff5eda033a765/utils/data_preparation.py) and [dataset loader](https://github.com/Galaxies99/TransCG/blob/135f9e0ad20592cb40b288c152aff5eda033a765/datasets/transcg.py).

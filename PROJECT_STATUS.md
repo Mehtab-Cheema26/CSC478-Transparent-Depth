@@ -1,11 +1,14 @@
 # Proposal coverage and remaining work
 
+**December 6 correction:** [TransCG L515 decoding used the wrong divisor](TRANSCG_DEPTH_UNITS_AUDIT.md). Its historical artifacts reproduce numerically, but L515 centimetre claims and method comparisons need corrected evaluation. The TransCG depth core is therefore not physically validated in full. Earlier completion statuses below describe saved historical records. Segmentation and ClearGrasp are separate from this conversion error.
+
 Reviewed December 6, 2026 against the supplied **CSC478_Project_Proposal (3) (2).pdf**, Sections 3–5, and the instructor feedback. Source PDF SHA-256: `95c82ebceee64f22ca601954bfa5ae4caba6435274a2ca829253d40a3ca89772`. The integrated [report draft](REPORT.md), [PDF](reports/Final_Report_Draft.pdf), [Word document](reports/Final_Report_Draft.docx) and [submission checklist](SUBMISSION_CHECKLIST.md) include the reviewed ClearGrasp depth results.
 
-The implemented TransCG core is complete and has reproducible saved evidence. This is not a claim that every proposed deliverable is complete. The proposal explicitly includes ClearGrasp and point-cloud illustrations, while an older README described them collectively as optional. The original proposal controls this checklist unless the team documents an agreed scope change.
+The implemented TransCG mask work is complete, and historical depth artifacts reproduce. Correct physical evaluation of L515 is incomplete until the unit error is corrected. The proposal also includes ClearGrasp and point-cloud illustrations; the original proposal controls those commitments unless the team documents an agreed scope change.
 
 | Proposal item | Status | Evidence or remaining action |
 |---|---|---|
+| Camera-specific physical depth decoding | **Correction required, highest priority** | D435 `/1000` agrees with the release; L515 must use `/4000`. A tested separate decoder is added. Corrected L515 global/prior/AnchorD evaluation and report conclusions remain outstanding |
 | Single-frame RGB + sensor-depth input; no project-specific network training (§3) | Complete on TransCG | Frozen pretrained DINO/SAM/DA3 use; current and original depth runners |
 | Text-guided DINO → SAM masks and a shared small dilation (§3.2) | Complete | Three prompts × two settings, 912 pilot masks; [mask report](MASK_RESULTS.md) |
 | Reference-mask oracle before predicted-mask integration (§3.7) | Complete | Original oracle A–E; controlled oracle F/G; original data retained |
@@ -29,11 +32,13 @@ The implemented TransCG core is complete and has reproducible saved evidence. Th
 
 ## What can be concluded now
 
-Predicted-mask AnchorD increases D435 error by 1.44 cm and lowers L515 error by 1.55 cm in the controlled pilot. The L515 oracle-mask contrast and predicted-versus-oracle contrast both include zero. Thus the observed predicted-mask benefit does not establish an advantage over reference masks or isolate removal of corrupted glass constraints as the mechanism. Matching keys preserve repeatability while a changed valid-pixel pool can still change initialization.
+Predicted-mask AnchorD increases D435 error by 1.44 cm in the historical pilot. The earlier L515 benefit and secondary contrasts require re-evaluation after correcting units. Their old numerical reproduction does not establish physical accuracy. Matching keys do not force equal initialization after the valid-pixel pool changes.
 
 The 39 additional scenes provide segmentation evidence only. ClearGrasp provides cross-dataset depth evaluation, not a generalization benefit from masking: G has higher mean error in every folder, with D435 test inconclusive. Predicted-mask errors are not the sole explanation because reference masks do not reverse the pattern. No robot-success, independent-background-preservation or completed point-cloud evaluation is established.
 
 ## Next work in order
+
+Before the older tasks below, complete the corrected-unit TransCG protocol, smoke/control checks and L515 evaluation. Released intrinsics have been retrieved and attributed, but correct input units are also necessary for calibrated point clouds. Preserve the historical results and avoid treating division of old MAEs by four as a corrected experiment.
 
 1. Export a few previously fixed pilot examples with the passed seed-control environment and retained depth arrays. Use the existing smoke list, a declared seed and both reference and predicted conditions. Supply actual camera intrinsics for point clouds; never guess calibration. This is a short qualitative run, not another 3,040-call experiment.
 2. The teammate's ClearGrasp depth comparisons are reviewed and integrated. Retain the separate 113-test/173-validation reporting, exact numerical records, input/source identities and GPU-repeatability caveats during final editing.
