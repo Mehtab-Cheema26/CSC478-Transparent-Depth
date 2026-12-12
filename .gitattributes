@@ -52,3 +52,15 @@ results/transcg_metric_l515_v1/** -text whitespace=cr-at-eol
 results/transcg_metric_smoke_v1/** -text whitespace=cr-at-eol
 # Keep exact bytes: identity files record the SHA-256 of the result CSVs.
 results/depthpro/** -text
+
+code/44_time_metric_pipeline.py text eol=lf
+code/45_verify_metric_timing.py text eol=lf
+code/metric_timing.py text eol=lf
+code/run_metric_timing.sh text eol=lf
+code/test_metric_timing.py text eol=lf
+controls/metric_timing_v1/PROTOCOL.md text eol=lf
+results/pipeline_timing_corrected_v1/** -text whitespace=cr-at-eol
+
+code/46_verify_background.py text eol=lf
+code/47_verify_corrected_timing.py text eol=lf
+results/background_analysis_v1/** -text whitespace=cr-at-eol

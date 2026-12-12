@@ -1,0 +1,24 @@
+{
+  "kind": "private_corrected_timing_tools_v1",
+  "files": {
+    "code/44_time_metric_pipeline.py": "e386ff5b241f8fcab3b4d27cbf8d8895be84ff6c2a3bbd6618b2ebfa109c74c5",
+    "code/45_verify_metric_timing.py": "95c87f5107debc9dac0f14303e3ee7c0f830613ba44362c2c6dbd2c6e0129a4b",
+    "code/metric_timing.py": "0110c00097a37fddf5fd10de6ca4a09cc15e5dee047d38036346e9a0823bb8a6",
+    "code/run_metric_timing.sh": "910f6f7ccc1568f53b504a829a3fd6d4ad5f45f8856caccf1677c0c99c5ccb44",
+    "code/test_metric_timing.py": "60ef911eb8410c5117e5b4a8523d776395f6076b17a0fc0195437c8d94d59ad5",
+    "controls/metric_timing_v1/PROTOCOL.md": "c14f672de18ce8497321a1127e87f76635f8be6a4d05fd700a8eae742cbffd92"
+  },
+  "shared_sources": {
+    "code/11_predict_masks.py": "7cfaa5c738a92d189e7303dbfd396cf167f307da02d38d09df3f8ec15d726388",
+    "code/19_diagnose_masks.py": "1a15a39489209b91dfc3825fc733c714e36b06ce8c4abdb063c6b4c9a2bac454",
+    "code/cleargrasp_masks.py": "428c9977586d546d84a7f88c21d8190530b07a11d82a46a03afd6542dc2a1605",
+    "code/common.py": "2ebcd08d475799549029ffd9c68ea3e2b6acc6f84512d7d7dfe6842c142f2382",
+    "code/align.py": "a2e4fd32bffa45fd2f41e1b138cef013d744441f270564779e104ce0817f39c1",
+    "code/da3_runtime.py": "ff4a96f9c834e2b778726d0ef35c8522654d8a8bb3a117c1ce5246c08785c9ce",
+    "code/transcg_metric.py": "bfffa2fe3731d486469db3e713c55468374d325502d5929c37507c93de39429d",
+    "code/anchord_control.py": "fd34559fb9cab7803b300a72eb76aca772aad3922188ad222acf19088777e4d8"
+  },
+  "scope": "Four fixed frames x three repetitions x two grounding variants; two separate warmups",
+  "publication": "Private lab transfer; no GitHub publication authorized for new timing work",
+  "installation": "Add only new timing files to existing lab checkout; preserve all completed pilot sources and arrays"
+}

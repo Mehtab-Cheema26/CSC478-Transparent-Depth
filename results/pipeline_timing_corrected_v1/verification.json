@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "kind": "camera_corrected_timing_review_v1",
+  "measured_rows": 24,
+  "warmups": 2,
+  "scope": "Four diagnostic frames, three repetitions per grounder; not representative throughput",
+  "summaries": {
+    "global": {
+      "grounding": "global",
+      "frames": 4,
+      "repetitions": 3,
+      "startup_s": 18.9458878239966,
+      "warmup_s": 0.8607999689993449,
+      "stages": {
+        "read_s": {
+          "mean": 0.029756009423484404,
+          "median": 0.029851798521121964,
+          "minimum": 0.026814132987055928,
+          "maximum": 0.03359637496760115
+        },
+        "mask_s": {
+          "mean": 0.16513165241728225,
+          "median": 0.16085795499384403,
+          "minimum": 0.13869106001220644,
+          "maximum": 0.19273613003315404
+        },
+        "da3_s": {
+          "mean": 0.15120358500280418,
+          "median": 0.15178706700680777,
+          "minimum": 0.1436759899952449,
+          "maximum": 0.16675459797261283
+        },
+        "grounding_s": {
+          "mean": 0.018305469008434255,
+          "median": 0.01721196252037771,
+          "minimum": 0.011845450033433735,
+          "maximum": 0.026337763003539294
+        },
+        "pipeline_s": {
+          "mean": 0.36474393540023203,
+          "median": 0.36564919899683446,
+          "minimum": 0.32309858995722607,
+          "maximum": 0.3994283879874274
+        }
+      },
+      "changed_mask_pixels": 0
+    },
+    "anchord": {
+      "grounding": "anchord",
+      "frames": 4,
+      "repetitions": 3,
+      "startup_s": 17.664194828947075,
+      "warmup_s": 68.88936641201144,
+      "stages": {
+        "read_s": {
+          "mean": 0.02989142508401225,
+          "median": 0.02989761350909248,
+          "minimum": 0.026028155989479274,
+          "maximum": 0.03388337302021682
+        },
+        "mask_s": {
+          "mean": 0.15504637758325165,
+          "median": 0.15401202000794,
+          "minimum": 0.13294588401913643,
+          "maximum": 0.17828885902417824
+        },
+        "da3_s": {
+          "mean": 0.14713392158349356,
+          "median": 0.14645903199561872,
+          "minimum": 0.1448414780315943,
+          "maximum": 0.15109115198720247
+        },
+        "grounding_s": {
+          "mean": 17.32749621484254,
+          "median": 19.110806217999198,
+          "minimum": 9.893212458991911,
+          "maximum": 21.172781296016183
+        },
+        "pipeline_s": {
+          "mean": 17.659820414735197,
+          "median": 19.447156221489422,
+          "minimum": 10.20541781099746,
+          "maximum": 21.523898601008113
+        }
+      },
+      "changed_mask_pixels": 0
+    }
+  },
+  "files": {
+    "anchord/REPORT.md": "d456358555771c54db9ca85d7dc3a688815310ebfbfed88d76592d0e1aded100",
+    "anchord/elapsed.json": "19846696ee8ac4799cd646ea1045df38dae7e067f0b73b14aff2c9d2f74b5926",
+    "anchord/identity.json": "adcf36d3b35dde26749a32406fb46dde8e563e20f827e329f4b136b11107059a",
+    "anchord/per_frame.csv": "35fc4976d73414f50bd181570fa7a72c87d17fe2a0cd366aba80bcb4e9b75b5b",
+    "anchord/summary.json": "226c00a710ebb03d5d06623ea09a5cac3f0a97eb8ce35b3bcc9cb6f8c4745283",
+    "global/REPORT.md": "e21ddbdc85396704ce5ef3ae0ce442cbaee64657a773de790fcc51b46bcea0cc",
+    "global/elapsed.json": "ad0b73eee5cd0c6589f08e9589c332a6c21e485ea18050a0e9261655dfc70377",
+    "global/identity.json": "213772c2216ebb4132831fd4334c5e0ac3ab1141345cb33960bd87c55b39b8c8",
+    "global/per_frame.csv": "a21b1a905f92febfa93c08dc027337744f2cf81ce46171954d0827ec05100522",
+    "global/summary.json": "919cefa535ebb6e5b68183e66030757f3ea5b967a1d996add148d862c3a2718b"
+  }
+}

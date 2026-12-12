@@ -29,3 +29,7 @@ results/metric_smoke_launch/
 results/transcg_metric_pilot_v1/
 results/metric_pilot_launch/
 PRIVATE_PILOT_PACKAGE.json
+
+results/pipeline_timing_metric_v1/
+results/metric_timing_launch/
+METRIC_TIMING_PACKAGE.json

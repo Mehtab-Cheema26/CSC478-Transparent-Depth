@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "archive_sha256": "d7dc7b12b935b244a96020f742a45da6ba2ba2fdc78ef08de72a238acb6349d5",
+  "measured_records": 24,
+  "separate_warmups": 2,
+  "input_units": "D435 /1000 and L515 /4000 into metres",
+  "summaries": {
+    "global": {
+      "grounding": "global",
+      "frames": 4,
+      "repetitions": 3,
+      "startup_s": 18.9458878239966,
+      "warmup_s": 0.8607999689993449,
+      "stages": {
+        "read_s": {
+          "mean": 0.029756009423484404,
+          "median": 0.029851798521121964,
+          "minimum": 0.026814132987055928,
+          "maximum": 0.03359637496760115
+        },
+        "mask_s": {
+          "mean": 0.16513165241728225,
+          "median": 0.16085795499384403,
+          "minimum": 0.13869106001220644,
+          "maximum": 0.19273613003315404
+        },
+        "da3_s": {
+          "mean": 0.15120358500280418,
+          "median": 0.15178706700680777,
+          "minimum": 0.1436759899952449,
+          "maximum": 0.16675459797261283
+        },
+        "grounding_s": {
+          "mean": 0.018305469008434255,
+          "median": 0.01721196252037771,
+          "minimum": 0.011845450033433735,
+          "maximum": 0.026337763003539294
+        },
+        "pipeline_s": {
+          "mean": 0.36474393540023203,
+          "median": 0.36564919899683446,
+          "minimum": 0.32309858995722607,
+          "maximum": 0.3994283879874274
+        }
+      },
+      "changed_mask_pixels": 0
+    },
+    "anchord": {
+      "grounding": "anchord",
+      "frames": 4,
+      "repetitions": 3,
+      "startup_s": 17.664194828947075,
+      "warmup_s": 68.88936641201144,
+      "stages": {
+        "read_s": {
+          "mean": 0.02989142508401225,
+          "median": 0.02989761350909248,
+          "minimum": 0.026028155989479274,
+          "maximum": 0.03388337302021682
+        },
+        "mask_s": {
+          "mean": 0.15504637758325165,
+          "median": 0.15401202000794,
+          "minimum": 0.13294588401913643,
+          "maximum": 0.17828885902417824
+        },
+        "da3_s": {
+          "mean": 0.14713392158349356,
+          "median": 0.14645903199561872,
+          "minimum": 0.1448414780315943,
+          "maximum": 0.15109115198720247
+        },
+        "grounding_s": {
+          "mean": 17.32749621484254,
+          "median": 19.110806217999198,
+          "minimum": 9.893212458991911,
+          "maximum": 21.172781296016183
+        },
+        "pipeline_s": {
+          "mean": 17.659820414735197,
+          "median": 19.447156221489422,
+          "minimum": 10.20541781099746,
+          "maximum": 21.523898601008113
+        }
+      },
+      "changed_mask_pixels": 0
+    }
+  },
+  "per_frame_pipeline_mean_s": {
+    "global": {
+      "98_0_1": 0.33389477831466746,
+      "94_90_2": 0.3498506319786732,
+      "41_216_1": 0.38502268832720193,
+      "41_216_2": 0.39020764298038557
+    },
+    "anchord": {
+      "98_0_1": 10.418868184322491,
+      "94_90_2": 20.860836990313448,
+      "41_216_1": 21.51671823700114,
+      "41_216_2": 17.842858247303713
+    }
+  },
+  "checks": [
+    "exact coverage",
+    "original raw/mask/prior hashes",
+    "corrected arrays match reviewed smoke",
+    "same frozen models and parameters",
+    "measured source matches transfer",
+    "summary arithmetic",
+    "startup/warmup separation",
+    "script elapsed accounting",
+    "original receipt hashes"
+  ],
+  "scope": "Four fixed diagnostic frames with two empty-mask cases; not representative throughput or a new accuracy study",
+  "local_review": "Metadata, recorded fingerprints, sources and arithmetic; not a repeat timing experiment",
+  "publication": "Local private review; publication requires approval"
+}
