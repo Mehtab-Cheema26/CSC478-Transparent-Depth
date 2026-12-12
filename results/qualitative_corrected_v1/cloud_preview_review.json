@@ -1,0 +1,92 @@
+{
+  "units": "metres",
+  "camera_axes": "X right, Y down, Z forward",
+  "display": "Reference-mask region after inference. Preview clips points outside shared reference-derived bounds. Full PLYs retain all exported sampled points.",
+  "scope": "Two fixed seed-zero illustrations; no robot/world-frame calibration, independent background evaluation, or manipulation benchmark.",
+  "clouds": [
+    {
+      "frame": "41_216_1",
+      "method": "Raw_sensor",
+      "shown": 6445,
+      "total": 6510,
+      "source_sha256": "2e591199d6e95d38e31bb80d899ad171676b1121498dd399a201d33ae22c76ca"
+    },
+    {
+      "frame": "41_216_1",
+      "method": "Reference",
+      "shown": 7055,
+      "total": 7067,
+      "source_sha256": "c98bf16511a3f0c055bf681a7385b1894b08c4ec7d3960061af4b9f8e0931fbc"
+    },
+    {
+      "frame": "41_216_1",
+      "method": "D_pred",
+      "shown": 6999,
+      "total": 7067,
+      "source_sha256": "d8bdfadf6407200eb20c285d604b59579a4e835ef635759b28a40e7f2eb30103"
+    },
+    {
+      "frame": "41_216_1",
+      "method": "F",
+      "shown": 6983,
+      "total": 7067,
+      "source_sha256": "76cb82cdad68c82ecbcbb25e7b5887b904c334c00c7600dd8d42d0916cc93937"
+    },
+    {
+      "frame": "41_216_1",
+      "method": "G_pred",
+      "shown": 6985,
+      "total": 7067,
+      "source_sha256": "b423acc475b350b0ef178b0237f6457178974aaf85a8ec05da48fed48cae97fc"
+    },
+    {
+      "frame": "41_216_1",
+      "method": "G_ref",
+      "shown": 6994,
+      "total": 7067,
+      "source_sha256": "f224d827366f24fafabe479506b1529c7579272508ec5ade6627ce9758f7045d"
+    },
+    {
+      "frame": "41_216_2",
+      "method": "Raw_sensor",
+      "shown": 4341,
+      "total": 4613,
+      "source_sha256": "ca655f3cc20b83cd3b199543149407585e24a6223928b0a8a7103b3d64f6ce09"
+    },
+    {
+      "frame": "41_216_2",
+      "method": "Reference",
+      "shown": 4606,
+      "total": 4625,
+      "source_sha256": "a790a0e109cc2c16e3c407ffa4c591a8bf1fa84ab55a10b2aa8281c3317d7f91"
+    },
+    {
+      "frame": "41_216_2",
+      "method": "D_pred",
+      "shown": 4413,
+      "total": 4625,
+      "source_sha256": "67f016a88d45fb4d66063cfacfd429929db6264d77a10c88ee14a8591725e8e4"
+    },
+    {
+      "frame": "41_216_2",
+      "method": "F",
+      "shown": 4366,
+      "total": 4625,
+      "source_sha256": "89a8e6c734dc1b0bcda0cd837b9e8c42520d2939935bf8523ba5f3310f6c1510"
+    },
+    {
+      "frame": "41_216_2",
+      "method": "G_pred",
+      "shown": 4506,
+      "total": 4625,
+      "source_sha256": "9e064361f1c011f6a927d7a5c9d9ce87eadedef20cbf53eb197a4c3018c777d6"
+    },
+    {
+      "frame": "41_216_2",
+      "method": "G_ref",
+      "shown": 4501,
+      "total": 4625,
+      "source_sha256": "966c7eb2a4e70f6cf14962dbff0e553d39c177e616c2b215a4f3c0e502efea31"
+    }
+  ]
+}

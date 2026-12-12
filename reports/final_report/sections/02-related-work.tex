@@ -1,0 +1,54 @@
+\section{Related Work}
+\textbf{Transparent-object depth completion.}
+ClearGrasp estimates transparent-object masks, surface normals and occlusion
+boundaries from colour images, then combines these learned predictions with
+geometric optimization to refine sensor depth~\cite{sajjan2020cleargrasp}.
+Fang et al. introduced the TransCG dataset and DFNet, an end-to-end network
+that takes an RGB image and an inaccurate depth map and predicts refined
+depth~\cite{fang2022transcg}.
+ReMake incorporates instance masks and monocular depth estimates within a
+learned depth-completion framework, distinguishing transparent regions from
+their background~\cite{cheng2026remake}.
+These approaches demonstrate how appearance, object regions and geometric
+information can support depth completion. Our study uses frozen pretrained
+models and evaluates sensor selection without training an additional
+transparent-object-specific network. We use the TransCG and ClearGrasp datasets
+for evaluation; we do not reproduce the DFNet or ClearGrasp networks as
+experimental baselines.
+
+\textbf{Monocular depth and metric grounding.}
+Depth Anything 3 provides pretrained models for visual geometry
+estimation~\cite{lin2025depthanything3}. The Mono Large variant used in our
+experiments produces relative depth from a single colour image, supplying a
+dense prior even where sensor measurements are missing. Its output requires
+metric alignment, and calibration alone cannot guarantee that local surface
+geometry is correct. Depth Pro instead predicts metric depth and estimates
+focal length without requiring supplied camera intrinsics~\cite{bochkovskii2025depthpro}.
+We evaluate both its direct metric output and sensor-aligned variants under
+the simple grounding methods, without substituting it into AnchorD.
+Global affine grounding estimates one scale and offset
+from valid sensor measurements. AnchorD instead performs patch-wise affine
+grounding through factor-graph optimization, combining sensor constraints with
+the monocular prior and spatial consistency without additional network
+training~\cite{dorer2026anchord}.
+Our experiments retain the existing grounding objectives while changing which
+sensor measurements are available. For global grounding, we also separate
+excluding measurements from calibration from replacing them in the final
+output. This distinction allows the evaluation to identify whether a change
+comes from the fitted transformation, output fusion or the complete AnchorD
+masking intervention.
+
+\textbf{Text-guided detection and segmentation.}
+Grounding DINO is an open-set detector that associates image regions with text
+descriptions, enabling object localization from category names or referring
+expressions~\cite{liu2024groundingdino}.
+SAM 2 supports promptable segmentation of images and videos, including
+segmentation guided by spatial prompts~\cite{ravi2025sam2}.
+We combine text-guided detection with box-prompted SAM 2.1 segmentation to
+generate candidate exclusion regions without fine-tuning either model.
+Their roles are distinct: detection identifies candidate objects, segmentation
+estimates their pixel regions, and the depth model supplies the geometric
+prior. A mask does not verify optical transparency or establish which sensor
+readings are incorrect. Our evaluation therefore compares predicted and
+reference masks and measures both segmentation overlap and downstream depth
+error, rather than assuming that better overlap necessarily improves grounding.

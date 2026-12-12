@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "archive_sha256": "c6663b3d4204afca9126cc84dab38f5d438450baea4ceec1e162e30312708a50",
+  "calls": 72,
+  "diagnostic_frames": 4,
+  "seeds": [
+    0,
+    1
+  ],
+  "pixel_recomputed_arrays": 72,
+  "independent_physical_sample_checks": 12,
+  "largest_repeat_pixel_difference_m": 0.0,
+  "largest_repeat_mae_difference_m": 0.0,
+  "largest_empty_pixel_difference_m": 0.0,
+  "largest_empty_mae_difference_m": 0.0,
+  "interpretation": "Four-frame corrected-unit controls only; full corrected L515 comparisons remain pending.",
+  "publication": "Local review only; result/issue publication requires explicit user approval."
+}

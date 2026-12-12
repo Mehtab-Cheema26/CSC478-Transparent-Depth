@@ -64,3 +64,8 @@ results/pipeline_timing_corrected_v1/** -text whitespace=cr-at-eol
 code/46_verify_background.py text eol=lf
 code/47_verify_corrected_timing.py text eol=lf
 results/background_analysis_v1/** -text whitespace=cr-at-eol
+
+code/48_plot_saved_clouds.py text eol=lf
+code/49_verify_report_sources.py text eol=lf
+results/qualitative_corrected_v1/** -text whitespace=cr-at-eol
+reports/final_report/figures/*.pdf binary

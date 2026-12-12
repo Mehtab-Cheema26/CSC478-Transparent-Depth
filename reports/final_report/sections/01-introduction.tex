@@ -1,0 +1,50 @@
+\section{Introduction}
+Reliable depth perception is important for robotic grasping and manipulation,
+but transparent objects remain difficult for RGB-D cameras. Glasses, bottles
+and clear containers can transmit, refract or reflect light, causing a sensor
+to return missing measurements or the depth of a surface behind the object
+rather than its visible surface~\cite{sajjan2020cleargrasp,fang2022transcg}.
+These errors can distort the geometry available to a robot even when the
+object is clearly visible in the colour image. We study the task of producing
+corrected metric depth from a single RGB image and its raw sensor depth.
+
+Existing transparent-object depth-completion methods demonstrate that visual
+information can help reconstruct surfaces with unreliable sensor measurements.
+ClearGrasp combines learned surface predictions with geometric optimization,
+while DFNet learns to refine inaccurate RGB-D input~\cite{sajjan2020cleargrasp,fang2022transcg}.
+ReMake incorporates transparent-object masks and monocular depth estimates
+into a learned completion framework~\cite{cheng2026remake}.
+These approaches motivate using object-region information and geometric
+priors, but require task-specific learned components. We instead investigate
+their integration without additional network training or fine-tuning.
+
+Pretrained monocular depth models provide dense geometric predictions where
+sensor readings are missing. However, the Depth Anything 3 Mono model used in
+our study predicts relative depth, which requires metric grounding before
+its values can represent physical distances~\cite{lin2025depthanything3}.
+AnchorD addresses this through optimization that constrains a monocular prior
+using sensor measurements~\cite{dorer2026anchord}. A remaining question is
+which measurements should be retained: readings on transparent objects can
+be numerically valid but geometrically incorrect, while excluding entire
+object regions can also discard useful constraints. We therefore ask whether
+explicit transparent-region exclusion improves depth grounding, and how its
+effect varies with the camera, grounding method and mask quality.
+
+Our pipeline combines Grounding DINO and SAM 2.1 to predict text-guided object
+masks~\cite{liu2024groundingdino,ravi2025sam2}. Independently, DA3 Mono predicts
+relative depth from the same colour image. The masks select sensor readings
+to exclude; they do not remove pixels from the monocular model's input.
+We evaluate this selection in robust global affine grounding with sensor fusion
+and in AnchorD optimization, keeping all neural-network weights frozen.
+
+This paper contributes: (i) an implementation and evaluation of mask-aware
+sensor selection for two grounding methods; (ii) ablations separating global
+calibration exclusion from output replacement, with repeated-seed AnchorD
+comparisons and reference-mask controls; and (iii) evaluation on TransCG and
+ClearGrasp, complemented by frozen segmentation transfer, a Depth Pro
+comparison, exploratory background analysis, prior diagnostics and timing.
+On corrected TransCG L515 data, masking improves global grounding while the
+primary AnchorD contrast is inconclusive. AnchorD masking worsens D435
+depth and does not reduce mean error in any evaluated ClearGrasp folder.
+These results motivate testing sensor selection by its downstream depth
+effects rather than assuming that all object-region readings should be removed.

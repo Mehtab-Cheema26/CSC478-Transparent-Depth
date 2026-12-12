@@ -1,0 +1,9 @@
+{
+  "point_cloud_files": 48,
+  "corrected_depth_figures": 4,
+  "cloud_preview_figures": 4,
+  "largest_ply_roundtrip_pixel_error": 6.333802514291165e-05,
+  "units": "metres",
+  "status": "PASS",
+  "publication": "Local only"
+}

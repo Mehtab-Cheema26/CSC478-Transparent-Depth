@@ -1,0 +1,63 @@
+\section{Discussion}
+Transparent-region exclusion has conditional utility. On TransCG L515,
+global D improves over C, largely through replacing masked sensor values.
+The additional calibration-exclusion contrast is inconclusive.
+The primary L515 AnchorD contrast is also inconclusive, whereas D435
+AnchorD error increases. On ClearGrasp, masking raises mean AnchorD error
+in all folders, with no clear difference on D435 test.
+Object-region exclusion can remove corrupted measurements but can also
+discard useful constraints. The latter is a plausible explanation for
+regressions, not an established mechanism.
+
+Segmentation overlap and depth utility are different properties.
+Radius-three dilation maximizes pilot mask IoU, but its direct L515 depth
+comparison with undilated masks is inconclusive. Stronger ClearGrasp mask
+overlap does not yield an AnchorD benefit, and reference masks do not
+reverse its loss pattern. A semantic mask does not establish which
+individual readings are unreliable. TransCG reference masks also include
+attached fixtures whose optical transparency remains unresolved.
+Their scoring effect has not been isolated and cannot explain all missed
+regions. The qualitative cases illustrate both improvement and regression,
+without establishing their prevalence or cause.
+
+Sampling limits restrict generalization. TransCG depth uses development
+scenes involved in selecting mask settings; the 39 additional scenes
+evaluate segmentation only. Exclusion of evaluation images from model
+pretraining data has not been established. ClearGrasp lacks manifest-level
+scene grouping, so frame bootstrap intervals may be too narrow.
+Its small D435-test subset limits precision, and camera, folder and scene
+content are not independently controlled. The added background analysis is
+post-hoc and descriptive: textured appearance coincides with opaque clutter,
+mixed cases cover only two scenes, and no plain or independently verified
+transparent-background group is available. A single visual coding pass lacks
+inter-rater validation. Subgroup differences cannot establish a causal
+background effect or override the primary pilot contrast.
+An interval containing zero
+does not establish equivalence; post-hoc area and IoU groups remain
+descriptive rather than causal analyses.
+
+Shared random keys improve pairing without isolating constraint removal
+from initialization changes caused by a changed measurement pool.
+The reported F/G effect includes both. ClearGrasp's failed per-pixel
+repeatability checks further limit exact reproducibility claims, even
+though observed control MAE differences meet the declared tolerance.
+Separating these mechanisms requires an additional controlled experiment.
+
+The prior diagnostics show useful depth ordering but do not guarantee
+accurate local geometry. Reference-fitted errors use scoring depths to
+fit the transformation and are optimistic. Qualitative examples are fixed
+single-seed controls, not independent validation. Background accuracy and
+grasp success are unmeasured, so lower glass MAE is not demonstrated
+robotic manipulation performance.
+
+Global grounding is faster in the measured cases, but different sensor
+filters and output rules qualify cross-family accuracy comparisons.
+The small timing sample, including cases that skip SAM, does not establish
+representative throughput. Depth Pro has higher global-D glass error than
+DA3 in all five reporting groups under the evaluated configuration, but this
+does not establish general superiority or extend to AnchorD. The unequal
+support of some supplementary comparisons further limits broader rankings.
+Task-specific trained completion networks are not reproduced baselines.
+Future work should evaluate reliability-aware
+selection using sensor confidence or depth consistency, isolate
+initialization effects, and test depth on independently grouped scenes.

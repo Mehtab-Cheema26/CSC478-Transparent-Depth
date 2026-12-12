@@ -1,3 +1,32 @@
+# Current offline checks
+
+Run these from the repository root with the project dependencies installed:
+
+```bash
+python code/46_verify_background.py
+python code/47_verify_corrected_timing.py
+python code/49_verify_report_sources.py
+python code/43_verify_transcg_metric_results.py
+python code/37_verify_cleargrasp_depth.py
+```
+
+The first three verify current background statistics, corrected timing and
+report assets without neural inference or overwriting archived receipts.
+The report check does not compile LaTeX. NumPy/pandas support background
+statistics; the timing verifier additionally uses the project OpenCV helpers.
+Depth Pro tables regenerate with `python code/45_analyze_depthpro.py`, which
+rewrites its own summary files; preserve originals before regeneration.
+No Depth Pro/AnchorD experiment is included.
+
+See [current report source](reports/final_report/README.md),
+[background scope](results/background_analysis_v1/README.md),
+[timing instructions](METRIC_TIMING_RUN.md) and [submission checks](SUBMISSION_CHECKLIST.md).
+
+---
+
+The earlier verification guide follows. References to legacy results remain
+historical and do not supersede current corrected findings.
+
 # Verify and reproduce the saved project
 
 **December 7 corrected supplement:** run `python code/43_verify_transcg_metric_results.py` to verify the [completed corrected L515 metadata and statistical analysis](results/transcg_metric_l515_v1/README.md) without a GPU, raw data or model weights. The [launch guide](METRIC_PILOT_RUN.md) distinguishes full-array lab review from metadata verification. Historical L515 records below are preserved, not silently rescaled or overwritten.
@@ -106,4 +135,4 @@ Prefer reusing the verified environment. `setup_lab.sh` is for a **new** Python 
 
 ## Historical commands
 
-`05_run_all_da3.py`, `06_frame_walkthrough.py`, `run_lab.sh` and `run_mask_study.sh` predate seed controls. They are retained to explain earlier A–E results and historical figures. Do not use their F/G values as a new controlled benchmark or overwrite the original published figures with a different random draw.
+`05_run_all_da3.py`, `06_frame_walkthrough.py`, `run_lab.sh` and `run_mask_study.sh` predate seed controls. They are retained to explain earlier Aâ€“E results and historical figures. Do not use their F/G values as a new controlled benchmark or overwrite the original published figures with a different random draw.

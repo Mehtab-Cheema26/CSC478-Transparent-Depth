@@ -1,0 +1,128 @@
+\section{Method}
+Our system takes a colour image $I\in\mathbb{R}^{H\times W\times3}$
+and its corresponding sensor depth. Two independent RGB branches produce
+a relative-depth prior $R$ and a binary mask $M$, where $M(p)=1$
+identifies a candidate exclusion pixel. Figure~\ref{fig:pipeline_overview}
+shows how these outputs enter two alternative grounding methods.
+All neural-network weights remain frozen. Grounding fits alignment
+parameters and, for AnchorD, an optimized depth map.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[draft=false,width=\textwidth]{figures/pipeline_overview.pdf}
+\caption{Mask-aware metric grounding. Grounding DINO supplies boxes to
+SAM 2.1, while DA3 independently predicts relative depth from the full RGB
+image. The predicted mask selects sensor readings to exclude. Global D
+fits one scale and offset and fuses the grounded prior with retained sensor
+values; AnchorD G optimizes a complete depth map using the prior and retained
+measurements. These are alternative grounding methods, not sequential stages.}
+\label{fig:pipeline_overview}
+\end{figure*}
+
+\subsection{Sensor Depth Preparation}
+Sensor depth is converted into metres before filtering or grounding.
+For released TransCG PNG values,
+\begin{equation}
+S(p)=\begin{cases}
+S_{\mathrm{raw}}(p)/1000,&\mathrm{D435},\\
+S_{\mathrm{raw}}(p)/4000,&\mathrm{L515}.
+\end{cases}
+\label{eq:sensor_depth_conversion}
+\end{equation}
+The same conversions apply to reference depth; zero-valued measurements
+remain missing. ClearGrasp EXR depth is loaded in metres. Reference depth
+is used for evaluation and explicitly labelled diagnostics, not calibration
+of the predicted-mask pipeline.
+
+\subsection{Mask Generation and Monocular Prior}
+Grounding DINO Tiny receives $I$ and a text prompt and returns candidate
+boxes~\cite{liu2024groundingdino}. SAM 2.1 Hiera Small receives the same
+image and retained boxes to generate segmentation masks~\cite{ravi2025sam2}.
+We take their union and apply dilation. The primary setting uses
+\texttt{glass}, box threshold $0.30$, text threshold $0.25$, and
+radius-three dilation with a $7\times7$ elliptical kernel.
+These settings are selected on the TransCG development pilot and then
+frozen. If no boxes remain, SAM is skipped and an all-zero mask is saved.
+Masks retain the original image resolution.
+
+Independently, DA3 Mono Large predicts dense relative depth from
+$I$~\cite{lin2025depthanything3}, resized to the sensor resolution.
+Masking does not erase RGB pixels or prior values. Released reference
+masks replace $M$ only in reference-mask control conditions.
+
+\subsection{Depth Pro Comparison}
+As an alternative monocular prior, we evaluate pretrained Depth Pro
+\cite{bochkovskii2025depthpro} through \texttt{apple/DepthPro-hf}, revision
+\texttt{de816c8c}. Its native processor receives the unmodified RGB image;
+the model estimates focal length without supplied camera intrinsics and
+returns metric depth. We score this output directly and replace $R$ with
+its depth map in the same C, C2, D and E fitting/fusion procedures used
+for DA3. Frames, masks, numerical sensor filters and scoring rules remain
+fixed, with no retuning. Depth Pro is not evaluated with AnchorD.
+
+\subsection{Global Metric Grounding}
+The global methods use sensor-validity sets
+\begin{equation}
+\begin{aligned}
+\mathcal V&=\{p:0.1<S(p)<4.0\},\\
+\mathcal V_M&=\{p\in\mathcal V:M(p)=0\}.
+\end{aligned}
+\label{eq:valid_sensor_sets}
+\end{equation}
+Passing this numerical filter does not establish geometric correctness.
+Given fitting pixels $\mathcal F$, we estimate
+\begin{equation}
+(s,b)=\operatorname*{arg\,min}_{s,b}
+\sum_{p\in\mathcal Q}\rho_\delta\bigl(sR(p)+b-S(p)\bigr),
+\label{eq:global_grounding}
+\end{equation}
+where $\mathcal Q\subseteq\mathcal F$ contains at most 30,000 pixels,
+sampled without replacement with seed zero when necessary.
+The fit requires at least 50 pixels, initializes from ordinary least
+squares, and uses Huber loss with $\delta=0.05$\,m.
+The grounded prior is $\widetilde D(p)=sR(p)+b$; non-positive values
+are marked missing.
+
+\subsection{Calibration Exclusion and Output Replacement}
+Let $\mathcal K$ identify sensor values retained in the final map:
+\begin{equation}
+\widehat D(p)=\begin{cases}
+S(p),&p\in\mathcal K,\\
+\widetilde D(p),&\text{otherwise}.
+\end{cases}
+\label{eq:global_fusion}
+\end{equation}
+We compare
+\begin{align}
+(\mathcal F_C,\mathcal K_C)&=(\mathcal V,\mathcal V),\\
+(\mathcal F_{C2},\mathcal K_{C2})&=(\mathcal V,\mathcal V_M),\\
+(\mathcal F_D,\mathcal K_D)&=(\mathcal V_M,\mathcal V_M).
+\end{align}
+C2 reuses C's fitted transformation, isolating output replacement.
+C2 to D tests the additional calibration exclusion. In D, masked pixels
+and sensor holes receive grounded DA3 values; valid unmasked pixels
+retain sensor depth. Excluding a measurement therefore does not remove
+that location from the final map.
+
+Supplementary implementations include raw sensor A, Telea inpainting B,
+and simplified patch-wise fits E0/E. The latter fit local scales and
+offsets in $96\times96$ patches, fall back to the global fit below
+300 fitting pixels, and apply Gaussian smoothing and bilinear upsampling
+to the parameter fields. E0 fits on $\mathcal V$, E on $\mathcal V_M$,
+and both retain sensor values only on $\mathcal V_M$.
+
+\subsection{Mask-Aware AnchorD}
+AnchorD uses patch-wise affine grounding with sensor, monocular-prior
+and spatial-consistency factors~\cite{dorer2026anchord}.
+F supplies the prior and sensor values passing the runner's
+$0<S(p)<20$\,m filter. G additionally marks sensor values inside
+$M$ as missing. Solver settings and factor weights remain fixed.
+We retain AnchorD's complete optimized map, without the global fusion
+rule in Eq.~\ref{eq:global_fusion}. Different validity filters and output
+rules qualify comparisons between the two grounding families.
+
+Each AnchorD call resets its random key using the repeat seed and frame
+identity, including camera. Paired F/G calls share keys for seeds zero
+through four. Changing the retained measurement pool can nevertheless
+change sampled pixels and initialization. Thus $G-F$ measures the complete
+masking intervention, including any induced initialization changes.

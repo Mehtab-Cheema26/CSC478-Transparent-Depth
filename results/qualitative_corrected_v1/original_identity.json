@@ -1,0 +1,349 @@
+{
+  "scope": "Four preselected smoke frames, seed 0; illustrative only, no full corrected pilot claim",
+  "input_review_sha256": "3d0b83d55a857208287edd51cf2b6330db8d686a46275445913906ca511d019f",
+  "source_run": "smoke_20261207T030752Z_210531",
+  "frames": [
+    "98_0_1",
+    "94_90_2",
+    "41_216_1",
+    "41_216_2"
+  ],
+  "renderer_sha256": "1d4a4f28546b70378d551512812a0db2fc5a38b1f7f59e80e4e9474375dca229",
+  "global_fit_source_sha256": "3b23ad2af3cfa60039a517951dcea7d0131b6786d4394380180ba63573263fde",
+  "versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.10.8"
+  },
+  "global_D": "Fresh local CPU fit with frozen Huber/default settings on corrected inputs; separate from archived GPU F/G",
+  "depth_colour_rule": "Shared within each frame: 1st/99th percentiles of positive reference depth. Invalid values black; out-of-range values clipped.",
+  "error_colour_rule": "Shared 0 to 0.20 metres, reference glass only; outside region white.",
+  "cloud_rule": "One in four pixels per axis, valid positive depth, released camera intrinsics. XYZ metres, x right/y down/z forward.",
+  "preview_rule": "Reference-mask region only, selected for display after inference. Shared reference-ROI XYZ 1st/99th percentile bounds plus 4% or 1 cm padding, with at least 10 cm Z padding. Out-of-bounds points omitted only from previews; visible/total counts labelled. Full-scene and glass PLYs retain every sampled valid positive point.",
+  "publication": "Local artifacts only; not pushed or added to the public report.",
+  "clouds": [
+    {
+      "frame_key": "98_0_1",
+      "method": "Raw_sensor",
+      "vertices": 50297,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/98_0_1_Raw_sensor.ply",
+      "sha256": "ed1f3cf01da3e9e01ee6f59cd0f5a099e79a2c914f00442e8eb0d97d32daadb0",
+      "glass_vertices": 3821,
+      "glass_file": "point_clouds/98_0_1_Raw_sensor_glass.ply",
+      "glass_sha256": "dc910956dc3126286044d5db0fa52fd4b767dd3b440423441aed2a7b1f5d9c52"
+    },
+    {
+      "frame_key": "98_0_1",
+      "method": "Reference",
+      "vertices": 51596,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/98_0_1_Reference.ply",
+      "sha256": "bcd88607286bf69b4650ede5238eecd7907f9f10618bf21c1641050b216852e8",
+      "glass_vertices": 5120,
+      "glass_file": "point_clouds/98_0_1_Reference_glass.ply",
+      "glass_sha256": "537bec3444c93dc1ccbf39b60cc8161c88a13c6d8c464e7be0220f0e4784f651"
+    },
+    {
+      "frame_key": "98_0_1",
+      "method": "F",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/98_0_1_F.ply",
+      "sha256": "694bc119d91035136589e23e4774cca32cf7f79fb610f785021c71c713f14d6a",
+      "glass_vertices": 5120,
+      "glass_file": "point_clouds/98_0_1_F_glass.ply",
+      "glass_sha256": "c5c8a338bc20711fde7ad28836af481a45db69b728cf72d9e2fd6445d201753d"
+    },
+    {
+      "frame_key": "98_0_1",
+      "method": "G_pred",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/98_0_1_G_pred.ply",
+      "sha256": "694bc119d91035136589e23e4774cca32cf7f79fb610f785021c71c713f14d6a",
+      "glass_vertices": 5120,
+      "glass_file": "point_clouds/98_0_1_G_pred_glass.ply",
+      "glass_sha256": "c5c8a338bc20711fde7ad28836af481a45db69b728cf72d9e2fd6445d201753d"
+    },
+    {
+      "frame_key": "98_0_1",
+      "method": "G_ref",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/98_0_1_G_ref.ply",
+      "sha256": "36eb21e3e9ab9a9144a51c115c37a6eb2b43117554c738ad12df5dfe19098377",
+      "glass_vertices": 5120,
+      "glass_file": "point_clouds/98_0_1_G_ref_glass.ply",
+      "glass_sha256": "64349a818a886db1cb8ec96f01cfc34cb8da168f930cda6683798c74ef24a8b1"
+    },
+    {
+      "frame_key": "98_0_1",
+      "method": "D_pred",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/98_0_1_D_pred.ply",
+      "sha256": "c7288ea69ac5f1f24203dbd0adadb9c580c4fbb302958d18f190cc4d26da7790",
+      "glass_vertices": 5120,
+      "glass_file": "point_clouds/98_0_1_D_pred_glass.ply",
+      "glass_sha256": "ac9182ee7d72af4b1efff7342cda0d29b2878878c6a24fe2fed2640da4d34ec3"
+    },
+    {
+      "frame_key": "94_90_2",
+      "method": "Raw_sensor",
+      "vertices": 42632,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/94_90_2_Raw_sensor.ply",
+      "sha256": "6203739b1e225b4c387ee17d6f1c5cab32181734436029b3499107d565c725ec",
+      "glass_vertices": 7142,
+      "glass_file": "point_clouds/94_90_2_Raw_sensor_glass.ply",
+      "glass_sha256": "715c5f185c35495d1b5b755ba59a0a150d1359a00bdaa010664983e5f2538a36"
+    },
+    {
+      "frame_key": "94_90_2",
+      "method": "Reference",
+      "vertices": 42633,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/94_90_2_Reference.ply",
+      "sha256": "69dc692acef02881c6c7876a7cc4a3c6a88c5abc5f9540941609109e2a5b9a47",
+      "glass_vertices": 7143,
+      "glass_file": "point_clouds/94_90_2_Reference_glass.ply",
+      "glass_sha256": "02d809086e0b0eed75e98f33971ad1559c867ad59257cba4d3dd3bbb195cc6e3"
+    },
+    {
+      "frame_key": "94_90_2",
+      "method": "F",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/94_90_2_F.ply",
+      "sha256": "ba60b78089b412f3b2a6974883ca86e1506069a55cfd18e08b989990e31d1807",
+      "glass_vertices": 7143,
+      "glass_file": "point_clouds/94_90_2_F_glass.ply",
+      "glass_sha256": "75e26b86d85c002c3c41b864ec5f3deeca42304e79a7ba4689190880c26ffacb"
+    },
+    {
+      "frame_key": "94_90_2",
+      "method": "G_pred",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/94_90_2_G_pred.ply",
+      "sha256": "ba60b78089b412f3b2a6974883ca86e1506069a55cfd18e08b989990e31d1807",
+      "glass_vertices": 7143,
+      "glass_file": "point_clouds/94_90_2_G_pred_glass.ply",
+      "glass_sha256": "75e26b86d85c002c3c41b864ec5f3deeca42304e79a7ba4689190880c26ffacb"
+    },
+    {
+      "frame_key": "94_90_2",
+      "method": "G_ref",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/94_90_2_G_ref.ply",
+      "sha256": "32e7b8a1ba19f965aed8c45f4a8d8abf3c53617ee71036f53fd5acec648daf6e",
+      "glass_vertices": 7143,
+      "glass_file": "point_clouds/94_90_2_G_ref_glass.ply",
+      "glass_sha256": "48a843e782c4fde88df74280f89a60be319df09bc350d0c51db6b4792e6b5e38"
+    },
+    {
+      "frame_key": "94_90_2",
+      "method": "D_pred",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/94_90_2_D_pred.ply",
+      "sha256": "a67fdcf922addff4c317987b333c667d6a025c625f14aa0eb3de3a748d99d829",
+      "glass_vertices": 7143,
+      "glass_file": "point_clouds/94_90_2_D_pred_glass.ply",
+      "glass_sha256": "4a92226dafecfc9dd4ddb9beed5dc06041d6f574878ed057a4de6509490ff4bc"
+    },
+    {
+      "frame_key": "41_216_1",
+      "method": "Raw_sensor",
+      "vertices": 55757,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_1_Raw_sensor.ply",
+      "sha256": "aafcbfdb170690e9517b97612300b7e0569370d3e073d08c58b2f85a2e7d645b",
+      "glass_vertices": 6510,
+      "glass_file": "point_clouds/41_216_1_Raw_sensor_glass.ply",
+      "glass_sha256": "2e591199d6e95d38e31bb80d899ad171676b1121498dd399a201d33ae22c76ca"
+    },
+    {
+      "frame_key": "41_216_1",
+      "method": "Reference",
+      "vertices": 56314,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_1_Reference.ply",
+      "sha256": "2bda598c784a4b5cea6edb17cd9b0b2ad935032b5eec4c24be20341c6c995c99",
+      "glass_vertices": 7067,
+      "glass_file": "point_clouds/41_216_1_Reference_glass.ply",
+      "glass_sha256": "c98bf16511a3f0c055bf681a7385b1894b08c4ec7d3960061af4b9f8e0931fbc"
+    },
+    {
+      "frame_key": "41_216_1",
+      "method": "F",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_1_F.ply",
+      "sha256": "902812a6ef41271fbedbccd0f94044fd961881e3f7fdf171699fedd596699f24",
+      "glass_vertices": 7067,
+      "glass_file": "point_clouds/41_216_1_F_glass.ply",
+      "glass_sha256": "76cb82cdad68c82ecbcbb25e7b5887b904c334c00c7600dd8d42d0916cc93937"
+    },
+    {
+      "frame_key": "41_216_1",
+      "method": "G_pred",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_1_G_pred.ply",
+      "sha256": "2db8afcdc507a97c33b62682478a062eeeb6d80303184777c1f1cca1a71a6c2d",
+      "glass_vertices": 7067,
+      "glass_file": "point_clouds/41_216_1_G_pred_glass.ply",
+      "glass_sha256": "b423acc475b350b0ef178b0237f6457178974aaf85a8ec05da48fed48cae97fc"
+    },
+    {
+      "frame_key": "41_216_1",
+      "method": "G_ref",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_1_G_ref.ply",
+      "sha256": "333479c11a2d1524af326f55a825b96277d451ca6b542d2f155ed665ea747d91",
+      "glass_vertices": 7067,
+      "glass_file": "point_clouds/41_216_1_G_ref_glass.ply",
+      "glass_sha256": "f224d827366f24fafabe479506b1529c7579272508ec5ade6627ce9758f7045d"
+    },
+    {
+      "frame_key": "41_216_1",
+      "method": "D_pred",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_1_D_pred.ply",
+      "sha256": "285bbd4a6132dc798a51ec4e88656405043c6b3e89ac5e088d07b8679098364f",
+      "glass_vertices": 7067,
+      "glass_file": "point_clouds/41_216_1_D_pred_glass.ply",
+      "glass_sha256": "d8bdfadf6407200eb20c285d604b59579a4e835ef635759b28a40e7f2eb30103"
+    },
+    {
+      "frame_key": "41_216_2",
+      "method": "Raw_sensor",
+      "vertices": 42586,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_2_Raw_sensor.ply",
+      "sha256": "056876a83b7f5f8cf110d4070f0cb5be3a34c7bd27478e45a41e2a6f8cf0e0b3",
+      "glass_vertices": 4613,
+      "glass_file": "point_clouds/41_216_2_Raw_sensor_glass.ply",
+      "glass_sha256": "ca655f3cc20b83cd3b199543149407585e24a6223928b0a8a7103b3d64f6ce09"
+    },
+    {
+      "frame_key": "41_216_2",
+      "method": "Reference",
+      "vertices": 42598,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_2_Reference.ply",
+      "sha256": "4cd2b42726221ee310c7a37acd4ecd5bcf06e9a51049d596bde3b1660e32a3a6",
+      "glass_vertices": 4625,
+      "glass_file": "point_clouds/41_216_2_Reference_glass.ply",
+      "glass_sha256": "a790a0e109cc2c16e3c407ffa4c591a8bf1fa84ab55a10b2aa8281c3317d7f91"
+    },
+    {
+      "frame_key": "41_216_2",
+      "method": "F",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_2_F.ply",
+      "sha256": "e511884cc3013d63c0e67e0ac557d7d9edee7dafe29e1ccb7b41d01b03851484",
+      "glass_vertices": 4625,
+      "glass_file": "point_clouds/41_216_2_F_glass.ply",
+      "glass_sha256": "89a8e6c734dc1b0bcda0cd837b9e8c42520d2939935bf8523ba5f3310f6c1510"
+    },
+    {
+      "frame_key": "41_216_2",
+      "method": "G_pred",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_2_G_pred.ply",
+      "sha256": "e27734ea4df8a0eb89007012731c0513fba273ebbc1119ba1181f2ceef040a38",
+      "glass_vertices": 4625,
+      "glass_file": "point_clouds/41_216_2_G_pred_glass.ply",
+      "glass_sha256": "9e064361f1c011f6a927d7a5c9d9ce87eadedef20cbf53eb197a4c3018c777d6"
+    },
+    {
+      "frame_key": "41_216_2",
+      "method": "G_ref",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_2_G_ref.ply",
+      "sha256": "3727df5e59f84b564a4db29de2dc3e3876ec153818adf6f38306ab32047b0414",
+      "glass_vertices": 4625,
+      "glass_file": "point_clouds/41_216_2_G_ref_glass.ply",
+      "glass_sha256": "966c7eb2a4e70f6cf14962dbff0e553d39c177e616c2b215a4f3c0e502efea31"
+    },
+    {
+      "frame_key": "41_216_2",
+      "method": "D_pred",
+      "vertices": 57600,
+      "units": "metres",
+      "stride": 4,
+      "file": "point_clouds/41_216_2_D_pred.ply",
+      "sha256": "bb30c28d6b0ee3c2831bd9817c7cd90211dc9269a064f5a4f6b3aec72f828ea5",
+      "glass_vertices": 4625,
+      "glass_file": "point_clouds/41_216_2_D_pred_glass.ply",
+      "glass_sha256": "67f016a88d45fb4d66063cfacfd429929db6264d77a10c88ee14a8591725e8e4"
+    }
+  ],
+  "images": [
+    {
+      "file": "98_0_1_depth_and_error.png",
+      "sha256": "6776135dfbdd6ebcf4eb24d772c2b1e8f9072f1fc171499e6f58370ed4f85f6a"
+    },
+    {
+      "file": "98_0_1_point_clouds.png",
+      "sha256": "6b653c4ba846bb43bd64482c12a4cabb38a88b99ff80d4ecc97f2e64ebd496ab"
+    },
+    {
+      "file": "94_90_2_depth_and_error.png",
+      "sha256": "ce4cff628f9778363795e43f4db02b040670b3f46e42069923346201d6e9af5b"
+    },
+    {
+      "file": "94_90_2_point_clouds.png",
+      "sha256": "885501dad546802d823231ea1dd3877990110ca3202ae831acbb45ada5995a9b"
+    },
+    {
+      "file": "41_216_1_depth_and_error.png",
+      "sha256": "02336f64da49c27820f9d8f43f444b5ca26a74fca5acf9caef08ed103897f31e"
+    },
+    {
+      "file": "41_216_1_point_clouds.png",
+      "sha256": "36bdc1049656f18db45dbbceef25073af6b1cb16c490a58042101354ebb030c9"
+    },
+    {
+      "file": "41_216_2_depth_and_error.png",
+      "sha256": "f5bd942aeabab7e05b8d3a8a3c6476e195cd090a2f79aa41e60ea5712294b174"
+    },
+    {
+      "file": "41_216_2_point_clouds.png",
+      "sha256": "c05249e3121b7a3c3b65677d6cfc9385830555649f3af9597c64b2c8d02982b8"
+    }
+  ]
+}
