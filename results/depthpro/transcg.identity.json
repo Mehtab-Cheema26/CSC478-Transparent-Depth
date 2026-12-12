@@ -1,0 +1,1842 @@
+{
+ "dataset": "transcg",
+ "n_frames": 152,
+ "csv_sha256": "fd92030fc96210a930b55aeed663468f586bb8f58a74567ac23ce0482f1acaac",
+ "pred_mask": "gdino_sam2_glass_dilate3",
+ "python": "3.12.16",
+ "numpy": "1.26.4",
+ "code_sha256": {
+  "44_depthpro.py": "5eb056a3e3d5dcf09cc338bd0f42962e71480a8c47a319a309652fe0dc658697",
+  "align.py": "3b23ad2af3cfa60039a517951dcea7d0131b6786d4394380180ba63573263fde",
+  "common.py": "f3faf27ea9112ca1a59fae24e6ee20fd8197aa489e818ba6728d5974baa45ea1",
+  "cleargrasp_data.py": "8f13b333cf2fce509ca81913db892d83456baf19c74c8a82f8e5aff155b205a1",
+  "maskio.py": "2c12b10b851f31a859e3d9dab87ab7fca2a4b36a7edb9ba035c38182a47666f7",
+  "transcg_metric.py": "bfffa2fe3731d486469db3e713c55468374d325502d5929c37507c93de39429d"
+ },
+ "inputs": {
+  "41_216_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1200.93212890625,
+    "npy_sha256": "eadf919865c17fa000312ba6d2a77ce203554a44c63a50b154818bbb951c8366"
+   },
+   "da3_sha256": "1b75bd2b614b29555259d2b308a5ea1cf920961c724d0c789c1d865b63a9fdaf"
+  },
+  "41_216_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 954.31787109375,
+    "npy_sha256": "72c8c0ff6d44e91ff3a16dd9754104cfc234e1d5d3e1bb52135b1c12a20aa3dc"
+   },
+   "da3_sha256": "ae14c74b1ed6ab6e310a4e6cd319ba6cc07a960f0da7a0db7aa6f254710aed9d"
+  },
+  "41_98_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1153.0921630859375,
+    "npy_sha256": "a3caa689e4f868cf94a6e53ac5178eeaeb1398b3be41859641720ef13a934cd0"
+   },
+   "da3_sha256": "c7cdc1761b83e88b081b5bcb4d02f7256fc18ef0f9f922897f4d7e0a3176d03f"
+  },
+  "41_98_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1203.0440673828125,
+    "npy_sha256": "406ed62093935d76aeb520138a918cd3c3413581c9a699003de488a61f601137"
+   },
+   "da3_sha256": "bd9615306366c868901b249d11fc64faeddff4d23c77fcb7934cb4462a3ca8eb"
+  },
+  "41_194_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 865.2346801757812,
+    "npy_sha256": "2454e2408df9809530abd3be19b7ed9c32bedd57b9cae799581b9ae360a96805"
+   },
+   "da3_sha256": "f472ae61382c335ad431fb7e1afce13329bc69e162e5d03ebb154845ef186942"
+  },
+  "41_194_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 950.1629028320312,
+    "npy_sha256": "df240392af2aa5625267b6f9d390bfc704512daaf2850af2c50118f5724a2aa0"
+   },
+   "da3_sha256": "8a6e9fd7ccbaa0e41fe033e1a5a6590c9f1d8313c2bcaee771d4d87e57249dc2"
+  },
+  "41_227_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 926.58447265625,
+    "npy_sha256": "598c824af9df35e8b9f749c3d545c2c5e4ade7e7aaa0927705aa297ddbcbcb93"
+   },
+   "da3_sha256": "0ebbf3fdfd26da5ae968556a6d23a43702eb9151158ae06e0fe36d215777b6d0"
+  },
+  "41_227_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 988.1156005859375,
+    "npy_sha256": "2815e752c07c8ca8e3519d98b2b944c2f0fb07d5b4f7407af7f7607241845a36"
+   },
+   "da3_sha256": "7dc93ef964abf45519e55c345e9be6e6a311220d923424715c80853b7d4f8c6b"
+  },
+  "41_107_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 857.8656616210938,
+    "npy_sha256": "008b75d5b9035bbcef9cfe007f2d0863313699776d97a7517b8c0ae1c9bea408"
+   },
+   "da3_sha256": "e4d83e56eb588e1aba96ddc1dc16dee7cf8b16ff1a66e639a6a14cd84617ac31"
+  },
+  "41_107_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 987.1765747070312,
+    "npy_sha256": "bd53cece54069f04d32095f02c9b3d51e38d5f3e51514dc116a44e1c8e60395e"
+   },
+   "da3_sha256": "7134363d329574ae9eb564754a3dc4007fa1c0dbd4a003af444a4e28efeba023"
+  },
+  "41_10_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1100.7596435546875,
+    "npy_sha256": "202174d27033e1879c6b2ea6fb2a4c85a576a5d40538309d0e36a93a767a1d48"
+   },
+   "da3_sha256": "3edb60a1bcba068c3f09a05193bfbc8a40b85449638ef2e2a23285aa35673823"
+  },
+  "41_10_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1092.0987548828125,
+    "npy_sha256": "2485801153decb574ec3c7cabf694ba2acc90da95e7f891a06f9140c7e2c360a"
+   },
+   "da3_sha256": "52b2964f1b9732fcd7a33691fab0ec1f10e8c7491108346414f7fb931f8f8c42"
+  },
+  "42_66_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1118.1495361328125,
+    "npy_sha256": "76eaad4039a0289f77f215d1bc20e0ce062fe7654a126a7ec2e8cb7d0fb19434"
+   },
+   "da3_sha256": "d58e661b9ede3c0f3b7e866f457c38fa4e435c6dc52029c0a91ab7d1aa0da61a"
+  },
+  "42_66_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 987.005615234375,
+    "npy_sha256": "829459f7c64e8e86b2934042807403a5fc425f283efad47766f4d4a4d3998a23"
+   },
+   "da3_sha256": "0e63fab632684301dd5877d9278230bd97334a20ea7f87539f232aa970aea695"
+  },
+  "42_130_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 980.06591796875,
+    "npy_sha256": "5d4737b46374bcbb0a233bdcb93fc18e5a2a1c5cd82a9584b635b4af25904bb0"
+   },
+   "da3_sha256": "dfa616ebe00fe179de787c68fc38d3a023defe08f8a2d99dcc2146e0242f2973"
+  },
+  "42_130_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1049.483642578125,
+    "npy_sha256": "7e6ec4c2bd1dc19779eeb47ebc6f9772d0a6e9866a2a6974079e90c6e2f6b969"
+   },
+   "da3_sha256": "e4bc9b684691d8ee8a91532845ea751081f477dcdab57cce2d80cdee92eb970b"
+  },
+  "42_124_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 987.6453247070312,
+    "npy_sha256": "3df4d1a5d1e06b0b3c9d9d745e0ac448b6a0f8fe4d3e1336ff774a2f9baac0bf"
+   },
+   "da3_sha256": "926cd5e916cf906a9492ab18b8c887d53daf181e951f9f99a38095f4469f61de"
+  },
+  "42_124_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1001.61474609375,
+    "npy_sha256": "41262305239be52e4d52ad63aad284eece648059194980ad2ace0d59e7243569"
+   },
+   "da3_sha256": "a576e7937571499b7df449351f3615f20fe8c6d65999a7ab7b1c5f8440bd492d"
+  },
+  "42_103_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 831.1822509765625,
+    "npy_sha256": "52ea051fd5fa1d5a857fb3998fa3b57344f5a7228602de5a99ec80bf1146c91b"
+   },
+   "da3_sha256": "1378eca4ba378afde020e611db48eb1be6bf8e1c9fdc1673f366e65ce10aa1ba"
+  },
+  "42_103_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1013.8768920898438,
+    "npy_sha256": "90f839ed293598c2b31e8fb8db535285b0a355f2e0b1e84d37aa0c38ebc8ad7a"
+   },
+   "da3_sha256": "2085ef7ac665a6409abc6c56a7e0de49d70b56549307e401be9367f58e062032"
+  },
+  "42_235_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1084.8017578125,
+    "npy_sha256": "18f1c357bdc2d37d10ef4e3a8eeae0cb253e4445989e7f8c030462151a5455c0"
+   },
+   "da3_sha256": "f38e5cee42a379a40f43bec14c50192f8041e3c1006cff36d9c24f187095f61d"
+  },
+  "42_235_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1150.33251953125,
+    "npy_sha256": "845cdcc48c64d47d0b65ba2a922caca5afa49fc20146af689e1764ff0f116f91"
+   },
+   "da3_sha256": "83ac8b2cb4aff5dbb593bad52afa1a127668d18085c95ced0e0b22087ae628f5"
+  },
+  "42_200_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 826.273193359375,
+    "npy_sha256": "e262280eb2daebd87f850a69b43a94dfa8a714a27c8b49900eed1b4f8db8f555"
+   },
+   "da3_sha256": "656b93bc7eee4f4aa205259cec72225203612d6fe7d52090a46e9d1f973defac"
+  },
+  "42_200_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 979.1729736328125,
+    "npy_sha256": "e701addb8a34b7c80fc8b9be51b132a2e28dc74e65e7842625cca040ff993237"
+   },
+   "da3_sha256": "1c74705c4b667ac1a67a74de701b78a8faada63884c444f82978b310cae97ad1"
+  },
+  "45_220_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1119.0809326171875,
+    "npy_sha256": "ad6ed846a0b01fe9f2dc36072e3409a4d383c9caba5874f313d126020e3fe722"
+   },
+   "da3_sha256": "c26af373a5bef63f73d906a3c8b16d276a87773932d50e2a3eeefb6f876bec5d"
+  },
+  "45_77_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 828.9144287109375,
+    "npy_sha256": "f9f28513a698b14d37715234df1aaa1fc4d14c37bebea271e42f9e3262d9a8f4"
+   },
+   "da3_sha256": "d90d76bc00f7c877280c68137286080bc981abc060bef9d9bba7e83c13b61420"
+  },
+  "45_77_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1046.1240234375,
+    "npy_sha256": "2b4833bcd05ff82c915f6cf6443ed31c8917eeb633257bab11e3f6f7824faae1"
+   },
+   "da3_sha256": "b8c90dc2f99278d1bc48e2282dbaadbe7950eccc11630a39e643a58b7c0fb3ea"
+  },
+  "45_122_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1036.45849609375,
+    "npy_sha256": "be0e278f2de4a7cd3939f9dc73863183e8e743cf68a53375892747fd18c4a282"
+   },
+   "da3_sha256": "82cee564a9fb53831fcbad1bc54b02fba598473c765abb67a39d147aa728603d"
+  },
+  "45_122_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1129.1580810546875,
+    "npy_sha256": "c37f65bf08e6c6c1b8a3dd7d173d1287d38855d70daf424c278031227d6deb91"
+   },
+   "da3_sha256": "40a3ec8aaffde1a8d9b89c4a5fab0f5751f611179c2d6bddbb42a78dbab73da6"
+  },
+  "45_91_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1041.2763671875,
+    "npy_sha256": "f2c59d1bc7f1632009d67d2a1e91f021c77abdf58e6a4635c956724b43408796"
+   },
+   "da3_sha256": "5936be7bbe042bba606f85382fea0d91cbcca662094724163180c4b2f49bf18b"
+  },
+  "45_91_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1187.5548095703125,
+    "npy_sha256": "db15c217e875b53d06299fd9f9ea7259ae6a6fc8c99818acf28f7e6fc055c3e0"
+   },
+   "da3_sha256": "5ff4ee354cba31cfbcc0d8bd17a56321c35b4568380493b2789b91c12cad7c57"
+  },
+  "45_149_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1089.761474609375,
+    "npy_sha256": "173bce3340227ec916a2527094c052ba86fc6e52aad6498ca114201eeb0ab38e"
+   },
+   "da3_sha256": "9b0cf1958da6d91e74f8bb01bc5dd12d1d6d8231931219e5cb57679f2d5c2d38"
+  },
+  "45_149_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1203.5172119140625,
+    "npy_sha256": "24831feff9f3006b78a5a527621aaf1f92dce0ab47e975541996997c0492dfa1"
+   },
+   "da3_sha256": "3982e5c44fdbb087b7407c221aa7af835119ba67b6cc59f315360488fb410caf"
+  },
+  "45_236_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1163.53955078125,
+    "npy_sha256": "59be52739f336bbf1b6cdcf96b4d91c5c2fb75e9c6345adbbfc7dfd37fb5ed51"
+   },
+   "da3_sha256": "013890337485a1235f2853b0690431dba0e816d7459ba3912f672250dfbe9b92"
+  },
+  "45_236_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1293.2642822265625,
+    "npy_sha256": "664fbd55dc61d868c189dcae3b9f3571783b5dd7d006f162ccbb52bd4b3de828"
+   },
+   "da3_sha256": "423b84331881e190e34619fde2b2262b71ef1a7974e76c7d7d81dedb56f4d52f"
+  },
+  "47_232_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1132.5394287109375,
+    "npy_sha256": "88aad015bb9d1e51f2bcbffedc6649d6a630ed8cf7c3d2674d9d707a97041a70"
+   },
+   "da3_sha256": "c57b5ccd1673052d0f352d3790587a799dc340082f48d91e6319c1c9856dfa3c"
+  },
+  "47_232_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1084.14453125,
+    "npy_sha256": "dee0abe2d01ce5fd2fcb655b191cc75b37e8378a4c8ca64b02759a3e343a95a4"
+   },
+   "da3_sha256": "90743e4e27952c71835560a1de023cd68613e1703221f69814ddbbcf0d4fe26d"
+  },
+  "47_55_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1173.898681640625,
+    "npy_sha256": "7b91c5151d9fdb1fb0ed7069da6916eb36df7ee21c9b2ba307b84a69bbf14b7f"
+   },
+   "da3_sha256": "6988e70a6c0baacfb1136aefce1aac092d49067eca16688b9b4919e314bc6b04"
+  },
+  "47_55_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1276.9736328125,
+    "npy_sha256": "4f52d2b078701b2abd99af465dc381756fb416e598ed4ca90c7ab022a0b8150c"
+   },
+   "da3_sha256": "8bdc6817f337df1b6b6ebd1e6cc855b1cbaa38639e4ded6173c0109ed892afa3"
+  },
+  "47_129_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1106.5107421875,
+    "npy_sha256": "0bba6b061563c631d3b948f1e9dba28be231932d1aef988dbb1bfb799702ef64"
+   },
+   "da3_sha256": "9268a5eedeaece8ca5e3ac04405b84f3c2952cc3b48b4395d400be3c3b6a93fe"
+  },
+  "47_129_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1149.9688720703125,
+    "npy_sha256": "9d7e5afd3da82e6408d7a7a86e26bf5ea3f0e4c7ee81fb3b623d4d68d01d13da"
+   },
+   "da3_sha256": "969c7cd5cfd76739b31656a967cd951a9e043b4ddeded8c406806b307c5116bc"
+  },
+  "47_35_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1211.0594482421875,
+    "npy_sha256": "3c265ff87a8db38792f60a3d65a75d68cd784a7be01cb15418e3b914fe65601f"
+   },
+   "da3_sha256": "d6ac12fa460ae851f9dbd6cee2eae4f475a56d7130837a53ef05c3aaac5ec951"
+  },
+  "47_35_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1058.5576171875,
+    "npy_sha256": "465114adde91262ecd18527e2b82eb53df6d689331052b1c3a9ce61a0f407039"
+   },
+   "da3_sha256": "ba889f9ec13c6ea477af46e179f6d128f7f5cc7bc28e29790fbe6efa2f60f06e"
+  },
+  "47_72_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1067.9691162109375,
+    "npy_sha256": "c1a92db7103e61115d1ac9cef1126aa4ed5000d32b1c8f19b46fdbfd368a1f41"
+   },
+   "da3_sha256": "bb4c99b841ebc09a761b71c9cb24b4dd288f7e2ecf91c0938c400fc596f3730a"
+  },
+  "47_72_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1196.7828369140625,
+    "npy_sha256": "3383313aca5d2f355eeaafdc7f8513fe87cf9ece6f056726deb3b7e1c87f070e"
+   },
+   "da3_sha256": "28d1fef067599bc38764e4ce60431da6af29016de6146e13835136ebda1450c1"
+  },
+  "47_193_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1091.9483642578125,
+    "npy_sha256": "3efcb24fb37b9788a8f285400fde71f2bf5743a7de3722e29c55bb72b7959ac6"
+   },
+   "da3_sha256": "7adfa48dede8836ad60f9d3af78a7a5988d6a21f100c594f297bd0473c84dc8a"
+  },
+  "47_193_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1062.2794189453125,
+    "npy_sha256": "dba3928d414361143c4d196df0d1bf2ffd125f0f9817df677313267fedd8efb6"
+   },
+   "da3_sha256": "8047c1eb196a8f9cfaaf0b11267ba8dbef40296ae503e0577744f002c4dee5ac"
+  },
+  "48_24_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1048.1513671875,
+    "npy_sha256": "ecb17e79a11728f8ecb1c38fb4621e31c85a1d9e878c37ea4c2bab72e1f881d5"
+   },
+   "da3_sha256": "6e5a02cb53f76de39e7ceb03b933652ffa04316242976c5d27980e0493490dc9"
+  },
+  "48_24_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1397.195556640625,
+    "npy_sha256": "d5118b331d065dc070fcd6a9e18120fa9e073cc1d5a4da898cb11081da0d855f"
+   },
+   "da3_sha256": "4afc3b005d6986baae5ebf2f8f4ce090ec6f14aa1b72967e9fdcad6dc22f7a1f"
+  },
+  "48_161_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1091.7626953125,
+    "npy_sha256": "7316ec1a5d59970f38b288ef8fa2f1b146b9fcf41a140e7e6070027b41cc8969"
+   },
+   "da3_sha256": "7b8b8c119fb1a83a61be3e50fc6fba3f29a66735c8e2f8303be3ae97bf423331"
+  },
+  "48_64_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1008.6160278320312,
+    "npy_sha256": "2944f515b33b57dab3f5172f3bc2deb0eedd8a7133ff1845dfeaff632b6ee1e8"
+   },
+   "da3_sha256": "98ced6245b79960ae42a5efd98c34fa0569b7d44ff08c329190e01b8860c318e"
+  },
+  "48_64_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1004.376708984375,
+    "npy_sha256": "2f5c13768d97cb715d17172814f048f6eb6aa71f3b20b974ef882ce8f73a8537"
+   },
+   "da3_sha256": "07184ff0a06d5b29f5a8d4e51950f68070e6ec33fb40feb454d2b4409fb48a13"
+  },
+  "48_137_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 774.0753173828125,
+    "npy_sha256": "d6ca75f75594a11e7c4a6d1b315945c19d00dbcbaac2689cb045baa16022ae07"
+   },
+   "da3_sha256": "1fb0c29d5804e10a51fff2ae93f7e9839497c26d45e7207607ec251415c3735e"
+  },
+  "48_206_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1189.75927734375,
+    "npy_sha256": "804c0d8c1e1dd448c310a36aa2aa41eeb9b55f8054b02ad5d1560533dc3e02fd"
+   },
+   "da3_sha256": "df8e381c5cf49fe2ec39f18bce50f679171f01aeb0b71f1d076e4ad18c1dc0aa"
+  },
+  "48_157_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 984.2474975585938,
+    "npy_sha256": "99505b28d7d970ff637ca14cb3556da7819f1b8aeef6d25ecfca0e91977df1d4"
+   },
+   "da3_sha256": "b2f58f67ea593091cb30648756c8d8f876120d87f8e551381701bd0c6f8a16f8"
+  },
+  "48_157_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1325.49658203125,
+    "npy_sha256": "f395cc64b813ca411e93d4dd959aa7145dd4076240ca33c0ee1464f7984e971e"
+   },
+   "da3_sha256": "f0ac096dc3ff30dbb38e315993606c1e031236b7a30dd747c55cb705b3a48f8b"
+  },
+  "49_230_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 988.4683227539062,
+    "npy_sha256": "6fff7a3a82055c85535243463f9e12b07a7083191c769781f733d56cdb48ace7"
+   },
+   "da3_sha256": "25efd4af10dfc84c1e65c5c43941a49002cfc2302b9f561229b34a07f65fb158"
+  },
+  "49_230_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1164.03173828125,
+    "npy_sha256": "c39eef5e6d9f823b9c2f6fc99c5d3ee149e13233ba25d6215b1a3dfc4d8cef6b"
+   },
+   "da3_sha256": "18648a318cee69ec58f74bfe62ea1300d70c6d064347a1228843d9133d289b48"
+  },
+  "49_37_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1163.5501708984375,
+    "npy_sha256": "218cb86f064819c052fce4960b66c76fd5fff27b7be19b1d9169ae41407443ac"
+   },
+   "da3_sha256": "8dacc269b31c18e7b0dfcd025d7108c95354c104dc55efc66335bbfd4f6a09e0"
+  },
+  "49_37_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1203.036865234375,
+    "npy_sha256": "fc6be49b5856810f4adc0934761d985367762906a05d4b1638613fe4144b958a"
+   },
+   "da3_sha256": "a78b4559e630ca0613ded2cbb64f36398bbae3739d83bce25eb8892aab7606c8"
+  },
+  "49_79_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 981.3483276367188,
+    "npy_sha256": "508a2a2a4ea70b816152ee15467e5a6762fa922310f695a07b4319f43479d27b"
+   },
+   "da3_sha256": "57df94694f31f0a4cb51326e557e485326e1e067795516e12d5fd7e8fb8500f7"
+  },
+  "49_79_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1077.438232421875,
+    "npy_sha256": "12e5f7aade82dd641181f136fa8004c50b567ee404c2e883154bad38b66f6829"
+   },
+   "da3_sha256": "eb6679cbe23a2830ce5a23cbc881f7478ef0a6c5e2879ab9094a4f3cbaf542b9"
+  },
+  "49_25_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1261.73046875,
+    "npy_sha256": "aaa082d198fb77b048670b84fecec2fec70e1db21e1d221c3614667495f43cc7"
+   },
+   "da3_sha256": "db9617df9fa17290276b57419e7962b98e65042a0c0676d02ce9b7ff7a2ce467"
+  },
+  "49_25_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1091.97802734375,
+    "npy_sha256": "446b522e871842360abfb2326335b8870a6546109a9d1f43e51b092d17ff8598"
+   },
+   "da3_sha256": "db3cf17b7d3debed11914518e61255f39fb9d9f5554979bd90ac743ce3d773a5"
+  },
+  "49_186_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1097.4681396484375,
+    "npy_sha256": "50bcb7d679395d6dff88ab01670b330b7d2a3aa7791cf372a1e77a328f249611"
+   },
+   "da3_sha256": "8c91124390e0ff127e5ef68b3132ffdfd0cad46bc9c15bd87210bf6f59e70653"
+  },
+  "49_186_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 956.0157470703125,
+    "npy_sha256": "d45c416f5aa6e4be5d55a84a5f24a9e02c74aba335c7c8e22896ab2c8aef38b3"
+   },
+   "da3_sha256": "fb9524d3c9a98b3a0742caa87a19011e8e3e83694ab3d6f2307f1ce6726b6617"
+  },
+  "49_18_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 865.353271484375,
+    "npy_sha256": "17af572ba723ec98bd04dfc44a4759db1ea25c65e961a224bbd0b59a080d0967"
+   },
+   "da3_sha256": "c43cba29afc7af5f32efecc82d8b17224176306b507f041f674c13b184df26ad"
+  },
+  "49_18_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1128.28662109375,
+    "npy_sha256": "8116cd510693c4c5596fcecba274ad9195524b8d4ffb313a1292ef6794771827"
+   },
+   "da3_sha256": "59bf842c45b0296d29ffae4c19dce7d766c1acda7002d02f19b01b34dd2cefcb"
+  },
+  "91_230_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1014.7315063476562,
+    "npy_sha256": "3b1a9b85d27774744c699e43ad293b89c07ba856e59a0a56c4658885e6269de1"
+   },
+   "da3_sha256": "ead0386ceb47edfe0ec5824a8ca05b0457247a58c7df3ad38b3177c75ab4bbc9"
+  },
+  "91_230_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1079.0672607421875,
+    "npy_sha256": "9dbc8713221ad2321e613346d8a1bf26d5f2e8b1f2782348f2d984877e98ea2e"
+   },
+   "da3_sha256": "5911f96358ed313ef7f650b1dc4484f17d4c92af45510d741d3c32fc5b1d5136"
+  },
+  "91_217_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1024.5433349609375,
+    "npy_sha256": "afb1a17433042dca73ba0c0e9f469904a8f5182b461bae26eb292d5413b0f302"
+   },
+   "da3_sha256": "0d0a9ffdbe73c576588af0cc8f4967e75c7d4bef4605de2ffe7d00c46cae9bc2"
+  },
+  "91_217_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1150.5633544921875,
+    "npy_sha256": "2c27791a7b01cb88383369eb65aed964d2088aed7145f74e0d9030c9b7b8f2a9"
+   },
+   "da3_sha256": "869cd3709a8780d4f23c6632cbbc8538bd3c2003cd9816dd0d58945b29acf067"
+  },
+  "91_175_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 982.3715209960938,
+    "npy_sha256": "bc95227161ead76eba5a428fe33b667d979cec40d3087f3918dc605cd9f5569a"
+   },
+   "da3_sha256": "f470af636d46fa8be7241d96f07f8919cd7df43b22926eb019e4b4d477ca58ff"
+  },
+  "91_175_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1060.138916015625,
+    "npy_sha256": "5d23ef7d12df4ab1f63c8ac173ab8b0b4f42560f1bc57c4c38b60282c18be485"
+   },
+   "da3_sha256": "eea77ce92fdb863e04f03e3a83419eb0cc033ee164726480a823cdc9ca2601bc"
+  },
+  "91_84_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 950.8273315429688,
+    "npy_sha256": "2a0271a5a56524ef75bfeb56e83c887f7ab737c33e596ffc1532288d90ca3cba"
+   },
+   "da3_sha256": "a976af680dff6f8e0cd8273e10d0f8d6aac4038ef1911b42c10670f69456b34f"
+  },
+  "91_84_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1103.1004638671875,
+    "npy_sha256": "dee63b265af48b36f5cf60138215c6354da25cbc228f54f00202c48e63f29e7e"
+   },
+   "da3_sha256": "d4a63502bfd24780ef46eaf91d33ce3ec237b5ad97628dae099edb6fb7e46165"
+  },
+  "91_120_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 986.0162353515625,
+    "npy_sha256": "c4b89e20ef194589134c417e438f28f0721771062583f0fec6bb87020ef64406"
+   },
+   "da3_sha256": "cde6f09b7463b2da7e1b009b622bbbccaccac9a7828ea4be115c132cb7d15a12"
+  },
+  "91_120_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1170.959228515625,
+    "npy_sha256": "6d2fa508a8daf3259aba30bf261f8b4105f5b92d35532aa407c370545032ed39"
+   },
+   "da3_sha256": "229ab33ab35c6ebadb736e61415420476f15b6b3e52b679513f85eba3831e9e3"
+  },
+  "91_143_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 951.316162109375,
+    "npy_sha256": "34bdc2bafa131ca00debf412fec00b0193c2965f0a28b4efa6e66fd74dfd18f3"
+   },
+   "da3_sha256": "620f537985ef3c726fdd402a752ec72e1039855ab7741ec079fcac773b975486"
+  },
+  "91_143_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1070.83642578125,
+    "npy_sha256": "ecf628d0706f5d87ae973a0300c19329cc64abbabbd81a0e4a1b4ca584159480"
+   },
+   "da3_sha256": "c2a11677bdd8080dab1d35c69426d1389eb908e5a33d9bc7b9e608e79c22ee15"
+  },
+  "94_25_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 943.627685546875,
+    "npy_sha256": "d32893b77809ab175e9c1eb3a3c554faffed82f4eb54bc9853d01b99d1b43b76"
+   },
+   "da3_sha256": "b74ce728594179c04a9cedd395a5d5dd5cd0750f4edb68a4822c32dfe92fc2b0"
+  },
+  "94_25_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 913.9563598632812,
+    "npy_sha256": "46501d08635ada8ada1f07076bd3694be0326ccd4bea25ff8681e287754eb762"
+   },
+   "da3_sha256": "cb7ed9e45639517778b7bebfa7f5836b8b86f291cee41194395cc8875736ab46"
+  },
+  "94_90_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1023.6319580078125,
+    "npy_sha256": "f2020c572ac8531ad63df6b973cc391ca37bfd536fca20a02b3713ee7e60dcbe"
+   },
+   "da3_sha256": "9b8472acbd1ed4fcbc6619792173594a19a71d36bd6c6e1378e360929cee987b"
+  },
+  "94_90_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1087.886474609375,
+    "npy_sha256": "b7ab2f01d54b5d649b203c673d25b8694325d02de0f0f1083d22a33a4a05bee3"
+   },
+   "da3_sha256": "36f926b8606e796dabd2883ca9af3904bebfe57f07d988dd577a22bd8796fe61"
+  },
+  "94_111_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 889.387451171875,
+    "npy_sha256": "9ce4a8167e06cefc31ef3a91bbe7e6a2e9f395402c6d8eb9d72e0212671c98e2"
+   },
+   "da3_sha256": "96f8eb25ff821395f87f1422289a522940ddfe6fd6c5c7afdd6c45314ffbd000"
+  },
+  "94_111_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 634.58251953125,
+    "npy_sha256": "bb83ebc68ead849f588a10db50028578c801d9702f4a986813e2c86547248d86"
+   },
+   "da3_sha256": "e04bf5e276036ca3044057373d3beaf7b53075fa80224301c8a8d17e2c2ba7fb"
+  },
+  "94_80_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 871.468017578125,
+    "npy_sha256": "158c84fecf9ba3de8aae7809e32a2010e7ae13c46644c9dac27d53c8cd789a4b"
+   },
+   "da3_sha256": "0630bb425f0867f4611c6c97fc8d5341a17174c9e5aefc9794a731732e629b94"
+  },
+  "94_80_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 809.1683349609375,
+    "npy_sha256": "59d5a07aff34e17650b2f3fdddc241040bf920feff279f35b56e6a3fd79f65ec"
+   },
+   "da3_sha256": "d1bb77bc302ec6a73983ec2edee957f14d87a0a1cce3ed3074d3339f0d083cd6"
+  },
+  "94_156_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 876.658447265625,
+    "npy_sha256": "04d8f4192af4cb62713c3827e3579ff5beec9581a5dc939246b64d81a28f1603"
+   },
+   "da3_sha256": "fcd9ec4a3f7b540e3f23802df3c65e6dee4122b716134539ce2802cd67fd5ff2"
+  },
+  "94_156_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1055.683349609375,
+    "npy_sha256": "377453dae17995291c291ce884a9afa0a1dc998b22cfd4f824e9dea472f37a3f"
+   },
+   "da3_sha256": "ae79cb2ae79f85bb795ef2ec743214cc4050013197780245cc11d0835c82621e"
+  },
+  "94_163_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 850.2030029296875,
+    "npy_sha256": "3b91102f5e2ea35869079e977159093721e8563591ccbcd12ee02796ff6529b8"
+   },
+   "da3_sha256": "3741397cdbd9cc7b2af297f13fc2c421cfab1056951315aec0d622d6f550396c"
+  },
+  "94_163_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 899.8602905273438,
+    "npy_sha256": "33e0e15d75894047c7c5165c0c1f73cdb27c1c5024dcc079a659fe48d927aa41"
+   },
+   "da3_sha256": "8792949856885a50501590d7629b376dc646a2ddf0b5930df5dfc452857d1857"
+  },
+  "95_55_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1060.6341552734375,
+    "npy_sha256": "7482409210e5d3a6a9e5e24e7472771a2c5af9171e78984ebfd3c9a727c251f4"
+   },
+   "da3_sha256": "58c47773d24d100731a3a8fe056f2831c538a9f33af29ed9f5a3558da95e8d36"
+  },
+  "95_55_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1236.433349609375,
+    "npy_sha256": "b43a1d21c9249e28b2a1674fc27202b1caf4600f8b5ebee164386116731844e0"
+   },
+   "da3_sha256": "1920472d358c3d6d2e8ac7325eaf18d6924f9e84e49bda33e0161dc149402058"
+  },
+  "95_175_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 996.290283203125,
+    "npy_sha256": "6a5d356ea45a0e411823a810a479f18cf5a8f2451578bf3cfaeb1555738f8531"
+   },
+   "da3_sha256": "0fcda62ef63c61d486763d20853124e976f2e0e16ec738f71e9eb4071aea082c"
+  },
+  "95_175_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1111.3304443359375,
+    "npy_sha256": "fa01de6e024b8180edbd1116730c4010edc25afea5b98d8cf651599ae2c7b3c9"
+   },
+   "da3_sha256": "ceef64894fbc8123fba7e181986218d5105c44bd47c8f0b070f6ab76dedc10ba"
+  },
+  "95_148_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1071.978515625,
+    "npy_sha256": "53e7df14168a142614797a6bb2d8a0e061c80c6877a641e621cbdeaa807f2483"
+   },
+   "da3_sha256": "9019e2ebc1f7b7e136e3d5c482269c4739d165f97a89708519a9955338ae02af"
+  },
+  "95_148_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1210.774658203125,
+    "npy_sha256": "6c9d5f3006a46700fd0453b13288717bbf2eaa6a8466ced4aa54b82bd969d970"
+   },
+   "da3_sha256": "dc77854426f7263c93078b01ca0a9a612eb53567fbf20d3950b82bbc4f80020a"
+  },
+  "95_131_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 938.701416015625,
+    "npy_sha256": "e9d88c1e72ed6467c47d8c187bdfa9252bcdd1856517d2ba03dec71c12dc87e4"
+   },
+   "da3_sha256": "53da61852263cec8a9bd996db06058f0b073ac2afa378b86318eafb914a20df1"
+  },
+  "95_131_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1034.9959716796875,
+    "npy_sha256": "fb42527766441aad4384b39c5171d2c77a9465c47d0ac2bd37346692bfef586a"
+   },
+   "da3_sha256": "20bd26c3d9744f797addfec70b03b50fac28d11893a74a75c6e4103d6f5e0dd2"
+  },
+  "95_159_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1032.224853515625,
+    "npy_sha256": "dff0591214ddf900a42f73ae88b3d7a6474ef7e777fe887cd54a0c2ebd866b82"
+   },
+   "da3_sha256": "84a38b8b8fa817594cc65604e026df71171cbe24c8e8fa814873de833026f73c"
+  },
+  "95_159_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1013.0687255859375,
+    "npy_sha256": "6ff1961910e2027706d694c8012cc97ce4ca568950fdec4da4dec4ce82254c2f"
+   },
+   "da3_sha256": "06b313cfca062acd588bc51f40153907c8a57d0874737111669040c0f68d2bd6"
+  },
+  "95_69_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1040.3660888671875,
+    "npy_sha256": "0bbd1ac0b4b260a7b5789ee3c5b3be24f1f4706666fd00373edb701b44f58821"
+   },
+   "da3_sha256": "798d7dc1ba66ecd9988e11cb3df23e6268045fd9d934ca0d6868474089df11fb"
+  },
+  "95_69_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1009.7693481445312,
+    "npy_sha256": "06dc563d451c839dd0b0021e89e0f2612ca41feb38c23dea1c89bf44b5baa63b"
+   },
+   "da3_sha256": "d7912e19345a1871280ac5804a3e441c5c7776eb5bc0982fc526926f7bb5b925"
+  },
+  "96_15_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1017.971923828125,
+    "npy_sha256": "ae38139237d50da651a1c2eaf2906947ae57f543296d78c0743f8f608f6fff13"
+   },
+   "da3_sha256": "aaf0a0a191b9a4a9f1b3264edf31e665d933a0e72b605c390ee1e571722367c1"
+  },
+  "96_15_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1152.182373046875,
+    "npy_sha256": "4db3ac65dfa9ab6d743bc31f5d86c03637b171373298aa0a70f08e1836588f6f"
+   },
+   "da3_sha256": "5e5d41548138f25a68593f2082be74d366778cbd74570af826df6ccc044a4da4"
+  },
+  "96_206_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1058.6925048828125,
+    "npy_sha256": "c820b2d81370c36637e49e2d974a85ebc9690ce994444deb0cb631047852fcfc"
+   },
+   "da3_sha256": "876fd0bf61e9f4e7baa4cbd6ef64effdf499f20c5d5d4c237503a75b32a7136a"
+  },
+  "96_206_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 917.5570678710938,
+    "npy_sha256": "6f20d590c304e7a77431d1972d7d411d7d2020979cef47adbcfb8fb42eb1afe6"
+   },
+   "da3_sha256": "55477e227c060f5bf9e9d9f8f586556630e4a0f83906d78a3f7303a99847d8c4"
+  },
+  "96_235_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1050.984619140625,
+    "npy_sha256": "2a3be62199b4a71c6ae7798d51b884e00218d4fd7702e44feee83f855e7c427e"
+   },
+   "da3_sha256": "4d7722e7b965f11a893f0cf840db82d920cba4784c436f0f921752037e2ba9fb"
+  },
+  "96_235_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 976.4089965820312,
+    "npy_sha256": "710649e954e3e2c05a3791e7a806f584bdaf00ed1496f1004c8135ab61412eb8"
+   },
+   "da3_sha256": "5e8a5c384387cb31b108ad5a9042297c94dfc3565449d1f7d237fb2fcc972049"
+  },
+  "96_140_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1132.1649169921875,
+    "npy_sha256": "d1444d74bfa3b9ab1610dea1715c50674175678107c0c93700b1e14956ace882"
+   },
+   "da3_sha256": "888b36dc7923e4457916102401bf27aee5aa3f482da9a8906c6af1750db4080a"
+  },
+  "96_140_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1049.2852783203125,
+    "npy_sha256": "09c83443b906af31fd2f1157cb65a71581854286e76608f4b5fc3374fecef809"
+   },
+   "da3_sha256": "3597842302247a17892fa0118025131b3028306b31d95c5b2f577b2fcdb3193b"
+  },
+  "96_234_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1008.31396484375,
+    "npy_sha256": "292538b0420aec576807686bd59530e427aee9d6c2f61a2b3744dcdecfda5b9c"
+   },
+   "da3_sha256": "0ebdd1231fad8fde3f1819743a6d8e790066dc6f80f8bd5878e683270fdbd337"
+  },
+  "96_234_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 885.7822265625,
+    "npy_sha256": "ca5601ab9125696e9167182b8e4b93f2cecccd0e9ecd6740be85d3bbf3cb66de"
+   },
+   "da3_sha256": "48a2ad01135b7f65ed3b3eab90399507a376ab1f894114ee0b53f6d601a787d1"
+  },
+  "96_3_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 966.4574584960938,
+    "npy_sha256": "e38dc30cc2b3cab4d418f52121c828f544a3b58f09eb9458f2932ee9fec67ed6"
+   },
+   "da3_sha256": "66f070adb5c3688636cd4d9edad936a2fbb6e080b7ef00ebab82887fcea5ffe4"
+  },
+  "96_3_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 982.840576171875,
+    "npy_sha256": "51f70560e9a4f22453e0716ae7f0997480edbc4dee38372a3abb54f4cf45bfec"
+   },
+   "da3_sha256": "6782eeba94aa6cd1abc49b8b61f7eb5512ebe9c2113a2bae30564cb3b67dabd9"
+  },
+  "97_23_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 938.5088500976562,
+    "npy_sha256": "7a2becf7a0af6788baec9d7124ea1d301e14b4ed7e9fd592faf372e07361074f"
+   },
+   "da3_sha256": "5e9ebf102520a848a0047ea1fdb15072194933078e0c6fa1a920a11120322999"
+  },
+  "97_23_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1060.268310546875,
+    "npy_sha256": "6beb81de719f9871177ee4254da7abdc37ff672fc749df916e00f6d5b18299dd"
+   },
+   "da3_sha256": "7626bcb86fb58a7d0e00e45e317ff2f3f26cf9db5670b7280af95212ac6b30c0"
+  },
+  "97_184_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 861.5576782226562,
+    "npy_sha256": "4ce1e07ceda77958cb5f136358054247335bd02ef945e8ce4affe13c4d80b643"
+   },
+   "da3_sha256": "e59be5e0d24d833244104bd2fff0613c62eef4a9ce9d43c38245cb588f8dad7e"
+  },
+  "97_184_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1081.802978515625,
+    "npy_sha256": "118c3d702033eeb42adaf72fc008cc8564f9d9c4d49dacb47ca3eb01b57b8e22"
+   },
+   "da3_sha256": "c77eda90c0757d70376785852eda3c78a4141233f8b0d5231885ece3183aee7e"
+  },
+  "97_215_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1000.0657958984375,
+    "npy_sha256": "f87f2fefcadc68c3b174cdad60be47e163ec036a0e4b438c321474c908451525"
+   },
+   "da3_sha256": "0f17a71fca77e17dbf51956476ba9914fa0b7760e79b5e8da288ff9833e26906"
+  },
+  "97_215_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1111.09228515625,
+    "npy_sha256": "726490124d8f119cb00eca72357e006e9ae63054c0534469ddbdf3061a57e67d"
+   },
+   "da3_sha256": "644f97cdaea374d00c89236b4bb016fdcf5171b85f469fd9abe8e4ad368e1321"
+  },
+  "97_102_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1103.91552734375,
+    "npy_sha256": "2f6ddfbeeb77793ee2077aa44f626fbaa606f0de71cd6eaeddd087a7211eba89"
+   },
+   "da3_sha256": "c4da0cb758cbe68fac6d82ec69bff9ffd3afe088ff563fcea3a9e8d0d80792a2"
+  },
+  "97_102_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 996.8316650390625,
+    "npy_sha256": "be5e39d636aaf601dedf62adbefc8739534a3023c6325cfa403b21092b1290e4"
+   },
+   "da3_sha256": "86ea7ba32cae3ac2d8526a17aaa4cb7f6c4ff5216ec48a24793f89f3d661671b"
+  },
+  "97_181_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 915.345947265625,
+    "npy_sha256": "6805e76f5a118529ee451884a02a26294722b4601356c8dcb14ac18c498f662d"
+   },
+   "da3_sha256": "5e846c03a6171370e46bf812eb56c4b0acb6236cf0ece87cf40591267007b1ce"
+  },
+  "97_181_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 800.791748046875,
+    "npy_sha256": "9201a1ee96a08ac74d8e0f05257bd487839cda674c4fe071b38228241920e2d0"
+   },
+   "da3_sha256": "72a81b49236685a2bb544662597d9aa69f8049bf6481ad5186b255dd1d286dea"
+  },
+  "97_211_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 943.7291870117188,
+    "npy_sha256": "5076d77abb699b8a28f997447b9d4b08483b627eae13fa9128fa783b5ba651be"
+   },
+   "da3_sha256": "4428ae3b97deb83a06593b2d0f8c6c1241beba0f96ebecb93c757bdfb0b0631e"
+  },
+  "97_211_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 741.780029296875,
+    "npy_sha256": "941b2321e7a34e40c17befd25061fdc428a35e6e14d4ef267c0810871c60dc49"
+   },
+   "da3_sha256": "90f262d82ce4ae68787160d084029405e3d7ff3e128cb68bbb672d5827957a8a"
+  },
+  "98_201_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1112.980224609375,
+    "npy_sha256": "7d99c35ade646ec998b80e855dff79cb43b8880baa39f9e406fc56ce0bd5ae16"
+   },
+   "da3_sha256": "97bf5d6ae734b9a6f6871f11a12c6c44eb60e6d70c57fe611155787cb0518010"
+  },
+  "98_201_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1101.079345703125,
+    "npy_sha256": "22f2576b0100d80a31faf7210354c8a53f312cda7aafae3fd514dcf992f1bad2"
+   },
+   "da3_sha256": "039417ec586870aad7a2a3e2cad7cd0c4ffd7ef6110bfb189c38506493db2783"
+  },
+  "98_172_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1102.5865478515625,
+    "npy_sha256": "c0f10f41382f31093f76d2526fe9d13437c427ab1fb6689de21cf09788531230"
+   },
+   "da3_sha256": "dd4b57377cbbb568302b8d05b6ac86b197a035b7ba983e62d12008565699cf5a"
+  },
+  "98_172_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1033.449462890625,
+    "npy_sha256": "b6826958c43e8dd34ccf3185d673ec8da4da2a0b9a5e824ba486a55e8d7c2843"
+   },
+   "da3_sha256": "4560bf51be8d91e4ff2052c7855cf4c7842fcd40d7934b396c9bc99ddc5d990c"
+  },
+  "98_161_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1159.14501953125,
+    "npy_sha256": "ab0c7f2c4a72dc252ad3025e2c830897e427a4bcea881c808d0c32a0846b3760"
+   },
+   "da3_sha256": "22398b029f93ca0b474a506e35f0079429cc6e9404bb48acaade961d79f31528"
+  },
+  "98_161_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1166.8094482421875,
+    "npy_sha256": "108e6978edfa4613310100f6ac5ad82294280c878d15b4dce5d8dbbbc807a403"
+   },
+   "da3_sha256": "a822057caee114d0e91f42e563de940f82cf90c06fa22e839d55f566c9830868"
+  },
+  "98_0_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 903.8631591796875,
+    "npy_sha256": "b1b7d691f3aadebddc3d47db50d5502aefdef6f8fe5eb576628747444bee6797"
+   },
+   "da3_sha256": "5cefb6ec0a3b39908f8f6cf3603e5402f3b90fbb1b462443e2564e608999b786"
+  },
+  "98_0_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1162.29541015625,
+    "npy_sha256": "e86b47078d26eae0e07c3e710ccb70d9c352aa2ce15fbaf9f09f7718f7475c6c"
+   },
+   "da3_sha256": "d923be3bec9d07bdbac5fc4896ae6248542b6b7e8fecbfe13daccfa9f9fad4da"
+  },
+  "98_157_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1049.7164306640625,
+    "npy_sha256": "addb06ebbe3245bf625326f153c513252343d2faa6c8405cbb2ece0e211493ad"
+   },
+   "da3_sha256": "7402918faf9e2d40f3d32c5289582d78897d5ac6fa43532584a7280c6d71f41a"
+  },
+  "98_157_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1059.0196533203125,
+    "npy_sha256": "399212bee703ce139f3044d90dbd20fa54a714412f4e7419b0abf7dbdee0ba99"
+   },
+   "da3_sha256": "91f5813b2256f23460fe1efb6658686ca746528fcebed8538054f7ab492deedc"
+  },
+  "98_127_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 981.0440673828125,
+    "npy_sha256": "683acd3c8f48c2db19ddee9d2ac9ba3b968b99ecf2b7c7156b8b24d82452f0ce"
+   },
+   "da3_sha256": "46b3dcefd39e1e769df4e52b28594aa7a6399acd3cc1348e2712a6d00d313255"
+  },
+  "98_127_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1036.464599609375,
+    "npy_sha256": "245867803f10158d26cff0d5befd7b2a90e449e5ba02a3a9ce8c9ae9fe4d7e1d"
+   },
+   "da3_sha256": "945e0d68591a3a8af483389c531a09e28f5249888a7a8cc09467f0d057e624cc"
+  },
+  "99_211_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1012.3603515625,
+    "npy_sha256": "35040087cbd1b589ca5904937a72a86fd4b6c94e7cd2c69f09d6186ab8221482"
+   },
+   "da3_sha256": "3a088836beb75c9ac313e82cf43368041943819abfb463fb57c1e53adc211417"
+  },
+  "99_211_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1079.01318359375,
+    "npy_sha256": "4f3dbf18340689038f2cd62717f63bdaa4eadff1b547ecd3b6a220a1b82a3d48"
+   },
+   "da3_sha256": "ad54a19b8abea92eb1a8bd8cfc8f55742b2545f39b6568b19ec35561b99ef8e9"
+  },
+  "99_222_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1208.5870361328125,
+    "npy_sha256": "d0a83e472ba9f63f71c0e34036594543bda041d32ffb4b767d22b897c3dfd78d"
+   },
+   "da3_sha256": "fb87234b0a200b95074631f7c7d5a42f0079725d4bceaae384f2ff7dd080f10e"
+  },
+  "99_222_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1089.5599365234375,
+    "npy_sha256": "70738daf2177a76d33781294ce73e1a847f185c9e02ede9af632697f9231dd39"
+   },
+   "da3_sha256": "2ca3e9ad45d8ddc4c6aefa10a57f47fe53f51abe3a369f6f0435883b0caa2d3c"
+  },
+  "99_85_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 953.681396484375,
+    "npy_sha256": "b4ca2c7b0b9052614ae1385f4fd8eeb5d97d4c48d11827bb515f2b79f80ba992"
+   },
+   "da3_sha256": "bdc0d0d11ed7433e259ae708d91324f191d206e6b98375960c534cea552a0ae8"
+  },
+  "99_85_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1143.3887939453125,
+    "npy_sha256": "8997c7082e66318f5befaf78c3fd69376b5404de04be630a1beb79551cd26f1e"
+   },
+   "da3_sha256": "e6d36bc496d049787f6dfe8b02f8370f7746d35a52d9f4d125134268c4637b1b"
+  },
+  "99_62_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 913.759765625,
+    "npy_sha256": "0c6f1f4b1fb119bf01d5e0ac8593ac9e2ec1ed6fb9aea3fecaf4b3243d1d9fd3"
+   },
+   "da3_sha256": "892f49d896c76204b6b7b16a7c0e274cbb0381152e97645dd06d1fe147d9b32f"
+  },
+  "99_62_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1286.334228515625,
+    "npy_sha256": "623f18e9b09b2dbf5eeae3d20c631436fbccd8f526289ef66685b1d94273bc4c"
+   },
+   "da3_sha256": "d13d99dcd3137c49e737e8cd3bccdf63bdb27c5ef229979f0fec4135348cc18a"
+  },
+  "99_186_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1010.346923828125,
+    "npy_sha256": "b49cc9efb22e2de3654695f931f570671c722981f2ae7acd49be0b38b1b94daa"
+   },
+   "da3_sha256": "3403571ef2c4091aa33cfc817f2b1661a0619b0c1566261a7b39d8142c2aa7b1"
+  },
+  "99_186_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 1046.303466796875,
+    "npy_sha256": "bccb6eb71f1d72bac56b95e854fe2c784d033259d1456035ab70db099e971381"
+   },
+   "da3_sha256": "172a48173535e0815df9999e6d2ac91875642bba56169a316510936884fca77f"
+  },
+  "99_83_1": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 882.0506591796875,
+    "npy_sha256": "b4b412f824d68677d61053172d2674bc7560a1949c21e4fc225e8431cf605a5d"
+   },
+   "da3_sha256": "254de4cfb95b21df6ad8628c9a8a6248db1d7f0c6fe80b3fdda0f75181da9e31"
+  },
+  "99_83_2": {
+   "depthpro": {
+    "model": "apple/DepthPro-hf",
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "device": "cuda",
+    "focal_length_px": 868.1692504882812,
+    "npy_sha256": "38013bc7193e8eb4ce46728ac259895a61b00cf6454280736bc6c063843ffd35"
+   },
+   "da3_sha256": "42dc870137c4048bad6ff7820d64bd28e9ab947a7f4ee7af06f81f132402acb3"
+  }
+ }
+}

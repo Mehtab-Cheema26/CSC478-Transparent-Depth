@@ -50,3 +50,5 @@ code/43_verify_transcg_metric_results.py text eol=lf
 # These are preserved experiment receipts, not platform-normalized documents.
 results/transcg_metric_l515_v1/** -text whitespace=cr-at-eol
 results/transcg_metric_smoke_v1/** -text whitespace=cr-at-eol
+# Keep exact bytes: identity files record the SHA-256 of the result CSVs.
+results/depthpro/** -text
