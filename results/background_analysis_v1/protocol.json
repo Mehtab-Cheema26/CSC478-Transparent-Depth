@@ -1,0 +1,23 @@
+{
+  "name": "Exploratory background appearance analysis of the frozen TransCG development pilot",
+  "client_date": "2026-12-12",
+  "scope": "All 152 original TransCG camera frames across 13 development scenes; no extra scenes, no retuning, and no new neural inference.",
+  "annotation_order": "Freeze this protocol, obtain clean RGB and released reference masks, inspect RGB-only contact sheets, save and hash annotations, then join per-frame outcome metrics. Contact sheets contain no model outputs, predictions, scores or error ranks.",
+  "annotation_unit": "Individual camera frame, reviewed with all views of its scene. A scene may have different labels for views with different visible support; mixed or ambiguous views are not forced into a pure category.",
+  "background_definition": "Visible support/background immediately behind or around the reference transparent-object regions. Label appearance using clean RGB and a reference-region crop, not measured optical material properties.",
+  "categories": {
+    "plain": "Predominantly uniform support without prominent surface texture, repeating designs or graphics.",
+    "textured": "Predominantly irregular natural/material texture such as wood grain, stone veining or visible fabric texture, without dominant deliberate graphics or repeating patterns.",
+    "patterned": "Predominantly deliberate graphics, letters, stripes, checks or other repeating printed designs.",
+    "mixed_uncertain": "No dominant category, substantial view-dependent mixture, or insufficient visible evidence. Do not resolve ambiguity using outcome scores."
+  },
+  "secondary_annotation": "Opaque clutter near glass: present, absent, or uncertain. Exploratory only; not the primary stratification.",
+  "transparent_background_rule": "Do not infer optical transparency or reflectivity from an RGB image alone. Record confirmed only if independent scene/material evidence exists; otherwise unknown. Transparent foreground objects do not count as verified transparent backgrounds.",
+  "primary_reporting": "Report category counts and scene counts separately by camera, per-frame averaged glass MAE for A, B, C, C2, D, E0, E, seed-averaged AnchorD F/G, and available Depth Pro variants. Include coverage to qualify incomplete-support methods.",
+  "contrasts": "Exploratory paired D-C, C2-C, D-C2, AnchorD G-F, and DepthPro D minus DA3 D within each background category and camera. No multiplicity adjustment; no causal background claim.",
+  "uncertainty": "Whole-scene bootstrap, 10000 draws, seed 0, maintaining the frame-weighted estimand. Do not report an inferential interval for a stratum with fewer than three contributing scenes. Always show counts and per-scene summaries.",
+  "missing_outputs": "No invented predictions or skipped frames. Report missing/unavailable outputs. Raw sensor and patch-wise outputs with incomplete support require explicit coverage and cannot be treated as identical-support comparisons without evidence.",
+  "qualitative_selection": "After annotations are frozen, choose the numerically lowest scene and frame key per nonempty pure category with both cameras where possible, independent of outcome values. Show clean RGB and mask/score comparisons; full depth-map panels require saved arrays and are not reconstructed from scalar errors.",
+  "source_limits": "Development frames were used in prompt selection; scene composition, object size, clutter and background can be confounded. No confirmed transparent-background evaluation is claimed without verified material labels.",
+  "publication": "Private local preparation only. Publishing or pushing requires user authorization."
+}

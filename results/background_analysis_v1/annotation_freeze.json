@@ -1,0 +1,24 @@
+{
+  "frames": 152,
+  "scenes": 13,
+  "annotation_sha256": "d18755423957cd1cba67efccc82455de8cfd0b41a3bc1346eb6def8b1484e74b",
+  "protocol_sha256": "233b40edb53f170da8f9181754af84778737b0da44a94f3345f3765ca085a3a4",
+  "reviewed_scene_sheets": [
+    41,
+    42,
+    45,
+    47,
+    48,
+    49,
+    91,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "scope": "Single-pass visual coding from RGB-only scene sheets, with no per-frame outcomes displayed. Scene-wide labels were consistent across reviewed views. Existing aggregate findings and four control examples were already known; this is exploratory post-hoc coding, not a prospectively blinded experiment.",
+  "limitations": "No independent second-rater check. No verified optical material labels for backgrounds; all transparent-background values remain unknown. No plain-background cases were identified. Clutter is perfectly associated with the textured support group in this pilot.",
+  "frozen_before_outcome_join": true
+}

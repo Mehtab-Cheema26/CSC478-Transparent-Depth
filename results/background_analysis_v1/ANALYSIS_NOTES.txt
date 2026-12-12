@@ -1,0 +1,47 @@
+EXPLORATORY BACKGROUND ANALYSIS
+
+Scope: all 152 original TransCG development camera frames, 13 scenes.
+No neural inference, retuning, new scenes, or GPU run. Corrected L515 data.
+
+Single-pass visual coding reviewed all views in clean RGB scene contact sheets.
+The labels describe visible support appearance: 44 patterned frames / 4 scenes,
+84 textured frames / 7 scenes, 24 mixed frames / 2 scenes. Counts are balanced
+between D435 and L515. Textured support coincides with opaque clutter.
+No plain cases and no independently verified transparent-background labels
+are present. Reflections or transparent foreground objects are insufficient
+to establish a transparent background material. There is no second-rater check.
+
+Labels/protocol were hashed before joining outcomes. Aggregate findings and
+some fixed control examples were already known: this is post-hoc exploratory
+analysis, not a prospective blinded or independently held-out experiment.
+
+methods_long.csv contains 14 available baseline/prior variants per frame:
+A, B, C, C2, D, E0, E, five-seed averaged AnchorD F/G, Depth Pro raw/C/C2/D/E.
+The main paper table shows the original baselines plus Depth Pro D. HTML and
+CSV records retain every variant and its coverage. Incomplete-support methods
+must not be ranked as though all methods score the same pixels.
+
+Important observations:
+- L515 AnchorD G-F: patterned -0.664 cm [-0.859,-0.469]; textured/cluttered
+  +0.088 cm [-0.054,+0.224]. These exploratory subgroup findings do not replace
+  the primary full-pilot inconclusive result -0.197 [-0.426,+0.016] cm.
+- D435 mean G-F is positive in all three categories.
+- Global D-C is negative in every L515 group and positive in every D435 group.
+- Mixed has only two scenes, so no inferential bootstrap interval is shown.
+- Background, object arrangement and clutter are confounded; no causal
+  statement about background or transparent support is justified.
+
+Open BACKGROUND_REVIEW.html for the self-contained local visual review.
+Run python verify_background.py (numpy and pandas required) to reproduce
+the scalar/statistical checks without the original images, models or a GPU.
+methods_long.csv preserves normalized scalar records; this verifier does not
+repeat raw-image or prediction-map scoring. analyze.py retains the original
+workspace-specific source join and figure generation. acquisition.json records
+the pinned source archive revision, ZIP CRCs and image hashes; original local
+input images are excluded from the lightweight handoff archive.
+
+Source dataset assets: TransCG, Fang et al. 2022, https://graspnet.net/transcg,
+CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/ .
+
+Everything remains private local preparation. No commit, merge or push has
+been performed for this analysis. Final PDF layout awaits the rebuilt paper.

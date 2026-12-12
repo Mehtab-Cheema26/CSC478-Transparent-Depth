@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "frames": 152,
+  "scenes": 13,
+  "methods": 14,
+  "normalized_records": 2128,
+  "group_summary_rows": 252,
+  "paired_strata_contrasts": 50,
+  "published_parent_means_reproduced": 10,
+  "scope": "Preserved scalar data, frozen annotation identities, group means, coverage and paired scene-bootstrap statistics only; no independent raw-array pixel rescore or optical-material verification."
+}

@@ -1,0 +1,10 @@
+{
+  "rule": "One lowest-scene/lowest-view D435 image per visually coded background family. This extends the initial pure-category illustration rule to show all four observed families; fixed before outcome join.",
+  "keys": [
+    "41_10_1",
+    "45_77_1",
+    "91_84_1",
+    "96_3_1"
+  ],
+  "annotation_sha256": "d18755423957cd1cba67efccc82455de8cfd0b41a3bc1346eb6def8b1484e74b"
+}

@@ -1,0 +1,35 @@
+{
+  "frames": 152,
+  "methods": [
+    "A",
+    "B",
+    "C",
+    "C2",
+    "D",
+    "E0",
+    "E",
+    "F",
+    "G",
+    "DP_raw",
+    "DP_C",
+    "DP_C2",
+    "DP_D",
+    "DP_E"
+  ],
+  "records": 2128,
+  "annotation_sha256": "d18755423957cd1cba67efccc82455de8cfd0b41a3bc1346eb6def8b1484e74b",
+  "protocol_sha256": "233b40edb53f170da8f9181754af84778737b0da44a94f3345f3765ca085a3a4",
+  "sources": {
+    "CSC478-ClearGrasp\\results\\lab_predicted\\all_gdino_sam2_glass_dilate3.csv": "44a79c6acfd4bcca7d2c07f1bd86ea969dc5dbe1a2a7caff0eacae37d23b58e5",
+    "CSC478-ClearGrasp\\results\\transcg_metric_l515_v1\\deterministic.csv": "2d2a208780980244a35d3054f1cd645c5866926e3ecb093a6804f2e1b44fd88c",
+    "CSC478-ClearGrasp\\results\\anchord_pilot_v1\\rows.jsonl": "57525ade389d40042612ca97068a7a5f37df230061e991f2920739d656327f49",
+    "CSC478-ClearGrasp\\results\\transcg_metric_l515_v1\\rows.jsonl": "c30ef4b6830ea875740f3201358d99c9b0ba18bfff0b84f6713c96aaf1b3feb0",
+    "work\\depthpro-review\\results\\depthpro\\transcg.csv": "fd92030fc96210a930b55aeed663468f586bb8f58a74567ac23ce0482f1acaac",
+    "CSC478-ClearGrasp\\results\\predicted_masks\\gdino_sam2_glass_dilate3\\per_frame.csv": "a3870ff5efe56fe2f0fbc0164fdd2bb9e9b537fac7eddfa41aae19b3b26cdeed"
+  },
+  "primary_pairs_full_coverage": true,
+  "transparent_background_verified_frames": 0,
+  "neural_inference": "none",
+  "publication": "Private local only",
+  "coding_limitations": "No independent second-rater check. No verified optical material labels for backgrounds; all transparent-background values remain unknown. No plain-background cases were identified. Clutter is perfectly associated with the textured support group in this pilot."
+}

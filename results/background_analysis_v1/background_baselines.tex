@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Exploratory background-appearance groups on the 152 TransCG development frames. Glass MAE in cm; N is frames/scenes. DP-D uses Depth Pro with method D. A, B, E0 and E may have incomplete scoring coverage; these means are conditional on their available predictions and should not be ranked as identical-support accuracy. Textured scenes all contain nearby opaque clutter; appearance and scene composition are confounded.}
+\label{tab:background_baselines}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrrrrrr@{}}
+\toprule
+Camera & Background & N & A & B & C & C2 & D & E0 & E & F & G & DP-D \\
+\midrule
+D435 & Mixed & 12/2 & 0.71 & 12.57 & 0.93 & 1.46 & 1.86 & 1.09 & 2.17 & 2.59 & 5.47 & 2.17 \\
+D435 & Patterned & 22/4 & 0.95 & 14.61 & 1.15 & 1.63 & 2.20 & 1.21 & 1.98 & 2.02 & 4.35 & 2.78 \\
+D435 & Textured & 42/7 & 0.70 & 13.87 & 1.02 & 1.25 & 1.35 & 1.21 & 1.28 & 2.53 & 3.09 & 2.23 \\
+L515 & Mixed & 12/2 & 5.73 & 7.45 & 5.65 & 4.35 & 4.10 & 5.14 & 4.09 & 3.06 & 2.72 & 4.73 \\
+L515 & Patterned & 22/4 & 5.96 & 7.80 & 5.86 & 4.65 & 4.31 & 5.34 & 4.54 & 4.80 & 4.14 & 4.81 \\
+L515 & Textured & 42/7 & 4.71 & 6.31 & 4.65 & 3.45 & 3.48 & 4.04 & 3.58 & 3.23 & 3.32 & 3.74 \\
+\bottomrule
+\end{tabular}
+\end{table*}
