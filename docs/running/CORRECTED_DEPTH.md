@@ -28,7 +28,7 @@ Live output namespace: `results/transcg_metric_pilot_v1/l515_pilot_v1`. Publishe
 
 The original complete run is under `~/CSC478-Metric-Pilot/results/transcg_metric_pilot_v1/l515_pilot_v1`, using the existing `~/CSC478-Depth-Checks/venv-depth-checks`, frozen data under `~/CSC478-Expansion/data_expansion_52/transcg`, and verified priors under `~/CSC478-Depth-Checks/cache/da3_standalone_fresh_v1`.
 
-Keep that original lab checkout and its recorded source files intact for resume. Do not pull publication edits into an identified running or completed experiment directory. The original private-transfer manifest and all ten original transfer files are preserved under [source_bundle](../../results/transcg_metric_l515_v1/source_bundle/transfer_manifest.json), including the original wrapper and preparation guide. Their historical pending-publication statements describe the time they were collected.
+Keep that original lab checkout and its recorded source files intact for resume. Do not pull publication edits into an identified running or completed experiment directory. The [source manifest](../../results/transcg_metric_l515_v1/source_bundle/transfer_manifest.json) preserves the original pre-run file hashes. Canonical inference and analysis sources remain in `code/`; obsolete transfer-package copies are excluded from the current tree. Keep the original lab checkout intact when resuming its identified run.
 
 On that original checkout, the same `bash code/run_metric_pilot.sh` command resumes verified completed units. Do not start a duplicate run merely to read the results.
 

@@ -1,6 +1,6 @@
 # Corrected L515 pilot
 
-Published December 7, 2026 after review. This supplement supersedes the historical TransCG L515 physical-unit comparisons. The full report draft still needs editorial integration of these corrected findings.
+Published December 7, 2026 after review. These results supersede the historical TransCG L515 physical-unit comparisons. The final report is maintained and submitted separately.
 
 The main correction is that released L515 sensor and reference PNGs are decoded by 4000 into metres. The historical L515 centimetre-labelled findings cannot be used as the corrected results. The models, solver, 76-frame selection, masks and DA3 priors were held fixed.
 
@@ -84,17 +84,7 @@ To rescore the actual full arrays, use `code/42_analyze_transcg_metric_pilot.py 
 ## Evidence layout and retention
 
 - This directory contains the 11 original lab metadata/analysis files, the independent local review receipt, and the comparison figure.
-- [Source bundle](source_bundle/transfer_manifest.json) records the original private-transfer file hashes; `source_bundle/files/` preserves all ten exact pre-run files. It documents the original wrapper and preparation guide without rewriting experiment history.
+- [Source manifest](source_bundle/transfer_manifest.json) retains the original pre-run file hashes used by verification. The canonical inference and analysis sources remain in `code/`; redundant transfer-package copies and the old preparation guide are excluded from the current tree.
 - [Corrected smoke metadata](../transcg_metric_smoke_v1/report.json) preserves the passing 72-call control report and metadata for the reference, reversed and resumed passes. Its full arrays are not included.
 - Full corrected pilot arrays remain under `/student/cheem133/CSC478-Metric-Pilot/results/transcg_metric_pilot_v1/l515_pilot_v1` on the lab account. They are required for a new pixel-level review; retain them until submission and backup decisions are complete.
-- The original metadata handoff SHA-256 is recorded above. The original lab archive did not include the full arrays.
-
-## Suggested teammate update
-
-The corrected L515 pilot is complete and reviewed: 76 original frames, five seeds, four conditions, 1,520 calls. Sensor and reference PNGs now use the released divisor of 4,000, with the same masks, DA3 priors, AnchorD source and solver settings.
-
-The primary AnchorD radius-3 G minus F comparison is -0.197 cm, 95% scene-bootstrap interval [-0.426, +0.016]. Mean errors are F 3.660 cm and G 3.462 cm. This is inconclusive, so the previous L515 gain claim must be replaced. Reference-mask G minus F is also inconclusive. Radius-0 G is a secondary result; it does not clearly beat radius 3 in the direct comparison, so mask settings stay fixed.
-
-Global grounding improves from C 5.155 to D 3.817 cm with the radius-3 masks: -1.338 cm [-1.903, -0.827]. Output replacement alone reaches C2 3.939 cm; the additional fit-exclusion change is inconclusive. Lab pixel checks and all 100 empty-mask controls passed; the metadata/statistical review reproduces locally. Full maps remain on the lab. D435, ClearGrasp and depth on the 39 additional scenes were not rerun here.
-
-Please use this supplement for the corrected L515 report findings. The full report draft and Word/PDF exports still need editorial integration; the Depth Pro comparison and remaining submission checks should be coordinated separately.
+- The original metadata archive SHA-256 is recorded above. That archive did not include the full arrays.

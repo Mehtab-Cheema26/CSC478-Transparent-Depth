@@ -91,7 +91,7 @@ python code/21_analyze_anchord_pilot.py \
 
 The existing provenance record must accompany the copy. The script rejects nonfinite metrics and omits D files that do not match their verified file hashes and run inputs. The legacy oracle schema exception is disclosed in [the protocol](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/anchord_pilot_v1/PROTOCOL.md): it compares reproduced MAE, scored-pixel count, coverage and reference-mask area because that old file has no mask columns.
 
-The [historical pilot supplement](results/pilot_supplement/README.md) retains its original descriptive outputs. Its old plot generator is retired; L515 physical-depth claims must use the corrected records linked above.
+Obsolete supplementary plots and preliminary review outputs are excluded from the current tree. L515 physical-depth claims must use the corrected records linked above; original experiment ledgers and required control evidence remain preserved.
 
 ## Reuse the lab assets
 
@@ -148,7 +148,8 @@ portable installer. Inspect its paths before using it. `setup_lab.sh` and
 `requirements-lab.txt` describe a fresh pinned environment; repeat the GPU
 control checks before treating any new installation as a compatible rerun.
 
-Recorded protocols, source bundles and generated reports remain unchanged.
+Recorded protocols, required source snapshots, source manifests and retained
+generated reports remain unchanged.
 Their old filenames and dated status statements describe their collection
 context. Guides link to protocol commit permalinks where necessary so those
 original references can be read in the same repository tree.

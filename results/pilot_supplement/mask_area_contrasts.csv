@@ -1,7 +1,0 @@
-camera,area_group,frames,scenes,mean_difference_cm,ci_low,ci_high,interpretation
-D435,small,20,5,0.8021705734887961,0.12119295619225999,1.491260029662536,"Post-hoc descriptive subgroup; pointwise intervals, no multiplicity correction"
-D435,medium,19,6,1.0774492061153464,0.29484498046515534,1.9244567982281817,"Post-hoc descriptive subgroup; pointwise intervals, no multiplicity correction"
-D435,large,37,9,1.9660922214637937,0.622027013402349,3.173843327025751,"Post-hoc descriptive subgroup; pointwise intervals, no multiplicity correction"
-L515,small,31,8,-1.0192506355812117,-1.5955885754214747,-0.3787345185058307,"Post-hoc descriptive subgroup; pointwise intervals, no multiplicity correction"
-L515,medium,31,10,-2.539895860300561,-3.8897326689090317,-1.1505354430504506,"Post-hoc descriptive subgroup; pointwise intervals, no multiplicity correction"
-L515,large,14,4,-0.5099963244364488,-2.8754635535101345,0.9031453626467946,"Post-hoc descriptive subgroup; pointwise intervals, no multiplicity correction"
