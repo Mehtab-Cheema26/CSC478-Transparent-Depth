@@ -40,7 +40,7 @@ Clone the `transcg-metric-pilot` branch into a separate checkout, point it at th
 bash code/run_metric_pilot.sh NEW_RUN_NAME /path/to/full/passing/smoke
 ```
 
-The public wrapper skips the private-transfer package check when its optional manifest is absent. Recorded inference and analysis modules are unchanged from the run. The wrapper checks for existing GPU compute jobs and estimated storage headroom, then starts the fixed pilot and its checks. It uses a lock and stable run name for resume, refuses changed identities, saves failures and cannot fall back to CPU inference. It deletes no data and downloads no models.
+The public wrapper runs directly from the Git checkout; the obsolete private-transfer gate is not part of the current launcher. Recorded inference and analysis modules are unchanged from the run. The wrapper checks for existing GPU compute jobs and estimated storage headroom, then starts the fixed pilot and its checks. It uses a lock and stable run name for resume, refuses changed identities, saves failures and cannot fall back to CPU inference. It deletes no data and downloads no models.
 
 At first launch, allow at least 8 GB estimated account headroom under the announced 30 GB quota. This is an estimate, not a direct quota query. The completed solver calls summed to about 8 hours 20 minutes, excluding output writing, validation and analysis. Runtime varies.
 

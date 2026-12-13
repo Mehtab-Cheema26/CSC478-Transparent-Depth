@@ -3,9 +3,6 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-if [[ -f PRIVATE_PILOT_PACKAGE.json ]]; then
-  python3 code/check_metric_pilot_package.py
-fi
 source "$HOME/CSC478-Depth-Checks/venv-depth-checks/bin/activate"
 NAME="${1:-l515_pilot_v1}"
 SMOKE="${2:-$HOME/CSC478-Metric-Smoke/results/transcg_metric_v1/smoke_20261207T030752Z_210531}"

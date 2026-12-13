@@ -55,7 +55,7 @@ python -m unittest discover -s code -p test_cleargrasp_analysis.py -v
 python -m unittest discover -s code -p test_transcg_metric.py -v
 ```
 
-The first four unittest suites contain 41 tests. The three scripts exercise additional numerical/control assertions; the newer mask/prior suites check the supplementary code. The shell tests use Bash (Git Bash on Windows). Do not use unrestricted discovery to run `test_anchord_one.py`: that older integration smoke needs the actual dataset, AnchorD and model cache.
+The first four unittest suites contain 41 tests. The three scripts exercise additional numerical/control assertions; the newer mask/prior suites check the supplementary code. The shell tests use Bash (Git Bash on Windows). The obsolete uncontrolled single-frame integration demo has been removed; the retained offline tests use synthetic inputs or saved records.
 
 `35_verify_supplement.py` needs only NumPy and Pillow. It checks all 286 mask PNGs, their input/model/source identities, score arithmetic and split summaries; the 152 prior receipts and historical hash matches; and all timing rows and summary arithmetic. `23_verify_project.py` includes this supplement in the combined check. These verify saved records, not fresh inference or independent pixel rescoring. They read original results without changing them; `--out NEW_JSON_PATH` can save a new receipt.
 
@@ -91,7 +91,7 @@ python code/21_analyze_anchord_pilot.py \
 
 The existing provenance record must accompany the copy. The script rejects nonfinite metrics and omits D files that do not match their verified file hashes and run inputs. The legacy oracle schema exception is disclosed in [the protocol](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/anchord_pilot_v1/PROTOCOL.md): it compares reproduced MAE, scored-pixel count, coverage and reference-mask area because that old file has no mask columns.
 
-`code/24_summarize_pilot.py` generates supplementary all-metric, runtime, mask-area and quality plots from the completed records only. These are descriptive summaries; they do not change the frozen primary endpoints or launch inference. Use a new output directory when regenerating them.
+The [historical pilot supplement](results/pilot_supplement/README.md) retains its original descriptive outputs. Its old plot generator is retired; L515 physical-depth claims must use the corrected records linked above.
 
 ## Reuse the lab assets
 
@@ -105,7 +105,7 @@ The controlled depth runner requires:
 - AnchorD commit `040d835d9b2e78e6778cb71d90ec3d296033874c`, with the passed environment and solver settings.
 - `XLA_FLAGS="--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0"`, JAX x64, and one active writer per output directory.
 
-The older `02b_run_da3.py` uses filenames without `_s1.0`; do not silently relabel or substitute those caches for a run's fingerprinted priors. The current F/G runner never generates missing cache files. A new cache or software environment requires a new identity and control checks.
+Historical caches without the `_s1.0` naming convention must not be silently relabelled or substituted for a run's fingerprinted priors. The original cache-generation shortcut has been retired. The current F/G runner never generates missing cache files. A new cache or software environment requires a new identity and control checks.
 
 ## Corrected qualitative examples
 
@@ -120,9 +120,20 @@ The [corrected depth guide](docs/running/CORRECTED_DEPTH.md) covers the smoke ga
 
 Prefer reusing the verified environment. `setup_lab.sh` is for a **new** Python 3.12 Linux/CUDA environment and refuses an existing destination. Its pinned direct requirements are a starting point for reproduction; rerun the full control checks on any newly installed environment before collecting results. Do not install a complete unrelated notebook environment from the recorded `pip freeze` merely to read CSVs.
 
-## Historical commands
+## Historical sources and current execution
 
-`05_run_all_da3.py`, `06_frame_walkthrough.py`, `run_lab.sh` and `run_mask_study.sh` predate seed controls. They are retained to explain earlier Aâ€“E results and historical figures. Do not use their F/G values as a new controlled benchmark or overwrite the original published figures with a different random draw.
+Obsolete transfer packers, uncontrolled batch/demo runners, early model
+experiments and superseded plotting scripts are excluded from the current
+code tree. Their historical outputs are preserved as evidence, not current
+physical-depth or controlled AnchorD claims. Use the corrected runners and
+analysis entry points described in this guide.
+
+Some original sources remain necessary for recorded hash checks or are imported
+by current methods. In particular, `19_anchord_controlled.py` supplies helpers
+and the retained D435 experiment; `31_time_pipeline.py` and `32_check_da3_prior.py`
+support verification of archived diagnostic records. Their old L515 decoding
+must not be used as a new metric benchmark. Use `41_run_transcg_metric_pilot.py`
+for corrected L515 inference and `44_time_metric_pipeline.py` for current timing.
 
 ## Setup and data entry points
 
