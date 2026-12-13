@@ -23,7 +23,26 @@ def verify(folder):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     with tempfile.TemporaryDirectory(prefix='corrected-timing-review-') as temporary:
-        scratch = Path(temporary)
+        scratch = Path(temporary) / 'run'
+        source_root = Path(temporary) / 'source'
+        identity = json.loads((folder / 'global/identity.json').read_text())
+        for name, expected in identity['code_sha256'].items():
+            if Path(name).name != name:
+                raise ValueError('Invalid recorded source name')
+            source = ROOT / 'code' / name
+            canonical = lambda p: hashlib.sha256(p.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+            if not source.is_file() or canonical(source) != expected:
+                source = folder / 'source_snapshot' / name
+            if not source.is_file() or canonical(source) != expected:
+                raise ValueError(f'Recorded source version is unavailable: {name}')
+            dest = source_root / 'code' / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, dest)
+        for name in ('controls/pilot_masks/smoke_frames.json', 'controls/metric_timing_v1/PROTOCOL.md'):
+            dest = source_root / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, dest)
+        module.ROOT = source_root
         for relative in original['files']:
             dest = scratch / relative
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -31,7 +50,7 @@ def verify(folder):
         checked = module.verify(scratch)
     if checked['measured_rows'] != 24 or checked['warmups'] != 2:
         raise ValueError('Unexpected timing sample')
-    print('PASS: original receipts preserved; 24 measured calls and two warmups verified without inference')
+    print('PASS: original receipts and recorded source versions preserved; 24 measured calls and two warmups verified without inference')
 
 
 if __name__ == '__main__':

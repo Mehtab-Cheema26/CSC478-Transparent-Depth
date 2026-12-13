@@ -239,7 +239,7 @@ class DriverTests(unittest.TestCase):
         sources = [dict(frame=frame, rgb=rgb, reference=reference, saved=saved,
                         rgb_sha256="fixture", reference_sha256="fixture")]
         verification = unittest.mock.Mock()
-        modules = lambda name: SimpleNamespace(verify=verification) if name == "18_verify_mask_handoff" else predictor
+        modules = lambda name: SimpleNamespace(verify=verification) if name == "18_verify_masks" else predictor
         detector = lambda **kwargs: SimpleNamespace(logits=Tensor(np.full((1, 1, 4), -2)))
         models = (DetectorProcessor([]), detector, SamProcessor(), Sam(False))
         with patch.object(diagnostic, "ROOT", root), patch.object(diagnostic, "choose_cases", return_value=[frame]), \

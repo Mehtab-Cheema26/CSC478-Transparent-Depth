@@ -129,7 +129,7 @@ def main():
     parser.add_argument("--check-data", action="store_true", help="CPU-only preservation/input check; no model loading")
     parser.add_argument("--run-name", help="Unique name under diagnostics/mask_pipeline/")
     args = parser.parse_args()
-    preservation = module("18_verify_mask_handoff")
+    preservation = module("18_verify_masks")
     preservation.verify(ROOT)
     protocol = json.loads((ROOT / PROTOCOL_PATH).read_text())
     settings = protocol["settings"]

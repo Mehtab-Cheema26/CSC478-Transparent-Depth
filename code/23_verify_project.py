@@ -161,7 +161,7 @@ def main():
     args = parser.parse_args()
     if args.out and args.out.exists():
         raise FileExistsError(args.out)
-    module("18_verify_mask_handoff").verify(ROOT)
+    module("18_verify_masks").verify(ROOT)
     result = dict(core_artifacts="PASS", preserved_mask_pngs=1948,
                   controlled=verify_controlled(), diagnostics=verify_diagnostics(), expansion=verify_expansion(),
                   supplementary=module("35_verify_supplement").verify(),

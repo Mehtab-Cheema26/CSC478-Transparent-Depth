@@ -12,6 +12,12 @@ It does not overwrite archived records or load neural models.
 For new inference, coordinate the GPU, use the existing lab environment and
 verified TransCG data/DA3 checkpoint, then copy the preserved package identity:
 
+For an exact replay of the recorded source version, use an isolated checkout
+of commit `ec6479a` before the mask-verifier filename cleanup. The current
+branch keeps the original diagnostic source for receipt verification but
+uses the renamed mask-checking command for current diagnostics. Never change
+an archived identity to make a different source version pass its gate.
+
 ```bash
 cp controls/metric_timing_v1/package_identity.json METRIC_TIMING_PACKAGE.json
 python code/45_verify_metric_timing.py --check-package

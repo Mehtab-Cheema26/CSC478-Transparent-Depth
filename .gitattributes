@@ -69,3 +69,4 @@ code/48_plot_saved_clouds.py text eol=lf
 code/49_verify_report_sources.py text eol=lf
 results/qualitative_corrected_v1/** -text whitespace=cr-at-eol
 reports/final_report/figures/*.pdf binary
+code/18_verify_masks.py text eol=lf

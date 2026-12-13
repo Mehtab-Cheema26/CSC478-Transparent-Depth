@@ -1,4 +1,4 @@
-"""Verify the preserved mask handoff and pilot control cases using CPU only."""
+"""Verify preserved mask artifacts and pilot control cases using CPU only."""
 import argparse
 import csv
 import hashlib
@@ -24,7 +24,7 @@ def digest(path, algorithm):
 def checked_path(root, relative):
     path = (root / relative).resolve()
     if not path.is_relative_to(root.resolve()) or not path.is_file():
-        raise ValueError(f"Missing or unexpected handoff file: {relative}")
+        raise ValueError(f"Missing or unexpected mask-control file: {relative}")
     return path
 
 
@@ -38,7 +38,7 @@ def verify(root):
     if (receipt["original_pilot_manifest_sha256"] != PILOT_SHA256
             or receipt["experiment_settings"] != protocol["settings"]
             or receipt["experiment_protocol_sha256"] != json_digest(protocol)):
-        raise ValueError("Handoff differs from the frozen experiment")
+        raise ValueError("Mask controls differ from the frozen experiment")
     for relative, info in receipt["artifacts"].items():
         path = checked_path(folder, relative)
         if digest(path, info["algorithm"]) != info["sha256"]:

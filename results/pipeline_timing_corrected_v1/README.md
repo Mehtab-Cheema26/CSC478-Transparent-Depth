@@ -20,6 +20,11 @@ recorded source/input identities, all rows and summary arithmetic. It works on
 a temporary copy and preserves the archived receipts. It is not a new GPU run
 or an independent rescore of prediction arrays.
 
+The mask-checking command was subsequently renamed. The diagnostic source
+version recorded by this experiment is preserved in `source_snapshot/`.
+The verifier checks its recorded hash and uses it for source-identity review;
+it does not execute the historical diagnostic script or rewrite run identities.
+
 For a new coordinated lab run, follow `METRIC_TIMING_RUN.md`. The exact frozen
 sources and original transfer identity are preserved. Wording about private
 transfer in the original identity describes collection time.

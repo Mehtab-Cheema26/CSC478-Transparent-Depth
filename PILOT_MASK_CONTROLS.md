@@ -1,6 +1,8 @@
 # Pilot mask preservation and AnchorD controls
 
-Person A's mask generation and evaluation are complete. The 152-frame pilot masks and the 1,036-frame expansion remain fixed. This handoff identifies existing empty predictions for Person B's controlled AnchorD checks. It does not regenerate masks, change settings or launch depth inference.
+Current physical-depth conclusions use the [corrected L515 results](results/transcg_metric_l515_v1/README.md) and [current report](REPORT.md). Historical depth comparisons below document the original control setup; the old L515 centimetre values are superseded.
+
+Mask generation and evaluation are complete. The 152-frame pilot masks and the 1,036-frame expansion remain fixed. These controls identify existing empty predictions for controlled AnchorD checks. They do not regenerate masks, change settings or launch depth inference.
 
 ## Current depth review status
 
@@ -12,7 +14,7 @@ The [controlled five-seed pilot](results/anchord_pilot_v1/analysis.md) is comple
 
 The source ZIP SHA-256 is `ad13bfee0f0d71b459a010aa6fa5bd785a5b645c748aae45978f607bb29e4373`. The received files are published under [results/lab_predicted/](results/lab_predicted/), with originals preserved separately and D provenance in [the controlled pilot](results/anchord_pilot_v1/d_provenance.json).
 
-## Files for Person B
+## Control artifacts
 
 | File | Purpose |
 |---|---|
@@ -20,19 +22,19 @@ The source ZIP SHA-256 is `ad13bfee0f0d71b459a010aa6fa5bd785a5b645c748aae45978f6
 | [Empty case details](controls/pilot_masks/empty_cases.csv) | Camera, original manifest position, mask paths and hashes, dataset-relative paths and previous F/G errors |
 | [Four smoke frames](controls/pilot_masks/smoke_frames.json) | One empty case per camera plus the original paired nonempty pilot example |
 | [Preservation inventory](controls/pilot_masks/mask_preservation.json) | Fingerprints of all 1,948 saved mask PNGs, their metadata and the frozen manifests/protocol |
-| [Handoff receipt](controls/pilot_masks/receipt.json) | Settings, source archive identity, counts and fingerprints of the control artifacts |
-| [CPU verifier](code/18_verify_mask_handoff.py) | Checks preserved files and control-case classification without loading models |
+| [Control receipt](controls/pilot_masks/receipt.json) | Settings, source archive identity, counts and fingerprints of the control artifacts |
+| [CPU verifier](code/18_verify_masks.py) | Checks preserved files and control-case classification without loading models |
 
 The inventory covers 912 pilot masks across six conditions and 1,036 expansion masks. JSON fingerprints use canonical JSON to tolerate Git's platform line-ending conversion. PNG fingerprints use the exact file bytes. The verifier checks coverage within those seven protected mask folders; unrelated experiment folders can coexist. The existing expansion protocol continues to verify the original pilot results and masks.
 
 The working primary masks remain `masks/gdino_sam2_glass_dilate3/`. `masks/gdino_sam2_glass/` is the undilated secondary set. The prompt is glass, dilation radius 3, box threshold 0.30 and text threshold 0.25, using the recorded original model revisions. Do not replace `manifest.json` or retune settings using the 39 new scenes.
 
-## Verify the handoff
+## Verify the mask artifacts
 
 After activating the existing compatible environment, run from this branch's project root:
 
 ```bash
-python code/18_verify_mask_handoff.py
+python code/18_verify_masks.py
 ```
 
 This is a CPU file check. It requires the already used OpenCV and NumPy packages but does not load DINO, SAM, DA3 or AnchorD, download data or use the GPU. It stops on changed fingerprints, wrong frame coverage, missing files or a control mask that is not empty as recorded.

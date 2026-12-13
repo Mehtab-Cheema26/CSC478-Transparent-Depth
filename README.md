@@ -57,7 +57,7 @@ Depth values are glass MAE; lower is better. Corrected TransCG intervals resampl
 | [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) | Separate 39-new-scene and all-52 mask results |
 | [MASK_RESULTS.md](MASK_RESULTS.md) | Original three-prompt, two-dilation pilot |
 | [MASK_DIAGNOSTICS.md](MASK_DIAGNOSTICS.md) | Detector/SAM traces, scores, overlays and audit |
-| [PERSON_A_HANDOFF.md](PERSON_A_HANDOFF.md) | Mask interface, ownership and continuation context |
+| [PILOT_MASK_CONTROLS.md](PILOT_MASK_CONTROLS.md) | Frozen mask interface and pilot verification |
 
 ## Repository layout
 
