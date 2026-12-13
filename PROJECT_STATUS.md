@@ -1,9 +1,9 @@
 # Project completion status
 
-Current evidence as of December 12, 2026. The current paper source is
-[reports/final_report](reports/final_report/README.md). Superseded report drafts
-remain in Git history. Historical L515 experiment records are retained for
-verification and do not support current physical-distance claims.
+Current evidence as of December 12, 2026. The paper is maintained separately;
+the repository contains code, experiment records, findings and scientific
+figures. Historical L515 experiment records are retained for verification
+and do not support current physical-distance claims.
 
 | Work | Status | Evidence |
 |---|---|---|
@@ -18,7 +18,7 @@ verification and do not support current physical-distance claims.
 | Corrected full-pipeline timing | Complete diagnostic | 24 measured calls, two warmups, offline verifier |
 | Background analysis | Complete exploratory appearance analysis | 152 frames, frozen labels, baseline/coverage tables; no verified transparent-background evaluation |
 | Controlled depth/cloud illustrations | Available | Corrected-unit examples and calibrated cloud previews, not manipulation evaluation |
-| Report scientific integration | Updated source ready | Depth Pro, backgrounds, correct units and limitations included |
+| Report scientific integration | Updated separately | Depth Pro, backgrounds, correct units and limitations included; source excluded from code submission |
 | Rebuilt final PDF | Pending | Compile original IEEE template and inspect layout/citations |
 | Submission branch agreement/publication | Pending | Both authors confirm the intended commit and complete submission |
 

@@ -9,12 +9,11 @@ corrected TransCG comparisons, ClearGrasp, standalone prior checks, corrected
 timing and the simple-method Depth Pro comparison. The exploratory background
 analysis adds several clean RGB examples and complete baseline/coverage tables.
 
-Start with [current findings](REPORT.md), [current LaTeX source](reports/final_report/README.md),
-[project status](PROJECT_STATUS.md) and [offline reproduction](REPRODUCING.md).
-The corrected LaTeX source is the report to compile for submission. Superseded
-report drafts and their export tool have been removed from the current tree;
-earlier versions remain available in Git history. Final PDF/layout review and
-submission-commit agreement remain open.
+Start with [current findings](REPORT.md), [project status](PROJECT_STATUS.md)
+and [offline reproduction](REPRODUCING.md). The final report is maintained and
+submitted separately; its LaTeX source is excluded from this code repository.
+Scientific figures remain available under `reports/` and `results/`.
+Final report review and submission-commit agreement remain open.
 
 The 152-frame TransCG depth pilot is development evidence; additional-scene
 evaluation is segmentation only. Background appearance and clutter are
@@ -71,7 +70,7 @@ Depth values are glass MAE; lower is better. Corrected TransCG intervals resampl
 - `results/lab/`: original oracle and mask-edge experiments. Uncontrolled F/G conclusions are historical, not current evidence.
 - `results/mask_diagnostics/`: reviewed pilot traces and images.
 - `controls/`: mask preservation records, experiment protocol and passing GPU control reports.
-- `reports/final_report/`: current LaTeX report and its included figures.
+- `reports/final_report/`: scientific figures used in the separately maintained report.
 - `reports/figures/expanded_52/`: illustrations used by the expanded-mask findings.
 
 ## Quick local verification

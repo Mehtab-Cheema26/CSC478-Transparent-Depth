@@ -7,8 +7,8 @@
 - [x] Depth Pro comparison within the simple methods, with its scope qualified.
 - [x] Exploratory background baseline tables and several clean RGB examples.
 - [x] Corrected-unit qualitative depth and calibrated cloud illustrations.
-- [x] Updated LaTeX sources and offline verification commands.
-- [ ] Compile using the original IEEE class/preamble and inspect final PDF.
+- [x] Offline verification commands and scientific figures retained; report source excluded from code submission.
+- [ ] Compile and inspect the separately maintained final report PDF.
 - [ ] Both authors review claims, captions, citations, format and any page limit.
 - [ ] Confirm the intended submission branch/commit and publish/submit it.
 
@@ -22,6 +22,6 @@ and clutter coincide, mixed has only two scenes, and no plain/verified optical
 transparent-background group is available. Do not describe this as a causal,
 material-verified or independently held-out background benchmark.
 
-Superseded exported drafts have been removed from the current tree. Use
-[the current source](reports/final_report/README.md) for the rebuilt paper;
-earlier report versions remain available in Git history.
+The report is maintained and submitted separately. Its source and superseded
+exported drafts are excluded from the current tree. Scientific figures remain
+available in [the figure guide](reports/final_report/README.md).

@@ -5,20 +5,19 @@ Run these from the repository root with the project dependencies installed:
 ```bash
 python code/46_verify_background.py
 python code/47_verify_corrected_timing.py
-python code/49_verify_report_sources.py
 python code/43_verify_transcg_metric_results.py
 python code/37_verify_cleargrasp_depth.py
 ```
 
-The first three verify current background statistics, corrected timing and
-report assets without neural inference or overwriting archived receipts.
-The report check does not compile LaTeX. NumPy/pandas support background
-statistics; the timing verifier additionally uses the project OpenCV helpers.
+These commands verify background statistics, corrected timing, corrected
+TransCG results and ClearGrasp depth evidence without neural inference or
+overwriting archived receipts. NumPy/pandas support background statistics;
+the timing verifier additionally uses the project OpenCV helpers.
 Depth Pro tables regenerate with `python code/45_analyze_depthpro.py`, which
 rewrites its own summary files; preserve originals before regeneration.
 No Depth Pro/AnchorD experiment is included.
 
-See [current report source](reports/final_report/README.md),
+See [scientific figures](reports/final_report/README.md),
 [background scope](results/background_analysis_v1/README.md),
 [timing instructions](METRIC_TIMING_RUN.md) and [submission checks](SUBMISSION_CHECKLIST.md).
 
@@ -70,19 +69,13 @@ python code/36_analyze_cleargrasp.py --out results/cleargrasp_analysis_review
 
 The default command without `--out` rewrites the published derived summaries. Preserve the original inference ledgers, masks and identity files. Text source fingerprints accept only known LF/CRLF checkout variants; numerical result files keep their original bytes.
 
-## Build the current report
+## Report and figures
 
-Use [reports/final_report](reports/final_report/README.md) as the paper source.
-Copy its `main.tex`, `refs.bib`, `sections/` and `figures/` into the existing
-IEEE LaTeX project, retaining its original `ieeeconf.cls` and `preamble.tex`.
-Compile at least twice and inspect the PDF's figures, tables, citations and
-layout. `python code/49_verify_report_sources.py` checks source references and
-assets but does not compile LaTeX.
-
-The superseded Markdown-to-Word/PDF exporter and its drafts have been removed
-from the current tree. Earlier versions remain in Git history. Experimental
-records and corrected analysis inputs remain unchanged. Complete the
-[submission checklist](SUBMISSION_CHECKLIST.md) before submitting the PDF.
+The paper is maintained and submitted separately. Its LaTeX sources and
+report-only checker are excluded from this repository. The experiment code,
+result records, analysis verification and scientific figures remain available.
+See [the figure guide](reports/final_report/README.md) for the report artwork
+and the [submission checklist](SUBMISSION_CHECKLIST.md) for final review.
 
 ## Rebuild the controlled analysis without changing evidence
 

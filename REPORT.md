@@ -1,10 +1,10 @@
 # Current report and verified findings
 
-The current paper source is [reports/final_report/main.tex](reports/final_report/main.tex).
-It integrates corrected TransCG results, ClearGrasp, Depth Pro, background
-analysis and corrected timing. Its compiled PDF/layout review remains pending.
-Superseded PDF/Word drafts have been removed from the current tree; use the
-corrected LaTeX source when building the final report.
+This summary covers corrected TransCG results, ClearGrasp, Depth Pro,
+background analysis and corrected timing. The final paper is maintained and
+submitted separately; report LaTeX sources are excluded from this repository.
+Its compiled PDF/layout review remains pending. Scientific illustrations are
+listed in [the figure guide](reports/final_report/README.md).
 
 | Comparison | Glass MAE finding | Scope |
 |---|---|---|
