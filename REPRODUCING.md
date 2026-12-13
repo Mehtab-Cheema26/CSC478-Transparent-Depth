@@ -70,15 +70,19 @@ python code/36_analyze_cleargrasp.py --out results/cleargrasp_analysis_review
 
 The default command without `--out` rewrites the published derived summaries. Preserve the original inference ledgers, masks and identity files. Text source fingerprints accept only known LF/CRLF checkout variants; numerical result files keep their original bytes.
 
-## Rebuild the report exports
+## Build the current report
 
-`REPORT.md` is the source. Install python-docx, ReportLab, Matplotlib and Pillow in a separate local reporting environment, then run:
+Use [reports/final_report](reports/final_report/README.md) as the paper source.
+Copy its `main.tex`, `refs.bib`, `sections/` and `figures/` into the existing
+IEEE LaTeX project, retaining its original `ieeeconf.cls` and `preamble.tex`.
+Compile at least twice and inspect the PDF's figures, tables, citations and
+layout. `python code/49_verify_report_sources.py` checks source references and
+assets but does not compile LaTeX.
 
-```bash
-python code/build_final_report.py --out reports
-```
-
-This rebuilds `Final_Report_Draft.docx`, `Final_Report_Draft.pdf` and the system diagram; it does not modify experiment records. Exported evidence links point to the existing `cleargrasp` branch. The files remain drafts until the [submission checklist](SUBMISSION_CHECKLIST.md) is resolved. No final page limit or final-report deadline has been confirmed.
+The superseded Markdown-to-Word/PDF exporter and its drafts have been removed
+from the current tree. Earlier versions remain in Git history. Experimental
+records and corrected analysis inputs remain unchanged. Complete the
+[submission checklist](SUBMISSION_CHECKLIST.md) before submitting the PDF.
 
 ## Rebuild the controlled analysis without changing evidence
 

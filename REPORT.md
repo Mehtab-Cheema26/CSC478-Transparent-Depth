@@ -3,7 +3,8 @@
 The current paper source is [reports/final_report/main.tex](reports/final_report/main.tex).
 It integrates corrected TransCG results, ClearGrasp, Depth Pro, background
 analysis and corrected timing. Its compiled PDF/layout review remains pending.
-Earlier PDF/Word exports are historical and may contain superseded L515 values.
+Superseded PDF/Word drafts have been removed from the current tree; use the
+corrected LaTeX source when building the final report.
 
 | Comparison | Glass MAE finding | Scope |
 |---|---|---|
@@ -31,8 +32,7 @@ not override the primary full-pilot inference or establish causality.
 - [Corrected-unit depth and calibrated point-cloud examples](results/qualitative_corrected_v1/README.md)
 - [Offline reproduction](REPRODUCING.md)
 
-Historical report text is preserved in
-[reports/archive/before_20261212_REPORT.md](reports/archive/before_20261212_REPORT.md).
+Earlier report versions remain available in Git history.
 Reference-fitted diagnostics use scoring truth and are optimistic. Some
 supplementary E/reference-mask Depth Pro comparisons have unequal scoring
 support and are not evidence of identical-support superiority. ClearGrasp

@@ -31,7 +31,8 @@ It does not rescore raw arrays or alter archived receipts. The source snapshot
 preserves collection/join/plot scripts with original workspace paths;
 `46_verify_background.py` is the portable statistics check.
 
-Open `BACKGROUND_REVIEW.html` for the self-contained visual review. CSVs retain
+See the [clean RGB and mask examples](figures/background_examples.png) and
+[exploratory contrast plot](figures/background_contrasts.png). CSVs retain
 all A/B/C/C2/D/E0/E, five-seed AnchorD F/G, and Depth Pro raw/C/C2/D/E variants.
 Coverage differs for some methods, so conditional errors must not be treated
 as identical-support rankings. `acquisition.json` records pinned archive

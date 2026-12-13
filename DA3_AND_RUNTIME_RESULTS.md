@@ -34,5 +34,4 @@ Run `python code/47_verify_corrected_timing.py` for the saved-row/source check,
 which preserves receipts and performs no inference. See
 [timing records](results/pipeline_timing_corrected_v1/README.md) and
 [new-run instructions](METRIC_TIMING_RUN.md).
-The exact previous guide is preserved in
-[the archive](reports/archive/before_20261212_DA3_AND_RUNTIME_RESULTS.md).
+Earlier guide versions remain available in Git history.

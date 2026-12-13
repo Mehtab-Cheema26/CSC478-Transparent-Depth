@@ -12,8 +12,8 @@ package loading. Disable graphics draft mode and recompile at least twice.
 `python code/49_verify_report_sources.py` from the repository root checks
 source environments, labels, citations and assets. It is not a TeX compilation.
 The rebuilt PDF still requires visual review of floats, captions, references
-and any applicable page limit. The old root-level report PDF/Word exports
-are historical drafts and have not been regenerated from these sources.
+and any applicable page limit. Superseded report PDF/Word exports have been
+removed from the current tree; earlier versions remain in Git history.
 
 Evidence: [background analysis](../../results/background_analysis_v1/README.md),
 [Depth Pro](../../results/depthpro/README.md),

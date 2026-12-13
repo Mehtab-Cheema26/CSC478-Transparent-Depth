@@ -22,5 +22,6 @@ and clutter coincide, mixed has only two scenes, and no plain/verified optical
 transparent-background group is available. Do not describe this as a causal,
 material-verified or independently held-out background benchmark.
 
-Old exported PDF/Word reports are historical drafts. Use
-[the current source](reports/final_report/README.md) for the rebuilt paper.
+Superseded exported drafts have been removed from the current tree. Use
+[the current source](reports/final_report/README.md) for the rebuilt paper;
+earlier report versions remain available in Git history.

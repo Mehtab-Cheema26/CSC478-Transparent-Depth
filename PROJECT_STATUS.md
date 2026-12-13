@@ -1,8 +1,9 @@
 # Project completion status
 
 Current evidence as of December 12, 2026. The current paper source is
-[reports/final_report](reports/final_report/README.md); old exported drafts
-and historical L515 results remain preserved, not current physical claims.
+[reports/final_report](reports/final_report/README.md). Superseded report drafts
+remain in Git history. Historical L515 experiment records are retained for
+verification and do not support current physical-distance claims.
 
 | Work | Status | Evidence |
 |---|---|---|
@@ -25,5 +26,5 @@ The optional broader depth evaluation on the 39 additional TransCG scenes,
 SprayD, blending, independently controlled background experiments and robot
 grasp-success evaluation are not performed or claimed. Verified transparent
 background labels are unavailable. Coverage limitations and ClearGrasp
-numerical-control failures remain disclosed. The original detailed proposal
-audit is preserved in [the archive](reports/archive/before_20261212_PROJECT_STATUS.md).
+numerical-control failures remain disclosed. Earlier detailed proposal audits
+remain available in Git history.
