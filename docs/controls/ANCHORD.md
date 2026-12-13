@@ -1,6 +1,6 @@
 # Controlled AnchorD runs
 
-**December 6 depth-unit correction:** the [audit](TRANSCG_DEPTH_UNITS_AUDIT.md) confirmed incorrect L515 decoding in historical TransCG runs. This document preserves the original control/analysis record, but its L515 centimetre labels and claimed benefit are provisional pending corrected-unit evaluation. Random-state checks and numerical reproducibility do not establish correct physical input units. ClearGrasp uses its separate loader.
+**Current unit status:** corrected L515 inference and analysis are complete. Use [the corrected L515 results](../../results/transcg_metric_l515_v1/README.md) and [current findings](../FINDINGS.md). The original pilot tables below retain the historical L515 decoding and do not support current L515 centimetre claims. D435 results and the random-state control record remain relevant. ClearGrasp uses its separate loader.
 
 ## Status
 
@@ -10,15 +10,17 @@
 | Control checks, CPU, quarter resolution | All 14 passed |
 | Control checks, lab GPU, full resolution, default XLA settings | Failed: small differences between matching runs |
 | Control checks, lab GPU, full resolution, deterministic XLA settings | **All 14 passed** |
-| Repeated-seed pilot (152 frames) | **Complete:** 3,040/3,040 calls; [results](#pilot-results), [protocol](controls/anchord_pilot_v1/PROTOCOL.md), [files](results/anchord_pilot_v1/) |
+| Repeated-seed pilot (152 frames) | **Complete:** 3,040/3,040 calls; [results](#pilot-results), [protocol](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/anchord_pilot_v1/PROTOCOL.md), [files](../../results/anchord_pilot_v1) |
 | Depth evaluation on the 39 new scenes | On hold |
 | ClearGrasp control checks, CPU, quarter resolution | All 8 passed |
 | ClearGrasp control checks, lab GPU, full resolution, deterministic XLA settings | 5/8 passed; one frame missed the pixel tolerance, MAE within tolerance ([details](#cleargrasp)) |
-| ClearGrasp F, G with predicted masks, G with reference masks, seeds 0–4 (286 frames each) | **Complete:** 1,430/1,430 calls per run; [results](results/cleargrasp_results/README.md), [files](results/cleargrasp_anchord/) |
+| ClearGrasp F, G with predicted masks, G with reference masks, seeds 0–4 (286 frames each) | **Complete:** 1,430/1,430 calls per run; [results](../../results/cleargrasp_results/README.md), [files](../../results/cleargrasp_anchord) |
 
 The pilot supersedes earlier single-run comparisons involving F or G. The original result files are unchanged. A–E were not rerun.
 
 ## Pilot results
+
+The L515 columns in this historical section are superseded by the corrected-unit analysis linked above; do not reuse the old improvement claim.
 
 Glass MAE in cm, mean over 152 frames' seed averages (76 per camera, 13 scenes). Lower is better. D is deterministic and comes from the earlier runs, verified against this run's inputs.
 
@@ -173,7 +175,7 @@ Earlier single-run F and G values can therefore differ substantially from anothe
 
 ## Repeated-seed protocol
 
-The [protocol record](controls/anchord_pilot_v1/PROTOCOL.md) has the agreed choices, analysis rules, environment, when it was recorded and the archived GPU check reports.
+The [protocol record](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/anchord_pilot_v1/PROTOCOL.md) has the agreed choices, analysis rules, environment, when it was recorded and the archived GPU check reports.
 
 | Choice | Value |
 |---|---|
@@ -247,9 +249,9 @@ A D file that is not verified is left out of the comparisons, and the report say
 
 All seven failing comparisons are `cg_real-test_d435_000000000`, seed 1 (F, empty G and reference G). Their keys, initial scale and bias, and NaN positions matched exactly. Pixel differences reached 1.5 mm (F) and 4.9 mm (reference G), above the 1 mm pixel tolerance, while glass MAE differed by at most 0.004 cm, within the 0.01 cm MAE tolerance. All other units (three frames, both seeds) matched exactly. Empty-mask G still equalled F within each run, so the F/G pairing is unaffected. This is unexplained residual GPU nondeterminism at 1280x720; the same flags gave exact repeats on TransCG.
 
-**Results.** See [results/cleargrasp_results/README.md](results/cleargrasp_results/README.md), made by `code/36_analyze_cleargrasp.py`.
+**Results.** See [results/cleargrasp_results/README.md](../../results/cleargrasp_results/README.md), made by `code/36_analyze_cleargrasp.py`.
 
-**Decision.** The F run (seeds 0–4) was started with this failure recorded. Tolerances were not changed. The largest observed control MAE difference was approximately 0.00401 cm, below the declared 0.01-cm tolerance; this does not bound numerical error in every full-run call or make the per-pixel controls pass. Review of all 75 actual empty predicted-mask seed pairs found matching inputs and initialization, with maximum MAE difference 0.00949 cm per call and 0.0020 cm after seed averaging. Both are below the MAE tolerance, but neither establishes pixel-identical repeatability. See the [independent record review](results/cleargrasp_results/REVIEW.json).
+**Decision.** The F run (seeds 0–4) was started with this failure recorded. Tolerances were not changed. The largest observed control MAE difference was approximately 0.00401 cm, below the declared 0.01-cm tolerance; this does not bound numerical error in every full-run call or make the per-pixel controls pass. Review of all 75 actual empty predicted-mask seed pairs found matching inputs and initialization, with maximum MAE difference 0.00949 cm per call and 0.0020 cm after seed averaging. Both are below the MAE tolerance, but neither establishes pixel-identical repeatability. See the [independent record review](../../results/cleargrasp_results/REVIEW.json).
 
 ## Limits
 

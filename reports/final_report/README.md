@@ -20,5 +20,5 @@ Supporting evidence: [background analysis](../../results/background_analysis_v1/
 The additional 39 TransCG scenes assess segmentation only. Background labels
 describe appearance, not verified optical materials; textured support and
 clutter coincide. These figures do not establish robot grasp performance or
-independent background-depth accuracy. See [the findings](../../REPORT.md)
+independent background-depth accuracy. See [the findings](../../docs/FINDINGS.md)
 for the current results and limitations.

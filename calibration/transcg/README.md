@@ -11,4 +11,4 @@ Original ZIP member names, CRCs, fixed mirror revision, matrices and sample dept
 
 Dataset attribution: Hongjie Fang, Hao-Shu Fang, Sheng Xu and Cewu Lu, *TransCG: A Large-Scale Real-World Dataset for Transparent Object Depth Completion and a Grasping Baseline*, IEEE Robotics and Automation Letters, 2022, DOI [10.1109/LRA.2022.3183256](https://doi.org/10.1109/LRA.2022.3183256). The dataset authors release their data under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). These calibration files retain that attribution and license.
 
-**Depth units matter:** divide released D435 PNG values by 1,000 and L515 values by 4,000. See the [confirmed audit](../../TRANSCG_DEPTH_UNITS_AUDIT.md). Historical point clouds made using the old shared divisor would not have valid L515 metric scale.
+**Depth units matter:** divide released D435 PNG values by 1,000 and L515 values by 4,000. See the [confirmed audit](../../docs/controls/DEPTH_UNITS.md). Historical point clouds made using the old shared divisor would not have valid L515 metric scale.

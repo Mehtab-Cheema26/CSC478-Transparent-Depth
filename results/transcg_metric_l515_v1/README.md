@@ -79,7 +79,7 @@ python code/43_verify_transcg_metric_results.py
 
 This verifies exact coverage, sources and run identity, original input/mask/cache fingerprints, declared random keys, empty-control metadata, all paired differences, scene-bootstrap intervals and numerical report tables. It does not require the raw dataset, model weights or a GPU. The full prediction arrays are not part of this repository, so this is metadata/statistical verification rather than an independent replay of all pixel checks. The verifier accepts an optional `--out` for a new receipt and otherwise writes no files.
 
-To rescore the actual full arrays, use `code/42_analyze_transcg_metric_pilot.py --run` with the original complete lab output directory. To repeat inference, see [the launch guide](../../METRIC_PILOT_RUN.md) and [frozen pre-run protocol](../../controls/transcg_metric_pilot_v1/PROTOCOL.md). Keep new live output directories separate from these published metadata files.
+To rescore the actual full arrays, use `code/42_analyze_transcg_metric_pilot.py --run` with the original complete lab output directory. To repeat inference, see [the launch guide](../../docs/running/CORRECTED_DEPTH.md) and [frozen pre-run protocol](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/transcg_metric_pilot_v1/PROTOCOL.md). Keep new live output directories separate from these published metadata files.
 
 ## Evidence layout and retention
 

@@ -10,6 +10,6 @@
 
 The offline validation also passed 8 acquisition tests, 17 expansion tests, 2 shell-orchestration tests and 14 trace tests, plus the statistics, CPU JAX control and analysis assertion scripts. These tests do not load pretrained weights or replace the archived real-GPU checks.
 
-The D source CSV hashes and laboratory reproduction receipts are checked. Raw reference images and DA3 caches were not present locally, so the laboratory's frame-by-frame D recalculation was not repeated locally. The controlled pilot retained metrics rather than every depth array; current point-cloud illustrations therefore remain incomplete.
+The D source CSV hashes and laboratory reproduction receipts are checked. Raw reference images and DA3 caches were not present locally, so the laboratory's frame-by-frame D recalculation was not repeated locally. The controlled pilot retained metrics rather than every depth array; this historical audit did not assess the subsequently completed corrected-unit illustrations.
 
-New all-metric, call-runtime and reference-mask-area summaries are in [the pilot supplement](../pilot_supplement/README.md). These use existing records and are explicitly descriptive. [PROJECT_STATUS.md](../../PROJECT_STATUS.md) retains the ClearGrasp, qualitative and end-to-end timing gaps.
+New all-metric, call-runtime and reference-mask-area summaries are in [the pilot supplement](../pilot_supplement/README.md). These use existing records and are explicitly descriptive. [Current findings](../../docs/FINDINGS.md) include the subsequently completed ClearGrasp, corrected qualitative and timing work.

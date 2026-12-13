@@ -17,7 +17,7 @@ This establishes input continuity, not correct geometry or deployable accuracy.
 The final two rows use scoring truth to fit the estimate and are optimistic
 diagnostics, not deployable test accuracy. Spearman means are 0.8485 (D435)
 and 0.9189 (L515). See the corrected L515 standalone records in
-[the reviewed pilot](results/transcg_metric_l515_v1/README.md).
+[the reviewed pilot](../../results/transcg_metric_l515_v1/README.md).
 
 | Corrected pipeline, RTX 4080 | Mean (s) | Range (s) | Startup (s) | Warmup (s) |
 |---|---:|---:|---:|---:|
@@ -32,6 +32,6 @@ Mean grounding stages are 0.018 s (global) and 17.327 s (AnchorD).
 
 Run `python code/47_verify_corrected_timing.py` for the saved-row/source check,
 which preserves receipts and performs no inference. See
-[timing records](results/pipeline_timing_corrected_v1/README.md) and
-[new-run instructions](METRIC_TIMING_RUN.md).
+[timing records](../../results/pipeline_timing_corrected_v1/README.md) and
+[new-run instructions](../running/TIMING.md).
 Earlier guide versions remain available in Git history.

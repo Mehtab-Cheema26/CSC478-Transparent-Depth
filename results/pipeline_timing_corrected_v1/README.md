@@ -25,6 +25,6 @@ version recorded by this experiment is preserved in `source_snapshot/`.
 The verifier checks its recorded hash and uses it for source-identity review;
 it does not execute the historical diagnostic script or rewrite run identities.
 
-For a new coordinated lab run, follow `METRIC_TIMING_RUN.md`. The exact frozen
+For a new coordinated lab run, follow [the timing guide](../../docs/running/TIMING.md). The exact frozen
 sources and original transfer identity are preserved. Wording about private
 transfer in the original identity describes collection time.

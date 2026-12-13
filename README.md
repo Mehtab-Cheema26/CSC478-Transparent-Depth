@@ -1,26 +1,16 @@
 # Mask-Aware Metric Depth Grounding for Transparent Objects
 
-CSC 478 project: test whether excluding transparent-object sensor measurements improves training-free metric grounding of Depth Anything 3 Mono. Grounding DINO and SAM 2.1 predict the exclusion mask; global alignment and AnchorD supply the depth comparisons. Models remain pretrained and frozen.
+CSC 478 project: test whether excluding transparent-object sensor measurements
+improves metric depth grounding without task-specific network training.
+Grounding DINO and SAM 2.1 produce masks, DA3 Mono supplies a depth prior,
+and global alignment or AnchorD grounds it using sensor measurements.
 
-## Current status - December 12, 2026
-
-The declared development experiments are complete: frozen masks and diagnostics,
-corrected TransCG comparisons, ClearGrasp, standalone prior checks, corrected
-timing and the simple-method Depth Pro comparison. The exploratory background
-analysis adds several clean RGB examples and complete baseline/coverage tables.
-
-Start with [current findings](REPORT.md), [project status](PROJECT_STATUS.md)
-and [offline reproduction](REPRODUCING.md). The final report is maintained and
-submitted separately; its LaTeX source is excluded from this code repository.
-Scientific figures remain available under `reports/` and `results/`.
-Final report review and submission-commit agreement remain open.
-
-The 152-frame TransCG depth pilot is development evidence; additional-scene
-evaluation is segmentation only. Background appearance and clutter are
-confounded, and no verified transparent-background benchmark is claimed.
-Depth Pro is evaluated under the simple methods, not AnchorD. Some supplementary
-comparisons have unequal coverage, and ClearGrasp's numerical-control and
-frame-bootstrap limitations remain explicit.
+Start with [the findings](docs/FINDINGS.md) and [reproduction instructions](REPRODUCING.md).
+The completed experiments include the TransCG development pilot, frozen mask
+expansion, corrected L515 analysis, ClearGrasp, Depth Pro under the simple
+methods, standalone DA3 diagnostics, corrected timing and exploratory background
+analysis. The final paper is maintained and submitted separately; no report
+LaTeX or bibliography is included in this code submission.
 
 ## Verified findings
 
@@ -36,65 +26,55 @@ frame-bootstrap limitations remain explicit.
 
 Depth values are glass MAE; lower is better. Corrected TransCG intervals resample whole scenes after averaging seeds within frames. Legacy L515 intervals do not establish physical-unit accuracy and are superseded by the corrected supplement. Matching keys do not force equal initialization when the valid-pixel pool changes.
 
-## New supporting results
+## Documentation
 
-- [Depth Pro](results/depthpro/README.md): DA3 global D has lower mean error in
-  all five groups, with paired intervals above zero for Depth Pro minus DA3.
-- [Background analysis](results/background_analysis_v1/README.md): 152 frames,
-  14 variants; categories and per-frame records preserved, no causal claim.
-- [Corrected timing](results/pipeline_timing_corrected_v1/README.md): global
-  0.365 s and AnchorD 17.660 s on the fixed diagnostic sample.
-- [Corrected depth/cloud illustrations](results/qualitative_corrected_v1/README.md).
-
-## What to read
-
-| File | Purpose |
+| Guide | Purpose |
 |---|---|
-| [REPORT.md](REPORT.md) | Current methods, controlled results, limitations and sources |
-| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Every proposal commitment and its supporting or missing evidence |
-| [REPRODUCING.md](REPRODUCING.md) | CPU verification, analysis reproduction and coordinated lab work |
-| [ANCHORD_CONTROLS.md](ANCHORD_CONTROLS.md) | Random-state controls, GPU checks and repeated-seed results |
-| [EXPANDED_MASK_RESULTS.md](EXPANDED_MASK_RESULTS.md) | Separate 39-new-scene and all-52 mask results |
-| [MASK_RESULTS.md](MASK_RESULTS.md) | Original three-prompt, two-dilation pilot |
-| [MASK_DIAGNOSTICS.md](MASK_DIAGNOSTICS.md) | Detector/SAM traces, scores, overlays and audit |
-| [PILOT_MASK_CONTROLS.md](PILOT_MASK_CONTROLS.md) | Frozen mask interface and pilot verification |
+| [Findings](docs/FINDINGS.md) | Current conclusions, limitations and evidence links |
+| [Pilot masks](docs/masks/PILOT.md) | Prompt/dilation comparison and preservation controls |
+| [52-scene expansion](docs/masks/EXPANSION.md) | Frozen selection, new-scene results and reproduction |
+| [ClearGrasp masks](docs/masks/CLEARGRASP.md) | Split results, input naming and generation commands |
+| [Mask diagnostics](docs/masks/DIAGNOSTICS.md) | Empty predictions and partial-mask evidence |
+| [Reference-mask fixtures](docs/masks/MARKERS.md) | Marker attachments and annotation limits |
+| [AnchorD controls](docs/controls/ANCHORD.md) | Random-state controls and historical experiment context |
+| [Depth-unit correction](docs/controls/DEPTH_UNITS.md) | D435/L515 decoding and correction rationale |
+| [Data acquisition](docs/running/DATA.md) | Selective acquisition of the fixed TransCG pilot |
+| [Corrected depth experiments](docs/running/CORRECTED_DEPTH.md) | Completed smoke gate and L515 pilot reproduction |
+| [Timing reproduction](docs/running/TIMING.md) | Corrected full-pipeline timing and offline verification |
+| [DA3 and runtime results](docs/results/DA3_RUNTIME.md) | Standalone prior diagnostics and corrected timing |
 
 ## Repository layout
 
-- `code/`: inference, alignment, acquisition, analysis, verification and offline tests.
-- `manifest.json`: original 152-frame comparison set; preserve it.
-- `manifests/`: separate frozen 1,036-frame expansion and its protocol.
-- `masks/`: 912 pilot predictions across six conditions, 1,036 expansion predictions and 286 ClearGrasp predictions. The 1,948 TransCG artifacts include repeated input frames across settings.
-- `results/anchord_pilot_v1/`: current controlled F/G records, identities, provenance and paired analysis.
-- `results/lab_predicted/`: received predicted-mask Aâ€“E results; their uncontrolled G values are historical.
-- `results/lab/`: original oracle and mask-edge experiments. Uncontrolled F/G conclusions are historical, not current evidence.
-- `results/mask_diagnostics/`: reviewed pilot traces and images.
-- `controls/`: mask preservation records, experiment protocol and passing GPU control reports.
-- `reports/final_report/`: scientific figures used in the separately maintained report.
-- `reports/figures/expanded_52/`: illustrations used by the expanded-mask findings.
+- `code/`: acquisition, inference, grounding, analysis, verification and tests.
+- `manifest.json`, `cleargrasp_manifest.json`, `manifests/`: frozen frame selections.
+- `masks/`: 912 pilot PNGs, 1,036 expansion PNGs and 286 ClearGrasp PNGs, with metadata.
+- `results/`: result ledgers, numerical summaries, diagnostic images and provenance.
+- `controls/`: recorded protocols, preservation fingerprints and numerical controls.
+- `calibration/`: released camera intrinsics and their provenance.
+- `docs/`: study explanations and reproduction guides grouped by topic.
+- `reports/`: scientific figures and their guide, without report source.
+- `requirements-lab.txt`, `setup_lab.sh`: pinned lab setup entry points.
 
-## Quick local verification
+Raw datasets, model weights, environments and full lab depth arrays are excluded
+from Git. Reuse verified data and coordinate GPU use before new inference.
 
-Use Python with NumPy, pandas, SciPy, OpenCV and CPU JAX. No model weights, raw dataset or GPU are needed for saved-artifact checks:
+## Verification and interpretation
 
-```bash
-python code/23_verify_project.py
-python code/43_verify_transcg_metric_results.py
-python code/test_stats.py
-python code/test_anchord_control.py
-python code/test_anchord_analysis.py
-```
+[REPRODUCING.md](REPRODUCING.md) lists the current offline checks, dependencies
+and exact limits. The TransCG depth results are development evidence from 13
+scenes; the additional 39 scenes assess segmentation only. Background labels
+are exploratory and confounded with clutter. ClearGrasp frame-bootstrap and
+numerical-control limitations remain disclosed. Depth Pro was tested with
+the simple methods, not AnchorD.
 
-The first command verifies the completed core artifacts; it does not declare the unperformed proposal experiments complete. [REPRODUCING.md](REPRODUCING.md) lists the remaining offline suites and exact analysis reproduction commands.
+Historical result records and hashed protocols retain their original bytes.
+Old L515 depth labels and uncontrolled AnchorD comparisons are superseded by
+the corrected findings. Follow the current guides rather than replaying an
+old runbook. Historical protocol links can be read in their recorded Git
+commit context without altering the evidence.
 
-## Lab work and data
+## Final submission
 
-Raw TransCG images, DA3 caches, model weights and environments remain machine-local. [DATASET_ACQUISITION.md](DATASET_ACQUISITION.md) describes selective acquisition of the original pilot; [EXPANSION_PLAN.md](EXPANSION_PLAN.md) describes the separate expansion. Reuse verified downloads and the working environment. Coordinate the GPU before any new inference.
-
-Use `code/19_anchord_controlled.py` for current F/G experiments. The older `05_run_all_da3.py`, `run_lab.sh` and `run_mask_study.sh` do not control AnchorD's key. Their Aâ€“E outputs remain useful; their F/G values must not be presented as controlled masking effects. Borrowing F with `--skip-f` does not repair that problem.
-
-Depth evaluation on the 39 new scenes remains on hold. ClearGrasp and qualitative export require separate fixed inputs and output directories; do not replace the pilot manifest or tune the frozen masks using new scenes.
-
-## Original work split
-
-Person A implemented and evaluated the text-guided mask pipeline, selective acquisition, expansion, mask diagnostics and illustrated mask reporting. Person B owns the alignment/AnchorD harness, controlled depth experiments and depth analysis. Shared work is the combined report and interpretation. The completed core addresses the original Week 3 split; the proposal checklist also retains the later cross-dataset and qualitative commitments.
+Review the separately maintained report PDF, figures, citations and required
+format, then have both authors confirm the submission commit. The repository
+contains the code and evidence; the final report is submitted separately.

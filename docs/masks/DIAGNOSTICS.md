@@ -1,6 +1,6 @@
 # Frozen mask pipeline diagnostics
 
-This separate `mask-diagnostics` branch adds observation of the original DINO/SAM prediction function. The prompt, thresholds, checkpoint revisions, segmentation call, box chunk size and three-pixel dilation remain fixed. No depth method or original mask is changed. The diagnostic output records which stage produced foreground during a rerun and whether the final prediction matches the saved mask.
+The diagnostic code observes the original DINO/SAM prediction function. The prompt, thresholds, checkpoint revisions, segmentation call, box chunk size and three-pixel dilation remain fixed. No depth method or original mask is changed. The diagnostic output records which stage produced foreground during a rerun and whether the final prediction matches the saved mask.
 
 ## Selected frames
 
@@ -10,7 +10,7 @@ The default run uses the four existing pilot smoke cases: empty D435 `98_0_1`, e
 
 ## Lab observations, November 28, 2026
 
-The completed 16-frame diagnostic used commit `24931e32cba2d9a9a8282d96b9b05eb46854cfb7` on `dh2020pc03`. The run directory is `/student/cheem133/CSC478-Mask-Diagnostics/diagnostics/mask_pipeline/pilot_20261128T212040Z_402198`. The earlier four-frame smoke run also completed. All 120 trace files were transferred and independently reviewed locally; the preserved traces, audit and contact sheets are in [the evidence folder](results/mask_diagnostics/pilot_20261128T212040Z_402198/FINDINGS.md).
+The completed 16-frame diagnostic used commit `24931e32cba2d9a9a8282d96b9b05eb46854cfb7` on `dh2020pc03`. The run directory is `/student/cheem133/CSC478-Mask-Diagnostics/diagnostics/mask_pipeline/pilot_20261128T212040Z_402198`. The earlier four-frame smoke run also completed. All 120 trace files were transferred and independently reviewed locally; the preserved traces, audit and contact sheets are in [the evidence folder](../../results/mask_diagnostics/pilot_20261128T212040Z_402198/FINDINGS.md).
 
 | Cases | Frames | Rerun observation | Changed pixels versus saved masks |
 |---|---:|---|---:|
@@ -91,4 +91,4 @@ Review the four-frame output before using `--all-empty` for the 16-frame diagnos
 python -m unittest discover -s code -p test_mask_diagnostics.py -v
 ```
 
-The tests use fake detector/SAM outputs and need no Torch installation, pretrained weights or GPU. They distinguish no-box and empty-SAM paths, check nine-box chunk mapping, confirm that observing the prediction preserves its union, reject invalid traces and changed input checksums, protect existing run directories and test the shared-GPU process check. Actual model traces and saved-mask agreement must still be verified on the lab GPU.
+The tests use fake detector/SAM outputs and need no Torch installation, pretrained weights or GPU. They distinguish no-box and empty-SAM paths, check nine-box chunk mapping, confirm that observing the prediction preserves its union, reject invalid traces and changed input checksums, protect existing run directories and test the shared-GPU process check. The recorded real-model traces and mask agreement were verified on the lab GPU. Any new diagnostic run must verify its own traces and agreement.

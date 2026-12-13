@@ -1,6 +1,6 @@
 # Controlled AnchorD pilot (`pilot_v1`): results
 
-152 frames, seeds 0–4, conditions `F`, `G:gdino_sam2_glass_dilate3`, `G:gdino_sam2_glass` and `G:oracle`, full resolution on an RTX 4080. Protocol: [PROTOCOL.md](../../controls/anchord_pilot_v1/PROTOCOL.md). Summary and interpretation: [ANCHORD_CONTROLS.md](../../ANCHORD_CONTROLS.md#pilot-results).
+152 frames, seeds 0–4, conditions `F`, `G:gdino_sam2_glass_dilate3`, `G:gdino_sam2_glass` and `G:oracle`, full resolution on an RTX 4080. Protocol: [PROTOCOL.md](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/anchord_pilot_v1/PROTOCOL.md). Summary and interpretation: [ANCHORD_CONTROLS.md](../../docs/controls/ANCHORD.md#pilot-results).
 
 | File | Contents |
 |---|---|
@@ -11,7 +11,7 @@
 | `runlog.jsonl`, `pilot_log.txt` | Start record (one start, no resume) and console log |
 | `lab_pip_freeze.txt` | Package list of the lab environment, saved after the run |
 | `d_provenance.json` | Result of recalculating the earlier D files on 2026-11-30 |
-| `d_results/all_oracle.csv` | Exact bytes of the oracle file that was verified. The predicted-mask files are in [../lab_predicted/](../lab_predicted/) |
+| `d_results/all_oracle.csv` | Exact bytes of the oracle file that was verified. The predicted-mask files are in [../lab_predicted/](../lab_predicted) |
 
 In `runlog.jsonl` and `pilot_log.txt` the lab home folder is written as `~`.
 

@@ -4,7 +4,7 @@ This summary covers corrected TransCG results, ClearGrasp, Depth Pro,
 background analysis and corrected timing. The final paper is maintained and
 submitted separately; report LaTeX sources are excluded from this repository.
 Its compiled PDF/layout review remains pending. Scientific illustrations are
-listed in [the figure guide](reports/final_report/README.md).
+listed in [the figure guide](../reports/final_report/README.md).
 
 | Comparison | Glass MAE finding | Scope |
 |---|---|---|
@@ -24,13 +24,13 @@ not override the primary full-pilot inference or establish causality.
 
 ## Supporting records
 
-- [Background baseline tables, coverage, labels and examples](results/background_analysis_v1/README.md)
-- [Depth Pro comparison and interval scope](results/depthpro/README.md)
-- [Corrected L515 source/metadata/statistics](results/transcg_metric_l515_v1/README.md)
-- [ClearGrasp depth results](results/cleargrasp_results/README.md)
-- [Standalone prior and corrected timing guide](DA3_AND_RUNTIME_RESULTS.md)
-- [Corrected-unit depth and calibrated point-cloud examples](results/qualitative_corrected_v1/README.md)
-- [Offline reproduction](REPRODUCING.md)
+- [Background baseline tables, coverage, labels and examples](../results/background_analysis_v1/README.md)
+- [Depth Pro comparison and interval scope](../results/depthpro/README.md)
+- [Corrected L515 source/metadata/statistics](../results/transcg_metric_l515_v1/README.md)
+- [ClearGrasp depth results](../results/cleargrasp_results/README.md)
+- [Standalone prior and corrected timing guide](results/DA3_RUNTIME.md)
+- [Corrected-unit depth and calibrated point-cloud examples](../results/qualitative_corrected_v1/README.md)
+- [Offline reproduction](../REPRODUCING.md)
 
 Earlier report versions remain available in Git history.
 Reference-fitted diagnostics use scoring truth and are optimistic. Some

@@ -19,7 +19,7 @@ No Depth Pro/AnchorD experiment is included.
 
 See [scientific figures](reports/final_report/README.md),
 [background scope](results/background_analysis_v1/README.md),
-[timing instructions](METRIC_TIMING_RUN.md) and [submission checks](SUBMISSION_CHECKLIST.md).
+[timing instructions](docs/running/TIMING.md) and [submission checks](README.md).
 
 ---
 
@@ -28,9 +28,9 @@ historical and do not supersede current corrected findings.
 
 # Verify and reproduce the saved project
 
-**December 7 corrected supplement:** run `python code/43_verify_transcg_metric_results.py` to verify the [completed corrected L515 metadata and statistical analysis](results/transcg_metric_l515_v1/README.md) without a GPU, raw data or model weights. The [launch guide](METRIC_PILOT_RUN.md) distinguishes full-array lab review from metadata verification. Historical L515 records below are preserved, not silently rescaled or overwritten.
+**December 7 corrected supplement:** run `python code/43_verify_transcg_metric_results.py` to verify the [completed corrected L515 metadata and statistical analysis](results/transcg_metric_l515_v1/README.md) without a GPU, raw data or model weights. The [launch guide](docs/running/CORRECTED_DEPTH.md) distinguishes full-array lab review from metadata verification. Historical L515 records below are preserved, not silently rescaled or overwritten.
 
-**Read the [confirmed unit audit](TRANSCG_DEPTH_UNITS_AUDIT.md) before inference or physical-distance claims.** Historical L515 decoding is wrong. Existing checks reproduce old records, not correct physical units. `transcg_metric.py` is a separately tested decoder for future corrected runs; do not silently insert it into old identities or overwrite their outputs.
+**Read the [confirmed unit audit](docs/controls/DEPTH_UNITS.md) before inference or physical-distance claims.** Historical L515 decoding is wrong. Existing checks reproduce old records, not correct physical units. `transcg_metric.py` is a separately tested decoder for future corrected runs; do not silently insert it into old identities or overwrite their outputs.
 
 The completed core and December 5 supplements can be checked locally without raw RGB-D files or pretrained weights. New inference needs lab data, fingerprinted priors and a coordinated GPU. Preserve experiment identities and original outputs. All 152 freshly generated diagnostic priors matched the historical cache hashes; this does not certify a new environment for historical AnchorD reruns.
 
@@ -75,7 +75,7 @@ The paper is maintained and submitted separately. Its LaTeX sources and
 report-only checker are excluded from this repository. The experiment code,
 result records, analysis verification and scientific figures remain available.
 See [the figure guide](reports/final_report/README.md) for the report artwork
-and the [submission checklist](SUBMISSION_CHECKLIST.md) for final review.
+and the final-submission notes in [README.md](README.md).
 
 ## Rebuild the controlled analysis without changing evidence
 
@@ -89,7 +89,7 @@ python code/21_analyze_anchord_pilot.py \
   gdino_sam2_glass=results/lab_predicted/all_gdino_sam2_glass.csv
 ```
 
-The existing provenance record must accompany the copy. The script rejects nonfinite metrics and omits D files that do not match their verified file hashes and run inputs. The legacy oracle schema exception is disclosed in [the protocol](controls/anchord_pilot_v1/PROTOCOL.md): it compares reproduced MAE, scored-pixel count, coverage and reference-mask area because that old file has no mask columns.
+The existing provenance record must accompany the copy. The script rejects nonfinite metrics and omits D files that do not match their verified file hashes and run inputs. The legacy oracle schema exception is disclosed in [the protocol](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/anchord_pilot_v1/PROTOCOL.md): it compares reproduced MAE, scored-pixel count, coverage and reference-mask area because that old file has no mask columns.
 
 `code/24_summarize_pilot.py` generates supplementary all-metric, runtime, mask-area and quality plots from the completed records only. These are descriptive summaries; they do not change the frozen primary endpoints or launch inference. Use a new output directory when regenerating them.
 
@@ -107,24 +107,14 @@ The controlled depth runner requires:
 
 The older `02b_run_da3.py` uses filenames without `_s1.0`; do not silently relabel or substitute those caches for a run's fingerprinted priors. The current F/G runner never generates missing cache files. A new cache or software environment requires a new identity and control checks.
 
-## Short qualitative export still needed
+## Corrected qualitative examples
 
-The command below documents the historical runner. **Do not launch it unchanged for new metric L515 point clouds:** it uses the shared legacy divisor. A corrected export must explicitly record the new decoder and its protocol. Released intrinsics are now under `calibration/transcg/`, but correct input units remain necessary too.
-
-The 3,040-call pilot stored metrics and input identities, not full output depth maps. Reusing the four existing smoke frames and seed 0 gives a declared illustration set. From the actual depth lab checkout, with the existing compatible environment active:
-
-```bash
-XLA_FLAGS="--xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0" \
-JAX_ENABLE_X64=true XLA_PYTHON_CLIENT_PREALLOCATE=false \
-python code/19_anchord_controlled.py \
-  --out qualitative_smoke_seed0 \
-  --frames controls/pilot_masks/smoke_frames.json --seeds 0 \
-  --conditions F G:gdino_sam2_glass_dilate3 G:oracle \
-  --data-root PATH_TO_TRANSCG --cache-dir PATH_TO_ORIGINAL_CACHE \
-  --device cuda --save-depth
-```
-
-This is 12 calls, not a rerun of the full pilot. Confirm the output name is new and no other process uses it. Transfer the complete run identity, inputs, rows and `depth/*.npz`, plus the selected RGB/sensor/reference files and genuine per-camera intrinsics. Recompute the saved metrics before presenting maps; reconstruct point clouds with the supplied calibration. Until those artifacts exist, the corresponding proposal item stays incomplete.
+Corrected-unit depth panels and calibrated point-cloud illustrations are
+available in [the qualitative results](results/qualitative_corrected_v1/README.md).
+They use fixed diagnostic inputs and are not a robotic manipulation benchmark.
+Full arrays remain on the lab. Do not run the historical shared decoder to
+create new L515 metric geometry: use the corrected camera-specific input loader.
+The [corrected depth guide](docs/running/CORRECTED_DEPTH.md) covers the smoke gate and pilot.
 
 ## Fresh environments
 
@@ -133,3 +123,21 @@ Prefer reusing the verified environment. `setup_lab.sh` is for a **new** Python 
 ## Historical commands
 
 `05_run_all_da3.py`, `06_frame_walkthrough.py`, `run_lab.sh` and `run_mask_study.sh` predate seed controls. They are retained to explain earlier Aâ€“E results and historical figures. Do not use their F/G values as a new controlled benchmark or overwrite the original published figures with a different random draw.
+
+## Setup and data entry points
+
+Use [dataset acquisition](docs/running/DATA.md) for the fixed TransCG inputs,
+[ClearGrasp masks](docs/masks/CLEARGRASP.md) for its acquisition/inference commands,
+and [corrected timing](docs/running/TIMING.md) for current pipeline measurements.
+All commands in these guides run from the repository root.
+
+`code/setup_depth_checks.sh` records the original account-specific diagnostic
+environment. It reuses an existing segmentation environment and is not a
+portable installer. Inspect its paths before using it. `setup_lab.sh` and
+`requirements-lab.txt` describe a fresh pinned environment; repeat the GPU
+control checks before treating any new installation as a compatible rerun.
+
+Recorded protocols, source bundles and generated reports remain unchanged.
+Their old filenames and dated status statements describe their collection
+context. Guides link to protocol commit permalinks where necessary so those
+original references can be read in the same repository tree.

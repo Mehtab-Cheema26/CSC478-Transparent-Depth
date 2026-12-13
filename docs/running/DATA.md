@@ -61,10 +61,9 @@ capacity rather than personal quota.
 
 ## Coordinate before using the lab
 
-No lab commands were run while preparing this script. Before transfer or acquisition,
-agree with the user on the next remote step. In their existing lab terminal, these
-read-only checks establish the machine, current home usage, and whether a prepared
-package or data already exists:
+Before acquisition, check the machine, account storage and existing data.
+Coordinate shared resources before new inference; acquisition itself uses
+the network and CPU. Reuse an already verified subset when available:
 
 ```bash
 hostname
@@ -76,18 +75,12 @@ command -v tmux
 
 Compare usage with the 30 GB quota and obtain quota information from the lab if needed.
 Home usage is a conservative proxy only if that is the quota's accounting scope.
-If data or the teammate's `lab_package.zip` already exists, inspect it before downloading
+If data or a verified `lab_package.zip` already exists, inspect it before downloading
 anything. The two archive-specific output directories also match `common.py`'s search order.
 Existing data in `transcg-data/` can be reused by the pipeline, but this downloader
 checks/writes its own archive-specific locations; avoid an unnecessary second copy.
 
-Once the remote step is agreed, copy from **local Windows PowerShell**:
-
-```powershell
-scp "C:\CSC478-Project\CSC478-Transparent-Depth\code\12_acquire_transcg.py" cheem133@dh2020pc03.utm.utoronto.ca:~/CSC478-Transparent-Depth/code/
-```
-
-In the **lab terminal**, inspect the plan first (network index reads, no dataset writes):
+From the repository root, inspect the plan first (network index reads, no dataset writes):
 
 ```bash
 cd "$HOME/CSC478-Transparent-Depth"
@@ -147,7 +140,7 @@ all 609 output paths, sizes, ZIP CRC32 checksums, and range bytes received.
   body is read. Transient failures are retried up to four times. If Drive continues
   throttling downloads or requires login, the script stops;
   it never falls back to saving a full ZIP. For Google failures, switch explicitly
-  to `--source huggingface`; alternatively use the teammate's package.
+  to `--source huggingface`; alternatively use an independently verified subset.
 - Failed downloads remove the current temporary file; completed files remain.
   After an abrupt process kill, a `*.download.png` or `*.download.json` may remain.
   Confirm no downloader is running, then move that temporary file aside before retrying.
@@ -159,7 +152,8 @@ and source-switch resume. Sixteen real PNGs
 (all four file types, both cameras, one viewpoint in each archive) passed ZIP CRC
 and dimension checks. Their depth files were 16-bit; metadata passed CRC validation
 and confirmed all 13 manifest scenes belong to the official test split. The full
-608-PNG download has not been run. Run the offline tests with:
+pilot acquisition and subsequent expansion were completed for the project.
+Run the offline acquisition tests with:
 
 ```bash
 python3 -m unittest discover -s code -p test_acquire_transcg.py -v
