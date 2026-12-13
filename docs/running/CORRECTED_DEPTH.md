@@ -60,7 +60,7 @@ The [correction protocol](https://github.com/Mehtab-Cheema26/CSC478-Transparent-
 2. The same 24 units in a fresh process with frame, seed and method order reversed.
 3. A stopped/resumed pass: seven units, an intentionally truncated final ledger line, then seventeen remaining units.
 
-Total: **72 AnchorD calls**. It saves complete predicted arrays, corrected sensor/reference arrays, RGB, both masks, the unchanged relative prior and genuine per-camera intrinsics. These include the seed-0 illustration inputs. The corrected L515 pilot, global/standalone recalculation and corrected illustrations are also complete; see [current findings](../FINDINGS.md).
+Total: **72 AnchorD calls**. It saves complete predicted arrays, corrected sensor/reference arrays, RGB, both masks, the unchanged relative prior and genuine per-camera intrinsics. These include the seed-0 illustration inputs. The corrected L515 pilot, global/standalone recalculation and corrected illustrations are also complete; see [current findings](../../README.md#results).
 
 Checks include exact unit coverage, identical corrected run identities, recorded key rules, empty-mask equivalence, pointwise/MAE tolerances, replay order and resume behavior. Every saved prediction's metrics are recalculated from its pixels. Original tolerances remain 1 mm per pixel, 0.01 cm glass MAE and 1e-6 initialization difference. Failures are recorded, not silently relaxed. A failed control run also gets a package containing the available evidence for review.
 

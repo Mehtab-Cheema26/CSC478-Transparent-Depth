@@ -1,6 +1,8 @@
 # Controlled AnchorD pilot (`pilot_v1`): results
 
-152 frames, seeds 0–4, conditions `F`, `G:gdino_sam2_glass_dilate3`, `G:gdino_sam2_glass` and `G:oracle`, full resolution on an RTX 4080. Protocol: [PROTOCOL.md](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/anchord_pilot_v1/PROTOCOL.md). Summary and interpretation: [ANCHORD_CONTROLS.md](../../docs/controls/ANCHORD.md#pilot-results).
+152 frames, seeds 0–4, conditions `F`, `G:gdino_sam2_glass_dilate3`, `G:gdino_sam2_glass` and `G:oracle`, full resolution on an RTX 4080. Protocol: [PROTOCOL.md](https://github.com/Mehtab-Cheema26/CSC478-Transparent-Depth/blob/e2be214e312885d5d0e3cefac657164cba0f17db/controls/anchord_pilot_v1/PROTOCOL.md). Original numerical analysis: [analysis.md](analysis.md).
+
+**Units:** the L515 values in this historical pilot are superseded by the [corrected L515 analysis](../transcg_metric_l515_v1/README.md). Its D435 results remain the retained controlled comparison.
 
 | File | Contents |
 |---|---|

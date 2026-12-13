@@ -30,7 +30,7 @@ historical and do not supersede current corrected findings.
 
 **December 7 corrected supplement:** run `python code/43_verify_transcg_metric_results.py` to verify the [completed corrected L515 metadata and statistical analysis](results/transcg_metric_l515_v1/README.md) without a GPU, raw data or model weights. The [launch guide](docs/running/CORRECTED_DEPTH.md) distinguishes full-array lab review from metadata verification. Historical L515 records below are preserved, not silently rescaled or overwritten.
 
-**Read the [confirmed unit audit](docs/controls/DEPTH_UNITS.md) before inference or physical-distance claims.** Historical L515 decoding is wrong. Existing checks reproduce old records, not correct physical units. `transcg_metric.py` is a separately tested decoder for future corrected runs; do not silently insert it into old identities or overwrite their outputs.
+**Depth units:** divide both released sensor and reference PNG values by 1,000 for D435 and 4,000 for L515, using `code/transcg_metric.py`. Historical `common.py` uses the wrong L515 divisor. The [corrected L515 records](results/transcg_metric_l515_v1/README.md) supersede the old physical-depth claims; preserve original recorded outputs rather than relabeling them.
 
 The completed core and December 5 supplements can be checked locally without raw RGB-D files or pretrained weights. New inference needs lab data, fingerprinted priors and a coordinated GPU. Preserve experiment identities and original outputs. All 152 freshly generated diagnostic priors matched the historical cache hashes; this does not certify a new environment for historical AnchorD reruns.
 
@@ -127,7 +127,7 @@ Prefer reusing the verified environment. `setup_lab.sh` is for a **new** Python 
 ## Setup and data entry points
 
 Use [dataset acquisition](docs/running/DATA.md) for the fixed TransCG inputs,
-[ClearGrasp masks](docs/masks/CLEARGRASP.md) for its acquisition/inference commands,
+[mask generation](#mask-generation-and-verification) for the mask entry points,
 and [corrected timing](docs/running/TIMING.md) for current pipeline measurements.
 All commands in these guides run from the repository root.
 
@@ -141,3 +141,30 @@ Recorded protocols, source bundles and generated reports remain unchanged.
 Their old filenames and dated status statements describe their collection
 context. Guides link to protocol commit permalinks where necessary so those
 original references can be read in the same repository tree.
+
+## Mask generation and verification
+
+Mask PNGs are already included. To check raw inputs without loading models,
+run from the repository root with the existing compatible environment:
+
+```bash
+python code/11_predict_masks.py --prompt glass --dilate 3 --data-root PATH_TO_TRANSCG --check-data
+python code/29_cleargrasp_masks.py --data-root PATH_TO_CLEARGRASP --check-data
+python code/19_diagnose_masks.py --data-root PATH_TO_TRANSCG --check-data
+```
+
+ClearGrasp acquisition is `code/30_acquire_cleargrasp.py`; inspect `--help`
+before downloading. Expanded input preparation is `code/13_prepare_expansion.py`
+with `--plan`, `--download` and `--verify`. Inference/orchestration entry points
+are `11_predict_masks.py`, `29_cleargrasp_masks.py`, `run_expansion_masks.sh`
+and `19_diagnose_masks.py`; use their argument definitions and recorded settings.
+Generate new experiments only in a separate checkout/output namespace.
+The frozen primary setting is prompt `glass`, box threshold 0.30, text threshold
+0.25 and radius-three dilation, with the recorded DINO/SAM checkpoint revisions.
+Do not retune on new scenes or alter reference masks, including attached fixtures.
+
+`code/23_verify_project.py` verifies the historical combined record. Its printed
+completion-status fields describe that older audit, not current outstanding
+work. Use the current corrected checks at the top of this guide for L515,
+ClearGrasp, background and timing evidence. Recorded per-pixel GPU-control
+failures remain disclosed in the experiment records.
